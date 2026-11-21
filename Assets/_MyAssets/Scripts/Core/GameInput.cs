@@ -15,12 +15,12 @@ public class GameInput : MonoBehaviour
     /// <summary>
     /// Déclanche lorsque le joueur appuie sur le bouton d'attaque. Cet événement peut être utilisé pour déclencher des actions liées à l'attaque dans d'autres scripts.
     /// </summary>
-    public event Action AttackPressed;
+    //public event Action AttackPressed;
 
     /// <summary>
     /// Déclanche lorsque le joueur relâche le bouton d'attaque. Cet événement peut être utilisé pour arrêter des actions liées à l'attaque dans d'autres scripts.
     /// </summary>
-    public event Action AttackReleased;
+    //public event Action AttackReleased;
 
 
     private PlayerInputActions _playerInputActions;
@@ -29,6 +29,13 @@ public class GameInput : MonoBehaviour
     {
         _playerInputActions = new PlayerInputActions();
         _playerInputActions.Player.Enable();
+    }
+
+
+    private void OnDestroy()
+    {
+        _playerInputActions.Player.Disable();
+        _playerInputActions.Dispose();
     }
 
     /// <summary>

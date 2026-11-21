@@ -11,9 +11,9 @@ public class Ennemy : MonoBehaviour
     [SerializeField] private float _speed = 3f;
 
     [Tooltip("objet que l'ennemy doit atteindre")]
-    [SerializeField] private GameObject _finalPosition;
+    [SerializeField] private GameObject _reacheObject;
 
-    private bool _reachedTower = false;
+    private bool _asReachedObject = false;
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
@@ -24,13 +24,15 @@ public class Ennemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(_reachedTower == true)
+        if(_asReachedObject == true)
         {
             _rb.linearVelocity = Vector2.zero;
+
+            return;
         }
         
         
-        Vector2 objectPosition = _finalPosition.transform.position;
+        Vector2 objectPosition = _reacheObject.transform.position;
         Vector2 direction = (objectPosition - _rb.position).normalized;
 
 
@@ -40,6 +42,21 @@ public class Ennemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        _reachedTower = true;
+        if(collision.gameObject == _reacheObject)
+        {
+            _asReachedObject = true;
+            _rb.linearVelocity = Vector2.zero;
+        }
+        
     }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject == _reacheObject)
+        {
+            _asReachedObject = false;
+           
+        }
+    }
+
 }
