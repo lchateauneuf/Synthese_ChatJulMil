@@ -830,6 +830,7 @@ MonoBehaviour:
   - {fileID: 1151682636}
   _EnnemyPerSpawnPoint: 3
   _numberIncreasePerWave: 2
+  _betweenWaveDelay: 10
   _firstEnemyDelay: 3
   _minEnemyDelay: 4
   _maxEnemyDelay: 7
@@ -982,10 +983,31 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7855662777385723380, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3614435351593815077}
     - targetCorrespondingSourceObject: {fileID: 959473119366554081, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 378420781}
   m_SourcePrefab: {fileID: 100100000, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
+--- !u!1 &3614435351593815076 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7855662777385723380, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
+  m_PrefabInstance: {fileID: 3614435351593815075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3614435351593815077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3614435351593815076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0550da60d3aaf42b69e45348f881f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerManager
+  _startingLives: 20
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

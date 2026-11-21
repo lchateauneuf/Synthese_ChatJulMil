@@ -11,7 +11,7 @@ public class EnemyWaveManager : MonoBehaviour
 
     [SerializeField] private int _numberIncreasePerWave = 2;
 
-
+    [SerializeField] private float _betweenWaveDelay = 10f;
     [SerializeField] private float _firstEnemyDelay = 3f;
     [Tooltip("Délai minimal entre deux ennemis, en secondes")]
     [SerializeField] private float _minEnemyDelay = 4f;
@@ -21,6 +21,20 @@ public class EnemyWaveManager : MonoBehaviour
     private int _waveNumber = 1;
     private int _ennemyAlive = 0;
     private bool _isSpawning = true;
+
+
+    private void OnEnable()
+    {
+        Ennemy.Killed += EnnemyDeath;
+        TowerManager.Died += HandleTowerDied;
+    }
+    private void OnDisable()
+    {
+        Ennemy.Killed -= EnnemyDeath;
+        TowerManager.Died -= HandleTowerDied;
+    }
+
+
 
     private void Start()
     {
@@ -51,11 +65,21 @@ public class EnemyWaveManager : MonoBehaviour
             {
                 yield return null;
             }
+
+            _waveNumber++;
+            _EnnemyPerSpawnPoint += _numberIncreasePerWave;
+            yield return new WaitForSeconds(_betweenWaveDelay);
         }
     }
 
     public void EnnemyDeath()
     {
         _ennemyAlive--;
+    }
+
+    private void HandleTowerDied()
+    {
+        // La boucle de la coroutine s'arrête à son prochain tour
+        _isSpawning = false;
     }
 }
