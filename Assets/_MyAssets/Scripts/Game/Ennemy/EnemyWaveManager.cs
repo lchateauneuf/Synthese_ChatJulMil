@@ -25,12 +25,12 @@ public class EnemyWaveManager : MonoBehaviour
 
     private void OnEnable()
     {
-        Ennemy.Killed += EnnemyDeath;
+        EnnemyTower.Killed += EnnemyDeath;
         TowerManager.Died += HandleTowerDied;
     }
     private void OnDisable()
     {
-        Ennemy.Killed -= EnnemyDeath;
+        EnnemyTower.Killed -= EnnemyDeath;
         TowerManager.Died -= HandleTowerDied;
     }
 

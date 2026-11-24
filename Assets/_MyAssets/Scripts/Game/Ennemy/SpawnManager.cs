@@ -5,7 +5,7 @@ public class SpawnManager : MonoBehaviour
 {
     [Header("Ennemis")]
     [Tooltip("Prefab de l'ennemi à créer")]
-    [SerializeField] private Ennemy _enemyPrefab;
+    [SerializeField] private EnnemyTower _enemyPrefab;
     [Tooltip("Parent des ennemis créés, pour garder la Hierarchy lisible")]
     [SerializeField] private Transform _enemyContainer;
     [Tooltip("Délai avant le premier ennemi, en secondes")]

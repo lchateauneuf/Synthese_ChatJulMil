@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     [Header("Mouvement du joueur")]
     [Tooltip("Vitesse de déplacement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
+    [SerializeField] private float _healthPoints = 10f;
 
     //[Header("Attaques")]
     //[Tooltip("Vitesse d'attaque du joueur")]
@@ -32,7 +33,7 @@ public class Player : MonoBehaviour
 
     //private SpriteRenderer _spriteRenderer;
     private Vector2 _moveInput;
-    
+
 
 
     //Events
@@ -47,6 +48,18 @@ public class Player : MonoBehaviour
     /// </summary>
     //public static event Action PlayerDied;
 
+
+    // Abonnement aux événements
+    private void OnEnable()
+    {
+        EnnemyPlayer.EnnemyIsAttacking += HandleDamage;
+    }
+
+    // Désabonnement aux événements
+    private void OnDisable()
+    {
+        EnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
+    }
 
 
     private void Awake()
@@ -94,4 +107,12 @@ public class Player : MonoBehaviour
         _rb.MovePosition(target);
     }
 
+    public void HandleDamage(float damage)
+    {
+        if (damage > 0)
+        {
+            _healthPoints -= damage;
+        }
+    }
+    
 }
