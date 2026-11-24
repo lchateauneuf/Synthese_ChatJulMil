@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2281852679496979705}
   - component: {fileID: 2248801082109136005}
-  - component: {fileID: 1609025653030862449}
+  - component: {fileID: 5408334277236766619}
   m_Layer: 3
   m_Name: TowerVisual
   m_TagString: Untagged
@@ -92,7 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &1609025653030862449
+--- !u!95 &5408334277236766619
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -102,7 +102,7 @@ Animator:
   m_GameObject: {fileID: 959473119366554081}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e862431130229504aaf15fbee4963779, type: 2}
+  m_Controller: {fileID: 9100000, guid: 4c3b280a812790641a8e9b9d48ba9088, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -125,6 +125,7 @@ GameObject:
   - component: {fileID: 3704384923170742316}
   - component: {fileID: 5365038502141105320}
   - component: {fileID: 6415012895014099441}
+  - component: {fileID: 6076323978996784791}
   m_Layer: 3
   m_Name: Tower
   m_TagString: Untagged
@@ -240,3 +241,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.9194646, y: 1.8563641}
   m_EdgeRadius: 0
+--- !u!114 &6076323978996784791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7855662777385723380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0550da60d3aaf42b69e45348f881f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerManager
+  _startingLives: 20
