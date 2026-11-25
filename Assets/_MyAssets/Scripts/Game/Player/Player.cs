@@ -16,9 +16,11 @@ public class Player : MonoBehaviour
     [SerializeField] private float _moveSpeed = 5f;
     [SerializeField] private float _healthPoints = 10f;
 
-    //[Header("Attaques")]
-    //[Tooltip("Vitesse d'attaque du joueur")]
-    //[SerializeField] private float _attackSpeed = 1f;
+    [Header("Attaques")]
+    [Tooltip("Vitesse d'attaque du joueur")]
+    [SerializeField] private float _attackDelay = 1f;
+    [SerializeField] private int _damage = 1;
+    
 
     //[Header("Vie")]
     //[Tooltip("Points de vie du joueur")]
@@ -33,6 +35,12 @@ public class Player : MonoBehaviour
 
     //private SpriteRenderer _spriteRenderer;
     private Vector2 _moveInput;
+
+    private float _nextAttackTime;
+    private bool _isAttackHeld;
+    private Vector2 _lastMoveDirection = Vector2.down;
+    private bool _ennemyIsInFront;
+   
 
 
 
@@ -53,13 +61,19 @@ public class Player : MonoBehaviour
     private void OnEnable()
     {
         EnnemyPlayer.EnnemyIsAttacking += HandleDamage;
+        _gameInput.AttackPressed += HandleAttackPressed;
+        _gameInput.AttackReleased += HandleAttackReleased;
     }
 
-    // Désabonnement aux événements
     private void OnDisable()
     {
         EnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
+        _gameInput.AttackPressed -= HandleAttackPressed;
+        _gameInput.AttackReleased -= HandleAttackReleased;
     }
+
+    // Désabonnement aux événements
+    
 
 
     private void Awake()
@@ -70,6 +84,7 @@ public class Player : MonoBehaviour
 
         //_deathAnimation = GetComponentInChildren<Animator>();
         //_spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        
     }
 
 
@@ -77,25 +92,39 @@ public class Player : MonoBehaviour
     {
         _moveInput = _gameInput.GetVectorNormalized();
 
+        
+
         bool west = false;
         bool east = false;
         bool south = false;
         bool north = false;
 
         if (_moveInput.x < -0.1f)
+        {
             west = true;
+            _lastMoveDirection = Vector2.left;
+        }  
         else if (_moveInput.x > 0.1f)
+        {
             east = true;
+            _lastMoveDirection = Vector2.right;
+        }
         else if (_moveInput.y < -0.1f)
+        {
             south = true;
+            _lastMoveDirection = Vector2.down;
+        }  
         else if (_moveInput.y > 0.1f)
+        {
             north = true;
+            _lastMoveDirection = Vector2.up;
+        }
+            
 
         _animator.SetBool(MovingWest, west);
         _animator.SetBool(MovingEast, east);
         _animator.SetBool(MovingSouth, south);
         _animator.SetBool(MovingNorth, north);
-
 
     }
 
@@ -114,5 +143,57 @@ public class Player : MonoBehaviour
             _healthPoints -= damage;
         }
     }
-    
+
+    private void HandleAttackPressed()
+    {
+        _isAttackHeld = true;
+    }
+
+    private void HandleAttackReleased()
+    {
+        _isAttackHeld = false;
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (_isAttackHeld == false || Time.time < _nextAttackTime)
+        {
+            return;
+        }
+
+
+        if (collision.TryGetComponent<Ennemy>(out Ennemy ennemy))
+        {
+
+            Vector2 enemyPosition = ennemy.transform.position;
+            Vector2 playerPostion = transform.position;
+
+            _ennemyIsInFront = false;
+
+           if(_lastMoveDirection == Vector2.up)
+            {
+                _ennemyIsInFront = enemyPosition.y > playerPostion.y;
+            }
+          else if (_lastMoveDirection == Vector2.down)
+            {
+                _ennemyIsInFront = enemyPosition.y < playerPostion.y;
+            }
+          else if (_lastMoveDirection == Vector2.left)
+            {
+                _ennemyIsInFront = enemyPosition.x < playerPostion.x;
+            }
+          else if (_lastMoveDirection == Vector2.right)
+            {
+                _ennemyIsInFront = enemyPosition.x > playerPostion.x;
+            }
+           
+           if(_ennemyIsInFront == true)
+            {
+                ennemy.TakeDamage(_damage);
+                _nextAttackTime = Time.time + _attackDelay;
+            }
+        }
+    }
+
+
 }

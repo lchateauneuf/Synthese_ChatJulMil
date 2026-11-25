@@ -18,11 +18,12 @@ public class EnnemyTower : MonoBehaviour
     [Header("Dégats")]
     [SerializeField] private int _damage = 1;
     [SerializeField] private float _attackTime = 2f;
-
+    [SerializeField] private int _life = 2;
 
 
     private bool _asReachedObject = false;
     private bool _isAttacking = false;
+    private bool _isTouchingPlayer = false;
 
 
 
@@ -41,7 +42,7 @@ public class EnnemyTower : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(_asReachedObject == true)
+        if(_asReachedObject == true || _isTouchingPlayer == true)
         {
             _rb.linearVelocity = Vector2.zero;
 
@@ -66,20 +67,24 @@ public class EnnemyTower : MonoBehaviour
             _rb.linearVelocity = Vector2.zero;
             StartCoroutine(AttackObjectSpeed(tower));
         }
-        else if(collision.TryGetComponent<Player>(out _))
+        else if (collision.TryGetComponent<Player>(out _))
         {
-            Destroy(gameObject);
-            Killed?.Invoke();
+            _isTouchingPlayer = true;
+            _rb.linearVelocity = Vector2.zero;
         }
-        
     }
+
+
 
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject == _reacheObject)
         {
             _asReachedObject = false;
-           
+        }
+        else if (collision.TryGetComponent<Player>(out _))
+        {
+            _isTouchingPlayer = false;
         }
     }
 
@@ -96,4 +101,17 @@ public class EnnemyTower : MonoBehaviour
         _isAttacking = false;
     }
 
+
+    public void TakeDamage(int damage)
+    {
+        _life -= damage;
+
+        Debug.Log($"vous avez fait {damage} dégats");
+
+        if (_life <= 0)
+        {
+            Destroy(gameObject);
+            Killed?.Invoke();
+        }
+    }
 }

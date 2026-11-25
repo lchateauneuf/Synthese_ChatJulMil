@@ -10,17 +10,18 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(-100)]
 public class GameInput : MonoBehaviour
 {
+
     // Events
 
     /// <summary>
     /// Déclanche lorsque le joueur appuie sur le bouton d'attaque. Cet événement peut être utilisé pour déclencher des actions liées à l'attaque dans d'autres scripts.
     /// </summary>
-    //public event Action AttackPressed;
+    public event Action AttackPressed;
 
     /// <summary>
     /// Déclanche lorsque le joueur relâche le bouton d'attaque. Cet événement peut être utilisé pour arrêter des actions liées à l'attaque dans d'autres scripts.
     /// </summary>
-    //public event Action AttackReleased;
+    public event Action AttackReleased;
 
 
     private PlayerInputActions _playerInputActions;
@@ -29,6 +30,20 @@ public class GameInput : MonoBehaviour
     {
         _playerInputActions = new PlayerInputActions();
         _playerInputActions.Player.Enable();
+    }
+
+    private void OnEnable()
+    {
+        _playerInputActions.Player.Attack.performed += HandleFirePerformed;
+        _playerInputActions.Player.Attack.canceled += HandleFireCanceled;
+        //_playerInputActions.Player.Mute.performed += HandleMutePerformed;
+    }
+
+    private void OnDisable()
+    {
+        _playerInputActions.Player.Attack.performed -= HandleFirePerformed;
+        _playerInputActions.Player.Attack.canceled -= HandleFireCanceled;
+        //_playerInputActions.Player.Mute.performed -= HandleMutePerformed;
     }
 
 
@@ -49,4 +64,19 @@ public class GameInput : MonoBehaviour
         return inputVector.normalized;
     }
 
+    private void HandleFirePerformed(InputAction.CallbackContext context)
+    {
+        AttackPressed?.Invoke();
+    }
+
+    // canceled : le bouton est relâché
+    private void HandleFireCanceled(InputAction.CallbackContext context)
+    {
+        AttackReleased?.Invoke();
+    }
+
+    //private void HandleMutePerformed(InputAction.CallbackContext context)
+    //{
+    //    MutePressed?.Invoke();
+    //}
 }

@@ -22,9 +22,11 @@ public class Ennemy : MonoBehaviour
     [Header("Dégâts")]
     [SerializeField] private int _damage = 1;
     [SerializeField] private float _attackTime = 2f;
+    [SerializeField] private int _life = 2;
 
     private bool _asReachedObject = false;
     private bool _isAttacking = false;
+   
 
     /// <summary>
     /// Déclenché quand un laser du joueur détruit un ennemi, avec ses points.
@@ -96,11 +98,6 @@ public class Ennemy : MonoBehaviour
             UpdateMovementAnimator(Vector2.zero, isMoving: false);
             StartCoroutine(AttackObjectSpeed(tower));
         }
-        else if (collision.TryGetComponent<Player>(out _))
-        {
-            Destroy(gameObject);
-            Killed?.Invoke();
-        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -120,5 +117,18 @@ public class Ennemy : MonoBehaviour
         }
 
         _isAttacking = false;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        _life =- damage;
+
+        Debug.Log($"vous avez fait {damage} dégats");
+
+        if(_life <= 0)
+        {
+            Destroy(gameObject);
+            Killed?.Invoke();
+        }
     }
 }

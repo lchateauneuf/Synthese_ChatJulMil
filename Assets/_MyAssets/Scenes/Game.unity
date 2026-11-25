@@ -54550,6 +54550,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3938095964372004626, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
+      propertyPath: m_Size.y
+      value: 0.5463817
+      objectReference: {fileID: 0}
+    - target: {fileID: 3938095964372004626, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.34120452
+      objectReference: {fileID: 0}
     - target: {fileID: 4764309607358467373, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
       propertyPath: m_SortingOrder
       value: 2
