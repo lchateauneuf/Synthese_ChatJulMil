@@ -183,7 +183,7 @@ public class Player : MonoBehaviour
         }
 
 
-        if (collision.TryGetComponent<Ennemy>(out Ennemy ennemy))
+        if (collision.TryGetComponent<EnnemyTower>(out EnnemyTower ennemy))
         {
 
             Vector2 enemyPosition = ennemy.transform.position;

@@ -243,6 +243,14 @@ MonoBehaviour:
   _attackTime: 2
   _life: 1
   _walkingParticle: {fileID: 8197416852981122741}
+  _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
+  _bloodSplash:
+  - {fileID: 5216316075076813449, guid: a2490a92d23a1f34dac6905fa4276730, type: 3}
+  - {fileID: 2933981309181282232, guid: aaa813a3550adca4592ebeeee576a74b, type: 3}
+  - {fileID: 138577094396658180, guid: c787964a7ae7bcd4a83055839abb7add, type: 3}
+  - {fileID: 4027447345001042644, guid: 9dcf34b09651b5d4dbf7097e1c69fd5a, type: 3}
+  - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
+  _bloodContainer: {fileID: 0}
 --- !u!114 &297828906859907023
 MonoBehaviour:
   m_ObjectHideFlags: 0

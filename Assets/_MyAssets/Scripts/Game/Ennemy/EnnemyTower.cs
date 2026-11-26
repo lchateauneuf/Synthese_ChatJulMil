@@ -35,6 +35,12 @@ public class EnnemyTower : MonoBehaviour
     [SerializeField] private int _life = 2;
 
     [SerializeField] private ParticleSystem _walkingParticle;
+    [SerializeField] private GameObject _enemyDeathParticle;
+    [SerializeField] private GameObject[] _bloodSplash;
+    [SerializeField] private Transform _bloodContainer;
+
+
+
 
 
 
@@ -58,6 +64,8 @@ public class EnnemyTower : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
+
+        _bloodContainer = GameObject.Find("BloodContainer").transform;
 
     }
 
@@ -206,6 +214,13 @@ public class EnnemyTower : MonoBehaviour
 
         if (_life <= 0)
         {
+            int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
+            float randomRotation = UnityEngine.Random.Range(0f, 360f);
+            Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
+
+
+            Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
+            Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
             Destroy(gameObject);
             Killed?.Invoke();
         }
