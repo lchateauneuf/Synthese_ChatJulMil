@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -18,11 +19,13 @@ public class EnemyWaveManager : MonoBehaviour
     [Tooltip("Délai maximal entre deux ennemis, en secondes")]
     [SerializeField] private float _maxEnemyDelay = 7f;
 
+    [SerializeField] private int _pointPerWave = 500;
+
     private int _waveNumber = 1;
     private int _ennemyAlive = 0;
     private bool _isSpawning = true;
 
-
+    public static event Action<int> WaveCompleted;
     private void OnEnable()
     {
         EnnemyTower.Killed += EnnemyDeath;
@@ -57,7 +60,7 @@ public class EnemyWaveManager : MonoBehaviour
                    
                 } 
 
-                float delay = Random.Range(_minEnemyDelay, _maxEnemyDelay);
+                float delay = UnityEngine.Random.Range(_minEnemyDelay, _maxEnemyDelay);
                 yield return new WaitForSeconds(delay);
             }
 
@@ -66,6 +69,7 @@ public class EnemyWaveManager : MonoBehaviour
                 yield return null;
             }
 
+            WaveCompleted?.Invoke(_pointPerWave);
             _waveNumber++;
             _EnnemyPerSpawnPoint += _numberIncreasePerWave;
             yield return new WaitForSeconds(_betweenWaveDelay);
