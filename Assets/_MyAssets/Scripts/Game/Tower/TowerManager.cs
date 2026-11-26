@@ -1,11 +1,14 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TowerManager : MonoBehaviour
 {
     [Header("Vies")]
     [Tooltip("Nombre de vies au début de la partie")]
     [SerializeField] private int _startingLives = 3;
+
+    [SerializeField] private Slider _healtBar;
 
 
     private int _lives;
@@ -21,6 +24,9 @@ public class TowerManager : MonoBehaviour
     private void Awake()
     {
         _lives = _startingLives;
+
+        _healtBar.maxValue = _startingLives;
+        _healtBar.value = _lives;
     }
 
     private void Start()
@@ -38,6 +44,7 @@ public class TowerManager : MonoBehaviour
         }
 
         _lives -= p_damage;
+        _healtBar.value = _lives;
         LivesChanged?.Invoke(_lives);
         Debug.Log(_lives);
 
