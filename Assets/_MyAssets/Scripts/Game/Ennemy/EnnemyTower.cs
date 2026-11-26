@@ -190,7 +190,6 @@ public class EnnemyTower : MonoBehaviour
         while(_asReachedObject == true)
         {
             tower.TakeDamage(_damage);
-            tower.
            
             yield return new WaitForSeconds(_attackTime);
         }
