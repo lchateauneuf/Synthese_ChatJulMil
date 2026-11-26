@@ -5,7 +5,21 @@ using UnityEngine;
 
 public class EnnemyTower : MonoBehaviour
 {
+  
+    private const string MovingWest = "MovingWest";
+    private const string MovingEast = "MovingEast";
+    private const string MovingSouth = "MovingSouth";
+    private const string MovingNorth = "MovingNorth";
+
+    private const string AttackingWest = "AttackingWest";
+    private const string AttackingEast = "AttackingEast";
+    private const string AttackingSouth = "AttackingSouth";
+    private const string AttackingNorth = "AttackingNorth";
+
     private Rigidbody2D _rb;
+    private Animator _animator;
+    private string _lastDirection = "MovingSouth";
+
 
 
     [Header("Déplacement")]
@@ -20,10 +34,16 @@ public class EnnemyTower : MonoBehaviour
     [SerializeField] private float _attackTime = 2f;
     [SerializeField] private int _life = 2;
 
+    [SerializeField] private ParticleSystem _walkingParticle;
+
+
 
     private bool _asReachedObject = false;
     private bool _isAttacking = false;
     private bool _isTouchingPlayer = false;
+
+    private Vector2 _moveInput;
+    private bool _isMoving;
 
 
 
@@ -37,15 +57,23 @@ public class EnnemyTower : MonoBehaviour
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _animator = GetComponentInChildren<Animator>();
+
     }
 
 
     private void FixedUpdate()
     {
-        if(_asReachedObject == true || _isTouchingPlayer == true)
+        if (_asReachedObject == true)
         {
             _rb.linearVelocity = Vector2.zero;
+            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            return;
+        }
 
+        if (_reacheObject == null)
+        {
+            UpdateMovementAnimator(Vector2.zero, isMoving: false);
             return;
         }
         
@@ -55,17 +83,85 @@ public class EnnemyTower : MonoBehaviour
 
 
         _rb.linearVelocity = direction * _speed;
-    }
+        UpdateMovementAnimator(direction, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f);
 
+    }
+    private void UpdateMovementAnimator(Vector2 moveDir, bool isMoving)
+    {
+        if (_animator == null) return;
+
+        bool west = false;
+        bool east = false;
+        bool south = false;
+        bool north = false;
+
+        if (isMoving)
+        {
+            if (moveDir.x < -0.1f)
+            {
+                west = true;
+                _lastDirection = MovingWest;
+            }
+            else if (moveDir.x > 0.1f)
+            {
+                east = true;
+                _lastDirection = MovingEast;
+            }
+            else if (moveDir.y < -0.1f)
+            {
+                south = true;
+                _lastDirection = MovingSouth;
+            }
+            else if (moveDir.y > 0.1f)
+            {
+                north = true;
+                _lastDirection = MovingNorth;
+            }
+        }
+
+        _isMoving = moveDir.x != 0 || moveDir.y != 0;
+
+        if (_isMoving && !_walkingParticle.isPlaying)
+        {
+            _walkingParticle.Play();
+        }
+        else if (!_isMoving && _walkingParticle.isPlaying)
+        {
+            _walkingParticle.Stop();
+        }
+
+        _animator.SetBool(MovingWest, west);
+        _animator.SetBool(MovingEast, east);
+        _animator.SetBool(MovingSouth, south);
+        _animator.SetBool(MovingNorth, north);
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.TryGetComponent<TowerManager>(out TowerManager tower) && _isAttacking == false)
         {
+            if (_lastDirection == MovingWest)
+            {
+                _animator.SetBool(AttackingWest, true);
+            }
+            else if (_lastDirection == MovingEast)
+            {
+                _animator.SetBool(AttackingEast, true);
+            }
+            else if (_lastDirection == MovingSouth)
+            {
+                _animator.SetBool(AttackingSouth, true);
+            }
+            else if (_lastDirection == MovingNorth)
+            {
+                _animator.SetBool(AttackingNorth, true);
+            }
             _asReachedObject = true;
             _isAttacking = true;
             _rb.linearVelocity = Vector2.zero;
+            UpdateMovementAnimator(Vector2.zero, isMoving: false);
             StartCoroutine(AttackObjectSpeed(tower));
+           
         }
         else if (collision.TryGetComponent<Player>(out _))
         {
@@ -94,7 +190,8 @@ public class EnnemyTower : MonoBehaviour
         while(_asReachedObject == true)
         {
             tower.TakeDamage(_damage);
-
+            tower.
+           
             yield return new WaitForSeconds(_attackTime);
         }
         
