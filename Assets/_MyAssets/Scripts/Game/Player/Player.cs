@@ -20,6 +20,8 @@ public class Player : MonoBehaviour
     [Tooltip("Vitesse d'attaque du joueur")]
     [SerializeField] private float _attackDelay = 1f;
     [SerializeField] private int _damage = 1;
+
+    [SerializeField] private ParticleSystem _walkingParticle;
     
 
     //[Header("Vie")]
@@ -40,6 +42,7 @@ public class Player : MonoBehaviour
     private bool _isAttackHeld;
     private Vector2 _lastMoveDirection = Vector2.down;
     private bool _ennemyIsInFront;
+    private bool _isMoving;
    
 
 
@@ -94,6 +97,9 @@ public class Player : MonoBehaviour
 
         
 
+
+        
+
         bool west = false;
         bool east = false;
         bool south = false;
@@ -103,23 +109,38 @@ public class Player : MonoBehaviour
         {
             west = true;
             _lastMoveDirection = Vector2.left;
+            
         }  
         else if (_moveInput.x > 0.1f)
         {
             east = true;
             _lastMoveDirection = Vector2.right;
+            
         }
         else if (_moveInput.y < -0.1f)
         {
             south = true;
             _lastMoveDirection = Vector2.down;
+            
         }  
         else if (_moveInput.y > 0.1f)
         {
             north = true;
             _lastMoveDirection = Vector2.up;
+           
         }
-            
+
+        _isMoving = _moveInput.x != 0 || _moveInput.y != 0;
+
+        if (_isMoving && !_walkingParticle.isPlaying)
+        {
+            _walkingParticle.Play();
+        }
+        else if (!_isMoving && _walkingParticle.isPlaying)
+        {
+            _walkingParticle.Stop();
+        }
+
 
         _animator.SetBool(MovingWest, west);
         _animator.SetBool(MovingEast, east);
