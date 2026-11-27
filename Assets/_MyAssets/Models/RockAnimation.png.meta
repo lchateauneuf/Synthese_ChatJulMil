@@ -1,0 +1,730 @@
+fileFormatVersion: 2
+guid: d3de00ae29981044fb74253cbbaaa2af
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1587080230610699344
+    second: AnimationStatuePierre_0
+  - first:
+      213: 8713008912843583404
+    second: AnimationStatuePierre_1
+  - first:
+      213: -6891381993232969843
+    second: AnimationStatuePierre_2
+  - first:
+      213: 8546948048604092940
+    second: AnimationStatuePierre_3
+  - first:
+      213: -8197480549626633284
+    second: AnimationStatuePierre_4
+  - first:
+      213: -622760253773396878
+    second: AnimationStatuePierre_5
+  - first:
+      213: 3047197647581320277
+    second: AnimationStatuePierre_6
+  - first:
+      213: 7341080913986764675
+    second: AnimationStatuePierre_7
+  - first:
+      213: -3269016680948365649
+    second: AnimationStatuePierre_8
+  - first:
+      213: 4665344365355168010
+    second: AnimationStatuePierre_9
+  - first:
+      213: -348182619190810090
+    second: AnimationStatuePierre_10
+  - first:
+      213: 7761136006382313553
+    second: AnimationStatuePierre_11
+  - first:
+      213: -4930926021258540529
+    second: AnimationStatuePierre_12
+  - first:
+      213: -7065265047551787635
+    second: AnimationStatuePierre_13
+  - first:
+      213: -1463409569372882310
+    second: AnimationStatuePierre_14
+  - first:
+      213: 4338870217816944795
+    second: AnimationStatuePierre_15
+  - first:
+      213: 8456243026392396049
+    second: AnimationStatuePierre_16
+  - first:
+      213: 9221837003928907820
+    second: AnimationStatuePierre_17
+  - first:
+      213: -1305360986201152031
+    second: AnimationStatuePierre_18
+  - first:
+      213: -9007589917396909660
+    second: AnimationStatuePierre_19
+  - first:
+      213: 4187413685923453371
+    second: AnimationStatuePierre_20
+  - first:
+      213: -6436308803556060602
+    second: AnimationStatuePierre_21
+  - first:
+      213: 4658094649473432820
+    second: AnimationStatuePierre_22
+  - first:
+      213: -504701553997432507
+    second: AnimationStatuePierre_23
+  - first:
+      213: 2490739305184863136
+    second: AnimationStatuePierre_24
+  - first:
+      213: -1261396121493302599
+    second: AnimationStatuePierre_25
+  - first:
+      213: -200848761792023020
+    second: AnimationStatuePierre_26
+  - first:
+      213: -4727534403659826166
+    second: AnimationStatuePierre_27
+  - first:
+      213: 8904221544527699757
+    second: AnimationStatuePierre_28
+  - first:
+      213: -5826115551407703642
+    second: AnimationStatuePierre_29
+  - first:
+      213: 4731514109386130311
+    second: AnimationStatuePierre_30
+  - first:
+      213: -8065706753740569268
+    second: AnimationStatuePierre_31
+  - first:
+      213: 5721437579766819783
+    second: AnimationStatuePierre_32
+  - first:
+      213: -39806984138636982
+    second: AnimationStatuePierre_33
+  - first:
+      213: 3721641607489388781
+    second: AnimationStatuePierre_34
+  - first:
+      213: 264656640748454023
+    second: AnimationStatuePierre_35
+  - first:
+      213: 563882251473921133
+    second: AnimationStatuePierre_36
+  - first:
+      213: -3896718750347897345
+    second: AnimationStatuePierre_37
+  - first:
+      213: -5366209287949432009
+    second: AnimationStatuePierre_38
+  - first:
+      213: -7809669075168667419
+    second: AnimationStatuePierre_39
+  - first:
+      213: 8655168204127654108
+    second: AnimationStatuePierre_40
+  - first:
+      213: 9112838262737386609
+    second: AnimationStatuePierre_41
+  - first:
+      213: -8241631699101250787
+    second: AnimationStatuePierre_42
+  - first:
+      213: -3236815331773164713
+    second: AnimationStatuePierre_43
+  - first:
+      213: 4856806211129151577
+    second: AnimationStatuePierre_44
+  - first:
+      213: 4243970760315494910
+    second: AnimationStatuePierre_45
+  - first:
+      213: 5058212275701582879
+    second: AnimationStatuePierre_46
+  - first:
+      213: 2158282880347594713
+    second: AnimationStatuePierre_47
+  - first:
+      213: -2955381410419909100
+    second: AnimationStatuePierre_48
+  - first:
+      213: -4022649764118205075
+    second: AnimationStatuePierre_49
+  - first:
+      213: -5448187586886065623
+    second: AnimationStatuePierre_50
+  - first:
+      213: -4392135970367210056
+    second: AnimationStatuePierre_51
+  - first:
+      213: 3831144743947051014
+    second: AnimationStatuePierre_52
+  - first:
+      213: -5355604216173962098
+    second: AnimationStatuePierre_53
+  - first:
+      213: 4177195690527664946
+    second: AnimationStatuePierre_54
+  - first:
+      213: -6551299540111271511
+    second: AnimationStatuePierre_55
+  - first:
+      213: -1378916870548687746
+    second: AnimationStatuePierre_56
+  - first:
+      213: 7046137695471776937
+    second: AnimationStatuePierre_57
+  - first:
+      213: -7943837569005487926
+    second: AnimationStatuePierre_58
+  - first:
+      213: 6899639450683232927
+    second: AnimationStatuePierre_59
+  - first:
+      213: 1342709231671826966
+    second: AnimationStatuePierre_60
+  - first:
+      213: -4171012683010699221
+    second: AnimationStatuePierre_61
+  - first:
+      213: 7464441799013436512
+    second: AnimationStatuePierre_62
+  - first:
+      213: -872314703937427434
+    second: AnimationStatuePierre_63
+  - first:
+      213: -7235384845770222297
+    second: AnimationStatuePierre_64
+  - first:
+      213: -6154020927299976341
+    second: AnimationStatuePierre_65
+  - first:
+      213: -5409595776009876826
+    second: AnimationStatuePierre_66
+  - first:
+      213: 8402126020811205429
+    second: AnimationStatuePierre_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RockAnimation_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7de651039640d3740acc428616ea2828
+      internalID: -1268661229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f6d0675ab8367b4ba6d0804bae9b03e
+      internalID: -517066637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_2
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c77abc6b164ab83409375db169cede4d
+      internalID: -1035020909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_3
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 768
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52c28bd1c812e954eac1d0287acb56b4
+      internalID: -214293540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95be2281ff12be344841bf4560521405
+      internalID: -1983425608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 855228c7b4aced241a10d2c2ec09bbf6
+      internalID: -2029070864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40dd3dbf37da1a943a2b098c7e71f6f8
+      internalID: -1896027969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_7
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4045374884c0a3c488fb8f9e1ee52bee
+      internalID: 656454165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1b353e28bfe3b240bc7c241de01c8cd
+      internalID: -103804958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_9
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bacc0c1de5540242a538f1e6ec6d3cf
+      internalID: -480723635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_10
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dfaa5c14e0c4eb41912cc1be29597f8
+      internalID: -1658989163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_11
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 256
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd12ae0222c568940bcabd35615d280a
+      internalID: 954239491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04acf2002d312954ca35fb6b57855840
+      internalID: 189583995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_13
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1b77296d5f56034a9478e3d03fb05f5
+      internalID: -866938699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7c545426feaf5745b5cd372a3dcfb5b
+      internalID: 898247610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockAnimation_15
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 384
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0960df2dd2c089645a8943cae0b844e7
+      internalID: -1878969022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 31d0b091a81d6c94db50b77870c3e42f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":384.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      RockAnimation_0: -1268661229
+      RockAnimation_1: -517066637
+      RockAnimation_10: -1658989163
+      RockAnimation_11: 954239491
+      RockAnimation_12: 189583995
+      RockAnimation_13: -866938699
+      RockAnimation_14: 898247610
+      RockAnimation_15: -1878969022
+      RockAnimation_2: -1035020909
+      RockAnimation_3: -214293540
+      RockAnimation_4: -1983425608
+      RockAnimation_5: -2029070864
+      RockAnimation_6: -1896027969
+      RockAnimation_7: 656454165
+      RockAnimation_8: -103804958
+      RockAnimation_9: -480723635
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
