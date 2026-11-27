@@ -23,6 +23,7 @@ public class Ennemy : MonoBehaviour
     [SerializeField] private int _damage = 1;
     [SerializeField] private float _attackTime = 2f;
     [SerializeField] private int _life = 2;
+    
 
     private bool _asReachedObject = false;
     private bool _isAttacking = false;

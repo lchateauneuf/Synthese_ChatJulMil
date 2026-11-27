@@ -1,6 +1,6 @@
 using System;
 using System.Collections;
-using UnityEditor.Experimental.GraphView;
+
 using UnityEngine;
 
 public class EnnemyTower : MonoBehaviour
@@ -33,6 +33,7 @@ public class EnnemyTower : MonoBehaviour
     [SerializeField] private int _damage = 1;
     [SerializeField] private float _attackTime = 2f;
     [SerializeField] private int _life = 2;
+    [SerializeField] private int _points = 100;
 
     [SerializeField] private ParticleSystem _walkingParticle;
     [SerializeField] private GameObject _enemyDeathParticle;
@@ -56,7 +57,7 @@ public class EnnemyTower : MonoBehaviour
     /// <summary>
     /// Déclenché quand un laser du joueur détruit un ennemi, avec ses points.
     /// </summary>
-    public static event Action Killed;
+    public static event Action<int> Killed;
 
 
 
@@ -73,6 +74,13 @@ public class EnnemyTower : MonoBehaviour
     private void FixedUpdate()
     {
         if (_asReachedObject == true)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            return;
+        }
+
+        if (_isTouchingPlayer == true)
         {
             _rb.linearVelocity = Vector2.zero;
             UpdateMovementAnimator(Vector2.zero, isMoving: false);
@@ -222,7 +230,7 @@ public class EnnemyTower : MonoBehaviour
             Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
             Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
             Destroy(gameObject);
-            Killed?.Invoke();
+            Killed?.Invoke(_points);
         }
     }
 }

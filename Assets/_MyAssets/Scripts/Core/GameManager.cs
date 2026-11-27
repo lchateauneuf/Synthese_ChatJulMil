@@ -36,7 +36,7 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
 
-        //Ennemy.Killed += HandleEnemyKilled;
+        EnnemyTower.Killed += HandleEnemyKilled;
         EnemyWaveManager.WaveCompleted += HandleWaveCompleted;
         TowerManager.Died += HandleTowerDied;
 
@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
-        //Ennemy.Killed -= HandleEnemyKilled;
+        EnnemyTower.Killed -= HandleEnemyKilled;
         EnemyWaveManager.WaveCompleted -= HandleWaveCompleted;
         TowerManager.Died -= HandleTowerDied;
     }

@@ -57,7 +57,7 @@ public class Player : MonoBehaviour
     /// <summary>
     /// Le joueur est mort. Cet événement est déclenché lorsque le joueur n'a plus de vies restantes.
     /// </summary>
-    public static event Action PlayerDied;
+    //public static event Action PlayerDied;
 
 
     // Abonnement aux événements

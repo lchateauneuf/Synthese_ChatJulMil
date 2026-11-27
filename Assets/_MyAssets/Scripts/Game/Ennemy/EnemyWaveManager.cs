@@ -21,6 +21,8 @@ public class EnemyWaveManager : MonoBehaviour
 
     [SerializeField] private int _pointPerWave = 500;
 
+    [SerializeField] private AbilityManager _abilityManager;
+
     private int _waveNumber = 1;
     private int _ennemyAlive = 0;
     private bool _isSpawning = true;
@@ -70,13 +72,14 @@ public class EnemyWaveManager : MonoBehaviour
             }
 
             WaveCompleted?.Invoke(_pointPerWave);
+            _abilityManager.ShowAbilityPanel();
             _waveNumber++;
             _EnnemyPerSpawnPoint += _numberIncreasePerWave;
             yield return new WaitForSeconds(_betweenWaveDelay);
         }
     }
 
-    public void EnnemyDeath()
+    public void EnnemyDeath(int p_points)
     {
         _ennemyAlive--;
     }
