@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
-
 using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public class EnnemyTower : MonoBehaviour
 {
@@ -15,10 +15,6 @@ public class EnnemyTower : MonoBehaviour
     private const string AttackingEast = "AttackingEast";
     private const string AttackingSouth = "AttackingSouth";
     private const string AttackingNorth = "AttackingNorth";
-
-    private Rigidbody2D _rb;
-    private Animator _animator;
-    private string _lastDirection = "MovingSouth";
 
 
 
@@ -38,17 +34,16 @@ public class EnnemyTower : MonoBehaviour
     [SerializeField] private ParticleSystem _walkingParticle;
     [SerializeField] private GameObject _enemyDeathParticle;
     [SerializeField] private GameObject[] _bloodSplash;
-    [SerializeField] private Transform _bloodContainer;
+    [SerializeField] private UnityEngine.Transform _bloodContainer;
 
 
 
-
-
-
+    private Rigidbody2D _rb;
+    private Animator _animator;
+    private string _lastDirection = "MovingSouth";
     private bool _asReachedObject = false;
     private bool _isAttacking = false;
     private bool _isTouchingPlayer = false;
-
     private Vector2 _moveInput;
     private bool _isMoving;
 
@@ -221,16 +216,27 @@ public class EnnemyTower : MonoBehaviour
         Debug.Log($"vous avez fait {damage} dégats");
 
         if (_life <= 0)
-        {
-            int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
-            float randomRotation = UnityEngine.Random.Range(0f, 360f);
-            Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
-
-
-            Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
-            Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
-            Destroy(gameObject);
-            Killed?.Invoke(_points);
+        {  
+            StartCoroutine(HandleDeath());
         }
     }
+    
+
+    private IEnumerator HandleDeath()
+    {
+        yield return new WaitForSeconds(0.4f);
+
+        int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
+        float randomRotation = UnityEngine.Random.Range(0f, 360f);
+        Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
+        Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
+        Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
+        Destroy(gameObject);
+        Killed?.Invoke(_points);
+    }
 }
+
+
+
+
+

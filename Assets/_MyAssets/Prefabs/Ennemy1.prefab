@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7856661311800010209}
   - component: {fileID: 4242727337866435608}
   - component: {fileID: 4775628159982296774}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Ennemi1Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 1555749103258356441}
   - component: {fileID: 297828906859907023}
   - component: {fileID: 4111073222166211754}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Ennemy1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -242,6 +242,7 @@ MonoBehaviour:
   _damage: 1
   _attackTime: 2
   _life: 1
+  _points: 100
   _walkingParticle: {fileID: 8197416852981122741}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
   _bloodSplash:
@@ -367,6 +368,10 @@ PrefabInstance:
     - target: {fileID: 7669218992156870030, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
       propertyPath: m_Name
       value: EnnemyWalkingParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 7669218992156870030, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

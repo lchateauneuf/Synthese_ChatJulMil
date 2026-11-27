@@ -11,6 +11,11 @@ public class Player : MonoBehaviour
     private const string MovingSouth = "MovingSouth";
     private const string MovingNorth = "MovingNorth";
 
+    private const string AttackingWest = "AttackingWest";
+    private const string AttackingEast = "AttackingEast";
+    private const string AttackingSouth = "AttackingSouth";
+    private const string AttackingNorth = "AttackingNorth";
+
     [Header("Mouvement du joueur")]
     [Tooltip("Vitesse de déplacement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
@@ -43,7 +48,9 @@ public class Player : MonoBehaviour
     private Vector2 _lastMoveDirection = Vector2.down;
     private bool _ennemyIsInFront;
     private bool _isMoving;
-   
+    private string _lastDirection = "MovingSouth";
+
+
 
 
 
@@ -109,25 +116,29 @@ public class Player : MonoBehaviour
         {
             west = true;
             _lastMoveDirection = Vector2.left;
+            _lastDirection = MovingWest;
             
         }  
         else if (_moveInput.x > 0.1f)
         {
             east = true;
             _lastMoveDirection = Vector2.right;
-            
+            _lastDirection = MovingEast;
+
         }
         else if (_moveInput.y < -0.1f)
         {
             south = true;
             _lastMoveDirection = Vector2.down;
-            
-        }  
+            _lastDirection = MovingSouth;
+
+        }
         else if (_moveInput.y > 0.1f)
         {
             north = true;
             _lastMoveDirection = Vector2.up;
-           
+            _lastDirection = MovingNorth;
+
         }
 
         _isMoving = _moveInput.x != 0 || _moveInput.y != 0;
@@ -168,11 +179,35 @@ public class Player : MonoBehaviour
     private void HandleAttackPressed()
     {
         _isAttackHeld = true;
+    
+        if (_lastDirection == MovingWest)
+        {
+            _animator.SetBool(AttackingWest, true);
+        }
+        else if (_lastDirection == MovingEast)
+        {
+            _animator.SetBool(AttackingEast, true);
+        }
+        else if (_lastDirection == MovingSouth)
+        {
+            _animator.SetBool(AttackingSouth, true);
+        }
+        else if (_lastDirection == MovingNorth)
+        {
+            _animator.SetBool(AttackingNorth, true);
+        }
+
     }
+
 
     private void HandleAttackReleased()
     {
+        Debug.Log("Realeased");
         _isAttackHeld = false;
+        _animator.SetBool(AttackingWest, false);
+        _animator.SetBool(AttackingEast, false);
+        _animator.SetBool(AttackingSouth, false);
+        _animator.SetBool(AttackingNorth, false);
     }
 
     private void OnTriggerStay2D(Collider2D collision)

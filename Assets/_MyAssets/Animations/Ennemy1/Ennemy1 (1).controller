@@ -635,16 +635,16 @@ AnimatorStateMachine:
     m_Position: {x: 630, y: 150, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 348976608651852880}
-    m_Position: {x: 440, y: 240, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 8844791221489027981}
     m_Position: {x: 1040, y: 240, z: 0}
   - serializedVersion: 1
+    m_State: {fileID: 8844791221489027981}
+    m_Position: {x: 440, y: 240, z: 0}
+  - serializedVersion: 1
     m_State: {fileID: 1440686650424135231}
-    m_Position: {x: 640, y: 420, z: 0}
+    m_Position: {x: 850, y: 150, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1390764012800285904}
-    m_Position: {x: 850, y: 150, z: 0}
+    m_Position: {x: 640, y: 420, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7318815115998376860}
   - component: {fileID: 4764309607358467373}
   - component: {fileID: 1896184607298781791}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: PlayerVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: 3490395569269809003}
   - component: {fileID: 9124557007257481976}
   - component: {fileID: 4405383701021574698}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -240,7 +240,7 @@ MonoBehaviour:
   _healthPoints: 10
   _attackDelay: 1
   _damage: 1
-  _walkingParticle: {fileID: 0}
+  _walkingParticle: {fileID: 2583175752484756123}
 --- !u!58 &4405383701021574698
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -287,11 +287,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4321241668427260378, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.07
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 4321241668427260378, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.51
+      value: -0.56
       objectReference: {fileID: 0}
     - target: {fileID: 4321241668427260378, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -329,6 +329,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerWalkParticle
       objectReference: {fileID: 0}
+    - target: {fileID: 7669218992156870030, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -337,5 +341,10 @@ PrefabInstance:
 --- !u!4 &952703339542189300 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4321241668427260378, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
+  m_PrefabInstance: {fileID: 3945308050415727918}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &2583175752484756123 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1520462325231202229, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
   m_PrefabInstance: {fileID: 3945308050415727918}
   m_PrefabAsset: {fileID: 0}
