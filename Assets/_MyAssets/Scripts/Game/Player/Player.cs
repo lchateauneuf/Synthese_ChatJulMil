@@ -2,7 +2,6 @@ using UnityEngine;
 using System;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
-using System.Collections;
 
 public class Player : MonoBehaviour
 {
@@ -16,8 +15,6 @@ public class Player : MonoBehaviour
     private const string AttackingEast = "AttackingEast";
     private const string AttackingSouth = "AttackingSouth";
     private const string AttackingNorth = "AttackingNorth";
-
-    private const string PlayerSpawning = "PlayerSpawning";
 
     [Header("Mouvement du joueur")]
     [Tooltip("Vitesse de déplacement du joueur")]
@@ -52,8 +49,6 @@ public class Player : MonoBehaviour
     private bool _ennemyIsInFront;
     private bool _isMoving;
     private string _lastDirection = "MovingSouth";
-    private bool _isSpawning = false;
-    private float _spawningDuration = 0.5f;
 
 
 
@@ -93,17 +88,13 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
-        
         _rb = GetComponentInChildren<Rigidbody2D>();
         _gameInput = FindAnyObjectByType<GameInput>();
         _animator = GetComponentInChildren<Animator>();
 
         //_deathAnimation = GetComponentInChildren<Animator>();
         //_spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
-        _isSpawning = true;
-        _animator.SetBool(PlayerSpawning, true);
-        StartCoroutine(AnimationSpawn());
+        
     }
 
 
@@ -260,12 +251,5 @@ public class Player : MonoBehaviour
         }
     }
 
-    private IEnumerator AnimationSpawn()
-    {
 
-        yield return new WaitForSeconds(_spawningDuration);
-
-        _animator.SetBool(PlayerSpawning, false);
-
-    }
 }
