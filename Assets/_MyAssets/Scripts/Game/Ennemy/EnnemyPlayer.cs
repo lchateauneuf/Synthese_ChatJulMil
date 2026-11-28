@@ -12,66 +12,27 @@ public class EnnemyPlayer : MonoBehaviour
     public static event System.Action<float> EnnemyIsAttacking;
 
     [SerializeField] private float _speed = 3f;
-    [SerializeField] private float _damage = 1f;
-    [SerializeField] private float _repathInterval = 0.15f;
+
+    [SerializeField] public float _damage = 1f;
 
     private GameObject _player;
     private Rigidbody2D _rb;
-    private NavMeshAgent _agent;
-    private float _repathTimer;
+
+    private bool _isAttacking;
 
     private void Start()
     {
-        Player playerComp = FindAnyObjectByType<Player>();
-        if (playerComp != null)
-        {
-            _player = playerComp.gameObject;
-        }
-
-        if (_rb != null)
-        {
-            _agent.nextPosition = _rb.position;
-        }
-
-    }
-
-    private void Awake()
-    {
+        _player = FindAnyObjectByType<Player>().gameObject;
         _rb = GetComponentInChildren<Rigidbody2D>();
-        _agent = GetComponent<NavMeshAgent>();
-
-        _agent.updateUpAxis = false;
-        _agent.updateRotation = false;
-        _agent.updatePosition = false;
-        _agent.speed = _speed;
     }
 
     private void FixedUpdate()
     {
-        if (_player == null || _rb == null || !_agent.isOnNavMesh)
-        {
-            return;
-        }
+        
+        Vector2 playerPosition = _player.transform.position;
+        Vector2 direction = (playerPosition - _rb.position).normalized;
 
-        _repathTimer -= Time.fixedDeltaTime;
-        if(_repathTimer <= 0f)
-        {
-            _repathTimer = _repathInterval;
-            _agent.SetDestination(_player.transform.position);
-        }
-
-        _agent.nextPosition = _rb.position;
-
-        Vector2 desiredVelocity = _agent.desiredVelocity;
-        if (desiredVelocity.sqrMagnitude > 0.001f)
-        {
-            _rb.linearVelocity = desiredVelocity.normalized * _speed;
-        }
-        else
-        {
-            _rb.linearVelocity = Vector2.zero;
-        }
-
+        _rb.linearVelocity = direction * _speed;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
