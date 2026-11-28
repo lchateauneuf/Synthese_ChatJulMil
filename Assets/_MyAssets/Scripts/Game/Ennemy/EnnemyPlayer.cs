@@ -12,27 +12,59 @@ public class EnnemyPlayer : MonoBehaviour
     public static event System.Action<float> EnnemyIsAttacking;
 
     [SerializeField] private float _speed = 3f;
+    [SerializeField] private float _damage = 1f;
+    [SerializeField] private float _obstacleCheckDistance = 1.1f;
+    [SerializeField] private float _obstacleRadius = 0.35f;
+    [SerializeField] private LayerMask _obstacleMask;
 
-    [SerializeField] public float _damage = 1f;
-
-    private GameObject _player;
+    private Transform _player;
     private Rigidbody2D _rb;
 
-    private bool _isAttacking;
 
     private void Start()
     {
-        _player = FindAnyObjectByType<Player>().gameObject;
         _rb = GetComponentInChildren<Rigidbody2D>();
+
+        Player playercomp = FindAnyObjectByType<Player>();
+        if (playercomp != null)
+        {
+            _player = playercomp.transform;
+        }
     }
 
     private void FixedUpdate()
     {
-        
-        Vector2 playerPosition = _player.transform.position;
-        Vector2 direction = (playerPosition - _rb.position).normalized;
+       if (_player == null) 
+       {
+           _rb.linearVelocity = Vector2.zero;
+           return;
+       }
 
-        _rb.linearVelocity = direction * _speed;
+       Vector2 toPlayer = ((Vector2)_player.position - _rb.position).normalized;
+        Vector2 moveDir = GetAvoidanceDirection(toPlayer);
+        _rb.linearVelocity = moveDir * _speed;
+    }
+
+    private Vector2 GetAvoidanceDirection(Vector2 p_desiredDir)
+    {
+        RaycastHit2D hit = Physics2D.CircleCast(_rb.position, _obstacleRadius, p_desiredDir, _obstacleCheckDistance, _obstacleMask);
+        if (hit.collider == null)
+        {
+            return p_desiredDir;
+        }
+
+        float[] angles = { 35f, -35f, 70f, -70f, 105f, -105f };
+        foreach (float angle in angles)
+        {
+            Vector2 candidate = Quaternion.Euler(0, 0, angle) * p_desiredDir;
+            RaycastHit2D check = Physics2D.CircleCast(_rb.position, _obstacleRadius, candidate, _obstacleCheckDistance, _obstacleMask);
+            if (check.collider == null)
+            {
+                return candidate.normalized;
+            }
+        }
+
+        return p_desiredDir;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
