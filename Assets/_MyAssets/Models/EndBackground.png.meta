@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 478d6fd037ea04948bf3072731a74df3
+guid: 5c05cfde19bf1da40a7f099fddf5b7f8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2660195087753647290
-    second: Start_0
+      213: -8967684904644385167
+    second: Gemini_Generated_Image_z6xtn9z6xtn9z6xt_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Start_0
+      name: Gemini_Generated_Image_z6xtn9z6xtn9z6xt_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab49bc68659eae420800000000000000
-      internalID: 2660195087753647290
+      spriteID: 176e90197126c8380800000000000000
+      internalID: -8967684904644385167
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Start_0: 2660195087753647290
+      Gemini_Generated_Image_z6xtn9z6xtn9z6xt_0: -8967684904644385167
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
