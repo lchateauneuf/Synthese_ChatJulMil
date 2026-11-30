@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using TMPro;
+using Unity.VisualScripting;
 
 public class EnemyWaveManager : MonoBehaviour
 {
@@ -19,9 +21,14 @@ public class EnemyWaveManager : MonoBehaviour
     [Tooltip("Délai maximal entre deux ennemis, en secondes")]
     [SerializeField] private float _maxEnemyDelay = 7f;
 
+    [Tooltip("Texte qui affiche le numéro de la vague")]
+    [SerializeField] private TMP_Text _waveNumberUI;
+
     [SerializeField] private int _pointPerWave = 500;
 
     [SerializeField] private AbilityManager _abilityManager;
+
+    [SerializeField] private GameUI _gameUI;
 
     private int _waveNumber = 1;
     private int _ennemyAlive = 0;
@@ -46,8 +53,12 @@ public class EnemyWaveManager : MonoBehaviour
         StartCoroutine(SpawnEnemyCoroutine());
     }
 
+
     private IEnumerator SpawnEnemyCoroutine()
     {
+        _waveNumberUI.text = $"Vague {_waveNumber}";
+        _gameUI.ShowWaveText(_waveNumberUI);
+
         yield return new WaitForSeconds(_firstEnemyDelay);
 
         while (_isSpawning == true)
@@ -56,10 +67,17 @@ public class EnemyWaveManager : MonoBehaviour
             {
                 for (int j = 0; j < _spawnPoints.Length ; j++)
                 {
-                    _spawnPoints[j].SpawnEnemy();
-                    _ennemyAlive++;
+                    if (_waveNumber < 5)
+                    {
+                        _spawnPoints[j].SpawnEnemyTower();
+                        _ennemyAlive++;
+                    }
+                    else 
+                    {
+                        _spawnPoints[j].SpawnEnemyPlayer();
+                        _ennemyAlive++;
+                    }
 
-                   
                 } 
 
                 float delay = UnityEngine.Random.Range(_minEnemyDelay, _maxEnemyDelay);
@@ -72,8 +90,13 @@ public class EnemyWaveManager : MonoBehaviour
             }
 
             WaveCompleted?.Invoke(_pointPerWave);
-            _abilityManager.ShowAbilityPanel();
+            //_abilityManager.ShowAbilityPanel();
+
             _waveNumber++;
+            _waveNumberUI.text = $"Vague {_waveNumber}";
+            _gameUI.ShowWaveText(_waveNumberUI);
+
+
             _EnnemyPerSpawnPoint += _numberIncreasePerWave;
             yield return new WaitForSeconds(_betweenWaveDelay);
         }

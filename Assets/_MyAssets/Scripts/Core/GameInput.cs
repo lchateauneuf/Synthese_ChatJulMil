@@ -64,7 +64,7 @@ public class GameInput : MonoBehaviour
         return inputVector.normalized;
     }
 
-    private void HandleFirePerformed(InputAction.CallbackContext context)
+    private void HandleFirePerformed(InputAction.CallbackContext context) // CallbackContext est un paramètre qui contient des informations sur l'action d'entrée, comme l'état de l'action et les valeurs associées.
     {
         AttackPressed?.Invoke();
     }
