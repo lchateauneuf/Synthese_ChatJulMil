@@ -26,6 +26,11 @@ public class Player : MonoBehaviour
     [SerializeField] private float _attackDelay = 1f;
     [SerializeField] private int _damage = 1;
 
+    [Header("Reanimation")]
+    [Tooltip("Temps de réanimation du joueur")]
+    [SerializeField] private float _reviveTime = 3f;
+
+    [Header("Effets visuels")]
     [SerializeField] private ParticleSystem _walkingParticle;
     
 
@@ -50,9 +55,9 @@ public class Player : MonoBehaviour
     private bool _isMoving;
     private string _lastDirection = "MovingSouth";
 
-
-
-
+    private float _baseMovementSpeed;
+    private float _baseLifes;
+    private float _baseReviveTime;
 
     //Events
 
@@ -86,25 +91,25 @@ public class Player : MonoBehaviour
     
 
 
-    private void Awake()
+    private void Start()
     {
         _rb = GetComponentInChildren<Rigidbody2D>();
         _gameInput = FindAnyObjectByType<GameInput>();
         _animator = GetComponentInChildren<Animator>();
 
+        _baseReviveTime = _reviveTime;
+        _baseMovementSpeed = _moveSpeed;
+        _baseLifes = _healthPoints;
+
         //_deathAnimation = GetComponentInChildren<Animator>();
         //_spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        
+
     }
 
 
     private void Update()
     {
         _moveInput = _gameInput.GetVectorNormalized();
-
-        
-
-
         
 
         bool west = false;
@@ -166,8 +171,17 @@ public class Player : MonoBehaviour
 
 
         _rb.MovePosition(target);
+
+        if (_healthPoints <= 0)
+        {
+            PlayerDied();
+        }
     }
 
+    /// <summary>
+    /// Méthode pour gérer les dégâts subis par le joueur. Si le joueur reçoit des dégâts, ses points de vie sont réduits en conséquence.
+    /// </summary>
+    /// <param name="damage">Le montant de dégâts à infliger au joueur.</param>
     public void HandleDamage(float damage)
     {
         if (damage > 0)
@@ -199,10 +213,28 @@ public class Player : MonoBehaviour
 
     }
 
+    private void PlayerDied()
+    {
+        Debug.Log("Le joueur est mort");
+        _moveSpeed = 0f; // Réduit la vitesse de mouvement du joueur à zéro
+
+        // Death animation
+        if (_reviveTime > 0f)
+        {
+            _reviveTime -= Time.fixedDeltaTime;
+        }
+        else
+        {
+            _healthPoints = _baseLifes; // Réinitialise les points de vie du joueur
+            _moveSpeed = _baseMovementSpeed; // Restaure la vitesse de mouvement du joueur
+            _baseReviveTime = _reviveTime; // Réinitialise le temps de réanimation de base
+            _rb.position = new Vector2(0, -2); // Réinitialise la position du joueur à l'origine (0,-2)
+        }
+    }
 
     private void HandleAttackReleased()
     {
-        Debug.Log("Realeased");
+        Debug.Log("Released");
         _isAttackHeld = false;
         _animator.SetBool(AttackingWest, false);
         _animator.SetBool(AttackingEast, false);
