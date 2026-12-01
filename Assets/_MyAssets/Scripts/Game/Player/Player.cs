@@ -91,7 +91,7 @@ public class Player : MonoBehaviour
     
 
 
-    private void Start()
+    private void Awake()
     {
         _rb = GetComponentInChildren<Rigidbody2D>();
         _gameInput = FindAnyObjectByType<GameInput>();
