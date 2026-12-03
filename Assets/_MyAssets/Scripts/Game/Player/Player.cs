@@ -78,13 +78,17 @@ public class Player : MonoBehaviour
         EnnemyPlayer.EnnemyIsAttacking += HandleDamage;
         _gameInput.AttackPressed += HandleAttackPressed;
         _gameInput.AttackReleased += HandleAttackReleased;
+        AbilityManager.AbilityChange += HandleAbilityChange;
     }
+
+   
 
     private void OnDisable()
     {
         EnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
         _gameInput.AttackPressed -= HandleAttackPressed;
         _gameInput.AttackReleased -= HandleAttackReleased;
+        AbilityManager.AbilityChange -= HandleAbilityChange;
     }
 
     // Désabonnement aux événements
@@ -283,5 +287,21 @@ public class Player : MonoBehaviour
         }
     }
 
-
+    private void HandleAbilityChange(AbilityData p_ability)
+    {
+        switch(p_ability.Type)
+        {
+            case AbilityType.PlayerSpeed:
+                {
+                    _moveSpeed *= 1 + p_ability.Value; 
+                    break;
+                }
+            case AbilityType.PlayerDamage:
+                {
+                    _damage += (int)p_ability.Value;
+                    break;
+                }
+        }
+            
+    }
 }

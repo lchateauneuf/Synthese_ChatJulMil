@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,13 +12,15 @@ public class AbilityManager : MonoBehaviour
     [SerializeField] private GameObject _abilityPanel;
 
     private List<AbilityData> _abilityChoices = new List<AbilityData>();
+
+    public static event Action<AbilityData> AbilityChange;
     public void AbilitySelection()
     {
         _abilityChoices.Clear();
 
         for (int i = 0; i < 3; i++)
         {
-            int index = Random.Range(0, _abilities.Length);
+            int index = UnityEngine.Random.Range(0, _abilities.Length);
 
             _abilityChoices.Add(_abilities[index]);
 
@@ -31,4 +34,19 @@ public class AbilityManager : MonoBehaviour
         AbilitySelection();
         _abilityPanel.SetActive(true);
     }
+
+    public void SelectedAbility(int p_cardIndex)
+    {
+        AbilityData selectedAbility = _abilityChoices[p_cardIndex];
+        
+       AbilityChange?.Invoke(selectedAbility);
+
+        _abilityPanel.SetActive(false);
+    }
+
+    public void HideAbilityPanel()
+    {
+        _abilityPanel.SetActive(false);
+    }
+
 }

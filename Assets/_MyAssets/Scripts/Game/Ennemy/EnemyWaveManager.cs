@@ -56,10 +56,11 @@ public class EnemyWaveManager : MonoBehaviour
 
     private IEnumerator SpawnEnemyCoroutine()
     {
-        _waveNumberUI.text = $"Vague {_waveNumber}";
-        _gameUI.ShowWaveText(_waveNumberUI);
 
         yield return new WaitForSeconds(_firstEnemyDelay);
+
+        _waveNumberUI.text = $"Vague {_waveNumber}";
+        _gameUI.ShowWaveText(_waveNumberUI);
 
         while (_isSpawning == true)
         {
@@ -67,16 +68,16 @@ public class EnemyWaveManager : MonoBehaviour
             {
                 for (int j = 0; j < _spawnPoints.Length ; j++)
                 {
-                    if (_waveNumber < 5)
-                    {
+                    //if (_waveNumber < 5)
+                    //{
                         _spawnPoints[j].SpawnEnemyTower();
                         _ennemyAlive++;
-                    }
-                    else 
-                    {
-                        _spawnPoints[j].SpawnEnemyPlayer();
-                        _ennemyAlive++;
-                    }
+                    //}
+                    //else 
+                    //{
+                    //    _spawnPoints[j].SpawnEnemyPlayer();
+                    //    _ennemyAlive++;
+                    //}
 
                 } 
 
@@ -90,7 +91,10 @@ public class EnemyWaveManager : MonoBehaviour
             }
 
             WaveCompleted?.Invoke(_pointPerWave);
-            //_abilityManager.ShowAbilityPanel();
+            _abilityManager.ShowAbilityPanel();
+            yield return new WaitForSeconds(10);
+            _abilityManager.HideAbilityPanel();
+
 
             _waveNumber++;
             _waveNumberUI.text = $"Vague {_waveNumber}";

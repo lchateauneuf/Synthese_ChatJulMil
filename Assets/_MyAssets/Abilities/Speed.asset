@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   _name: speed
   _description: to go faster
-  _icon: {fileID: -855298285791758126, guid: 250ba333778f2ef43849938c9bd9fa76, type: 3}
+  _icon: {fileID: 3900354835767240466, guid: ee07407db45c64a428c176f1cacb1d96, type: 3}
   _abilityType: 0
   _value: 1

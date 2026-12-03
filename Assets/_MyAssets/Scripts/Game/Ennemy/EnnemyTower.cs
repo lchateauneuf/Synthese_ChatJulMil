@@ -54,7 +54,15 @@ public class EnnemyTower : MonoBehaviour
     /// </summary>
     public static event Action<int> Killed;
 
+    private void OnEnable()
+    {
+        AbilityManager.AbilityChange += HandleAbilityChange;
+    }
 
+    private void OnDisable()
+    {
+        AbilityManager.AbilityChange -= HandleAbilityChange;
+    }
 
     private void Awake()
     {
@@ -64,7 +72,6 @@ public class EnnemyTower : MonoBehaviour
         _bloodContainer = GameObject.Find("BloodContainer").transform;
 
     }
-
 
     private void FixedUpdate()
     {
@@ -181,8 +188,6 @@ public class EnnemyTower : MonoBehaviour
         }
     }
 
-
-
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject == _reacheObject)
@@ -233,6 +238,19 @@ public class EnnemyTower : MonoBehaviour
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
         Destroy(gameObject);
         Killed?.Invoke(_points);
+    }
+
+    private void HandleAbilityChange(AbilityData p_ability)
+    {
+        switch (p_ability.Type)
+        {
+            case AbilityType.EnemySpeed:
+                {
+                    _speed *= 1 - p_ability.Value;
+                    break;
+                }
+        }
+
     }
 }
 

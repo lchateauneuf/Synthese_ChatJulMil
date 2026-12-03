@@ -45,7 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bba21db71bcdd640bf521f9399461af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  _enemyPrefab: {fileID: 6524062250956829738, guid: 02d2527cedf297940b0446ab5ddbfbf2, type: 3}
+  _enemyTowerPrefab: {fileID: 8758169084041936560, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
+  _enemyPlayerPrefab: {fileID: 0}
   _enemyContainer: {fileID: 0}
   _spawnPositionMargin: 5
 --- !u!1 &2679623074060992179

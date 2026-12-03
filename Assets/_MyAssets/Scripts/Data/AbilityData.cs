@@ -38,6 +38,6 @@ public class AbilityData : ScriptableObject
 public enum AbilityType
 {
     PlayerSpeed,
-    Damage,
+    PlayerDamage,
     EnemySpeed
 }
