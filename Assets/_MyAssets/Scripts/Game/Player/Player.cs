@@ -77,7 +77,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
-        _rb = GetComponentInChildren<Rigidbody2D>();
+        _rb = GetComponent<Rigidbody2D>();
         _gameInput = FindAnyObjectByType<GameInput>();
         _animator = GetComponentInChildren<Animator>();
 

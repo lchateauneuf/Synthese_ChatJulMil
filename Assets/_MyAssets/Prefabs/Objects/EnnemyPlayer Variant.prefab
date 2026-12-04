@@ -122,10 +122,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnnemyPlayer
   _speed: 3
-  _reacheObject: {fileID: 7345509999662580037, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
   _damage: 1
   _attackTime: 2
-  _life: 2
+  _life: 1
   _points: 100
   _walkingParticle: {fileID: 6103966382771634738}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
@@ -136,7 +135,6 @@ MonoBehaviour:
   - {fileID: 4027447345001042644, guid: 9dcf34b09651b5d4dbf7097e1c69fd5a, type: 3}
   - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
   _bloodContainer: {fileID: 0}
-  _enemyDeathAnim: {fileID: 3753878002622304159, guid: e7e452df4fa70ee4fb5d09e5fb25bdc8, type: 3}
   _obstacleCheckDistance: 1.1
   _obstacleRadius: 0.35
   _obstacleMask:
