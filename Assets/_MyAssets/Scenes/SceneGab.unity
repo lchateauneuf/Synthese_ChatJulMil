@@ -380,7 +380,7 @@ PrefabInstance:
     - target: {fileID: 8845867694190850326, guid: 050e4ec1dd2d6ea4fab3da825478e778, type: 3}
       propertyPath: _enemyTowerPrefab
       value: 
-      objectReference: {fileID: 8758169084041936560, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
+      objectReference: {fileID: 6700778205249976887, guid: 2649d643c9b63eb4e94100860b28abaa, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -695,7 +695,7 @@ PrefabInstance:
     - target: {fileID: 8845867694190850326, guid: 050e4ec1dd2d6ea4fab3da825478e778, type: 3}
       propertyPath: _enemyTowerPrefab
       value: 
-      objectReference: {fileID: 8758169084041936560, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
+      objectReference: {fileID: 6700778205249976887, guid: 2649d643c9b63eb4e94100860b28abaa, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -980,7 +980,7 @@ PrefabInstance:
     - target: {fileID: 8845867694190850326, guid: 050e4ec1dd2d6ea4fab3da825478e778, type: 3}
       propertyPath: _enemyTowerPrefab
       value: 
-      objectReference: {fileID: 8758169084041936560, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
+      objectReference: {fileID: 6700778205249976887, guid: 2649d643c9b63eb4e94100860b28abaa, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

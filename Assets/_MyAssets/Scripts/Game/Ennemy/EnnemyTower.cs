@@ -255,6 +255,13 @@ public class EnnemyTower : MonoBehaviour
         Killed?.Invoke(_points);
     }
 
+
+
+
+
+
+
+
     private void HandleAbilityChange(AbilityData p_ability)
     {
         switch (p_ability.Type)

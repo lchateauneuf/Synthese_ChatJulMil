@@ -34,13 +34,6 @@ public class Player : MonoBehaviour
     [SerializeField] private ParticleSystem _walkingParticle;
    
 
-
-    //[Header("Vie")]
-    //[Tooltip("Points de vie du joueur")]
-    //[SerializeField] private float _maxLives = 3f;
-    //[Tooltip("Animation de la mort du joueur")]
-    //[SerializeField] private Animator _deathAnimation;
-
     private Rigidbody2D _rb;
     private GameInput _gameInput;
     private Animator _animator;
@@ -60,18 +53,6 @@ public class Player : MonoBehaviour
     private float _baseLifes;
     private float _baseReviveTime;
 
-    //Events
-
-    /// <summary>
-    /// Les vies du joueur ont changé. Le paramètre int représente le nombre de vies restantes.
-    /// </summary>
-    //public static event Action<int> LivesChanged;
-
-    /// <summary>
-    /// Le joueur est mort. Cet événement est déclenché lorsque le joueur n'a plus de vies restantes.
-    /// </summary>
-    //public static event Action PlayerDied;
-
 
     // Abonnement aux événements
     private void OnEnable()
@@ -81,8 +62,6 @@ public class Player : MonoBehaviour
         _gameInput.AttackReleased += HandleAttackReleased;
         AbilityManager.AbilityChange += HandleAbilityChange;
     }
-
-   
 
     private void OnDisable()
     {
@@ -102,13 +81,16 @@ public class Player : MonoBehaviour
         _gameInput = FindAnyObjectByType<GameInput>();
         _animator = GetComponentInChildren<Animator>();
 
-        _baseReviveTime = _reviveTime;
-        _baseMovementSpeed = _moveSpeed;
-        _baseLifes = _healthPoints;
-
         //_deathAnimation = GetComponentInChildren<Animator>();
         //_spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
+    }
+
+    private void Start()
+    {
+        _baseReviveTime = _reviveTime;
+        _baseMovementSpeed = _moveSpeed;
+        _baseLifes = _healthPoints;
     }
 
 
@@ -192,6 +174,12 @@ public class Player : MonoBehaviour
         if (damage > 0)
         {
             _healthPoints -= damage;
+            Debug.Log("la vie du jouer est descendu");
+        }
+        
+        if (_healthPoints <= 0)
+        {
+            PlayerDied();
         }
     }
 
@@ -221,6 +209,7 @@ public class Player : MonoBehaviour
     private void PlayerDied()
     {
         Debug.Log("Le joueur est mort");
+        
         _moveSpeed = 0f; // Réduit la vitesse de mouvement du joueur à zéro
 
         // Death animation
@@ -255,10 +244,10 @@ public class Player : MonoBehaviour
         }
 
 
-        if (collision.TryGetComponent<EnnemyTower>(out EnnemyTower ennemy))
+        if (collision.TryGetComponent<EnnemyPlayer>(out EnnemyPlayer ennemyPlayer))
         {
 
-            Vector2 enemyPosition = ennemy.transform.position;
+            Vector2 enemyPosition = ennemyPlayer.transform.position;
             Vector2 playerPostion = transform.position;
 
             _ennemyIsInFront = false;
@@ -281,6 +270,38 @@ public class Player : MonoBehaviour
             }
            
            if(_ennemyIsInFront == true)
+            {
+                ennemyPlayer.TakeDamage(_damage);
+                _nextAttackTime = Time.time + _attackDelay;
+            }
+        }
+
+        if (collision.TryGetComponent<EnnemyTower>(out EnnemyTower ennemy))
+        {
+
+            Vector2 enemyPosition = ennemy.transform.position;
+            Vector2 playerPostion = transform.position;
+
+            _ennemyIsInFront = false;
+
+            if (_lastMoveDirection == Vector2.up)
+            {
+                _ennemyIsInFront = enemyPosition.y > playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.down)
+            {
+                _ennemyIsInFront = enemyPosition.y < playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.left)
+            {
+                _ennemyIsInFront = enemyPosition.x < playerPostion.x;
+            }
+            else if (_lastMoveDirection == Vector2.right)
+            {
+                _ennemyIsInFront = enemyPosition.x > playerPostion.x;
+            }
+
+            if (_ennemyIsInFront == true)
             {
                 ennemy.TakeDamage(_damage);
                 _nextAttackTime = Time.time + _attackDelay;
@@ -305,4 +326,16 @@ public class Player : MonoBehaviour
         }
             
     }
+
+    //private void TakeDamage(int p_damage)
+    //{
+    //    _healthPoints -= p_damage;
+
+    //    Debug.Log($"vous avez perdu {p_damage} vie");
+
+    //    if (_healthPoints <= 0)
+    //    {
+    //        PlayerDied();
+    //    }
+    //}
 }
