@@ -185,7 +185,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.08261895, y: -0.34120452}
+  m_Offset: {x: 0.08261895, y: -0.2268407}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -195,7 +195,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.50428534, y: 0.5463817}
+  m_Size: {x: 0.50428534, y: 0.77510935}
   m_EdgeRadius: 0
 --- !u!50 &3490395569269809003
 Rigidbody2D:
@@ -240,6 +240,7 @@ MonoBehaviour:
   _healthPoints: 10
   _attackDelay: 1
   _damage: 1
+  _reviveTime: 3
   _walkingParticle: {fileID: 2583175752484756123}
 --- !u!58 &4405383701021574698
 CircleCollider2D:

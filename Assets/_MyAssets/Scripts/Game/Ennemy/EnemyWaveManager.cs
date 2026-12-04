@@ -7,34 +7,46 @@ using Unity.VisualScripting;
 public class EnemyWaveManager : MonoBehaviour
 {
 
-
+    [Header("Spawn Points")]
+    [Tooltip("assignation de tout les point de spawn de la carte")]
     [SerializeField] SpawnManager[] _spawnPoints;
-
+    [Tooltip("assignation du nombre d'ennemi apparissant par point de spawn")]
     [SerializeField] private int _EnnemyPerSpawnPoint = 3;
-
+    [Tooltip("assignation du nombre d'ennemi augmentant a chaque vague")]
     [SerializeField] private int _numberIncreasePerWave = 2;
 
+    [Header("Gestion du temps")]
+    [Tooltip("Temps entre chaque vague d'ennemi")]
     [SerializeField] private float _betweenWaveDelay = 10f;
+    [Tooltip("Temps avant l'apparition du premier ennemi")]
     [SerializeField] private float _firstEnemyDelay = 3f;
     [Tooltip("Délai minimal entre deux ennemis, en secondes")]
     [SerializeField] private float _minEnemyDelay = 4f;
     [Tooltip("Délai maximal entre deux ennemis, en secondes")]
     [SerializeField] private float _maxEnemyDelay = 7f;
 
+    [Header("UI et Scripts")]
     [Tooltip("Texte qui affiche le numéro de la vague")]
     [SerializeField] private TMP_Text _waveNumberUI;
-
-    [SerializeField] private int _pointPerWave = 500;
-
+    [Tooltip("assignation du script AbilityManager")]
     [SerializeField] private AbilityManager _abilityManager;
-
+    [Tooltip("assignation du script GameUI")]
     [SerializeField] private GameUI _gameUI;
+
+    [Header("Points et difficulté")]
+    [SerializeField] private int _pointPerWave = 500;
+    [SerializeField] private float _difficultyPourcentageAugmentation;
+
+    
 
     private int _waveNumber = 1;
     private int _ennemyAlive = 0;
     private bool _isSpawning = true;
 
+
+
     public static event Action<int> WaveCompleted;
+    public static event Action<float> DifficultyChanged;
     private void OnEnable()
     {
         EnnemyTower.Killed += EnnemyDeath;
@@ -94,7 +106,7 @@ public class EnemyWaveManager : MonoBehaviour
             _abilityManager.ShowAbilityPanel();
             yield return new WaitForSeconds(10);
             _abilityManager.HideAbilityPanel();
-
+            DifficultyChanged?.Invoke(_difficultyPourcentageAugmentation);
 
             _waveNumber++;
             _waveNumberUI.text = $"Vague {_waveNumber}";

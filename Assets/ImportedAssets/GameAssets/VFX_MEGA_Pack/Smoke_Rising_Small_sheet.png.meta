@@ -1,61 +1,70 @@
 fileFormatVersion: 2
-guid: 40925c9310677c04ca21806cb7eda94d
+guid: 7bf8baadd1db4be43924f21d5d231a29
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2493852180113666764
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_0
+      213: -3526411836449889488
+    second: Smoke_Rising_Small_sheet_0
   - first:
-      213: -4740139617837304061
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_1
+      213: -1846391437245913290
+    second: Smoke_Rising_Small_sheet_1
   - first:
-      213: 2132219471488969177
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_2
+      213: -1312545906010713095
+    second: Smoke_Rising_Small_sheet_2
   - first:
-      213: 7771729188838086437
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_3
+      213: 6425715720184819927
+    second: Smoke_Rising_Small_sheet_3
   - first:
-      213: 1539439607760155893
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_4
+      213: -3134675495684394031
+    second: Smoke_Rising_Small_sheet_4
   - first:
-      213: 4896731851582790417
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_5
+      213: -7640304108482115875
+    second: Smoke_Rising_Small_sheet_5
   - first:
-      213: -1590690846577842287
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_6
+      213: 1176308829661381812
+    second: Smoke_Rising_Small_sheet_6
   - first:
-      213: 3102346672402775137
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_7
+      213: 7121977262356108893
+    second: Smoke_Rising_Small_sheet_7
   - first:
-      213: 4053197643160017742
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_8
+      213: 669484818925556809
+    second: Smoke_Rising_Small_sheet_8
   - first:
-      213: 4448815312637842422
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_9
+      213: -2692882400582803235
+    second: Smoke_Rising_Small_sheet_9
   - first:
-      213: 5225511122359568957
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_10
+      213: 800523732001089081
+    second: Smoke_Rising_Small_sheet_10
   - first:
-      213: -568572209422242055
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_11
+      213: 1564358290527870138
+    second: Smoke_Rising_Small_sheet_11
   - first:
-      213: 7202780293390765213
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_12
+      213: 3006725066636430222
+    second: Smoke_Rising_Small_sheet_12
   - first:
-      213: -9132327880262386224
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_13
+      213: -4088249294725760796
+    second: Smoke_Rising_Small_sheet_13
   - first:
-      213: -2833907073610678074
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_14
+      213: 6298860594101227257
+    second: Smoke_Rising_Small_sheet_14
   - first:
-      213: 2169442058409279305
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_15
+      213: 7054129021627844924
+    second: Smoke_Rising_Small_sheet_15
   - first:
-      213: -1186118348774691879
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_16
+      213: -3107921650425788824
+    second: Smoke_Rising_Small_sheet_16
   - first:
-      213: 1831322964055211237
-    second: Pixelart Study - Expression Sheet - Profile - 16x16_17
+      213: 1768528384714053472
+    second: Smoke_Rising_Small_sheet_17
+  - first:
+      213: -6850540778399674008
+    second: Smoke_Rising_Small_sheet_18
+  - first:
+      213: 8543229131625822136
+    second: Smoke_Rising_Small_sheet_19
+  - first:
+      213: -4850171393270460440
+    second: Smoke_Rising_Small_sheet_20
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -164,13 +173,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_0
+      name: Smoke_Rising_Small_sheet_0
       rect:
         serializedVersion: 2
-        x: 33
-        y: 287
-        width: 14
-        height: 13
+        x: 4
+        y: 2
+        width: 18
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -179,20 +188,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 43dcdf9b7ae046dd0800000000000000
-      internalID: -2493852180113666764
+      spriteID: 033eba45e1baf0fc0800000000000000
+      internalID: -3526411836449889488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_1
+      name: Smoke_Rising_Small_sheet_1
       rect:
         serializedVersion: 2
-        x: 65
-        y: 287
-        width: 14
-        height: 13
+        x: 10
+        y: 34
+        width: 11
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -201,20 +210,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3073d05c124a73eb0800000000000000
-      internalID: -4740139617837304061
+      spriteID: 63762aa35cc4066e0800000000000000
+      internalID: -1846391437245913290
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_2
+      name: Smoke_Rising_Small_sheet_2
       rect:
         serializedVersion: 2
-        x: 97
-        y: 287
-        width: 14
-        height: 13
+        x: 27
+        y: 2
+        width: 19
+        height: 41
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -223,20 +232,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d96545ff4a279d10800000000000000
-      internalID: 2132219471488969177
+      spriteID: 9f396d0e376e8cde0800000000000000
+      internalID: -1312545906010713095
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_3
+      name: Smoke_Rising_Small_sheet_3
       rect:
         serializedVersion: 2
-        x: 33
-        y: 255
-        width: 14
-        height: 13
+        x: 51
+        y: 3
+        width: 18
+        height: 38
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -245,20 +254,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5279a37558abadb60800000000000000
-      internalID: 7771729188838086437
+      spriteID: 7d07241176abc2950800000000000000
+      internalID: 6425715720184819927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_4
+      name: Smoke_Rising_Small_sheet_4
       rect:
         serializedVersion: 2
-        x: 65
-        y: 255
-        width: 14
-        height: 13
+        x: 74
+        y: 2
+        width: 19
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -267,20 +276,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f4f5bdba203d5510800000000000000
-      internalID: 1539439607760155893
+      spriteID: 1d33c91be356f74d0800000000000000
+      internalID: -3134675495684394031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_5
+      name: Smoke_Rising_Small_sheet_5
       rect:
         serializedVersion: 2
-        x: 97
-        y: 255
-        width: 14
-        height: 13
+        x: 99
+        y: 2
+        width: 19
+        height: 42
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -289,20 +298,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 11bdeedccafa4f340800000000000000
-      internalID: 4896731851582790417
+      spriteID: dd647f5b4ef28f590800000000000000
+      internalID: -7640304108482115875
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_6
+      name: Smoke_Rising_Small_sheet_6
       rect:
         serializedVersion: 2
-        x: 33
-        y: 223
-        width: 14
-        height: 13
+        x: 123
+        y: 2
+        width: 19
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -311,20 +320,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 19723465a1bbce9e0800000000000000
-      internalID: -1590690846577842287
+      spriteID: 4b44f12f5a6135010800000000000000
+      internalID: 1176308829661381812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_7
+      name: Smoke_Rising_Small_sheet_7
       rect:
         serializedVersion: 2
-        x: 65
-        y: 223
-        width: 14
-        height: 13
+        x: 147
+        y: 3
+        width: 19
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -333,20 +342,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16cbea29cdfbd0b20800000000000000
-      internalID: 3102346672402775137
+      spriteID: d561525169856d260800000000000000
+      internalID: 7121977262356108893
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_8
+      name: Smoke_Rising_Small_sheet_8
       rect:
         serializedVersion: 2
-        x: 97
-        y: 223
-        width: 14
-        height: 13
+        x: 170
+        y: 2
+        width: 19
+        height: 42
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -355,20 +364,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e4bd00d18c9df3830800000000000000
-      internalID: 4053197643160017742
+      spriteID: 944139e45ec7a4900800000000000000
+      internalID: 669484818925556809
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_9
+      name: Smoke_Rising_Small_sheet_9
       rect:
         serializedVersion: 2
-        x: 33
-        y: 191
-        width: 14
-        height: 13
+        x: 194
+        y: 2
+        width: 18
+        height: 37
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -377,20 +386,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6f3d81db4fd5dbd30800000000000000
-      internalID: 4448815312637842422
+      spriteID: dd06c5369b5f0aad0800000000000000
+      internalID: -2692882400582803235
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_10
+      name: Smoke_Rising_Small_sheet_10
       rect:
         serializedVersion: 2
-        x: 65
-        y: 191
-        width: 14
-        height: 13
+        x: 216
+        y: 2
+        width: 22
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -399,20 +408,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d3a481a0eaeb48840800000000000000
-      internalID: 5225511122359568957
+      spriteID: 936e138c7180c1b00800000000000000
+      internalID: 800523732001089081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_11
+      name: Smoke_Rising_Small_sheet_11
       rect:
         serializedVersion: 2
-        x: 97
-        y: 191
-        width: 14
-        height: 13
+        x: 224
+        y: 35
+        width: 12
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -421,20 +430,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9fe6a3486960c18f0800000000000000
-      internalID: -568572209422242055
+      spriteID: abcd950b397b5b510800000000000000
+      internalID: 1564358290527870138
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_12
+      name: Smoke_Rising_Small_sheet_12
       rect:
         serializedVersion: 2
-        x: 33
-        y: 159
-        width: 14
-        height: 13
+        x: 240
+        y: 2
+        width: 22
+        height: 41
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -443,20 +452,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d9c8dbec38a65f360800000000000000
-      internalID: 7202780293390765213
+      spriteID: e8b802e84880ab920800000000000000
+      internalID: 3006725066636430222
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_13
+      name: Smoke_Rising_Small_sheet_13
       rect:
         serializedVersion: 2
-        x: 65
-        y: 159
-        width: 14
-        height: 13
+        x: 264
+        y: 2
+        width: 21
+        height: 39
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -465,20 +474,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0dd70949d24734180800000000000000
-      internalID: -9132327880262386224
+      spriteID: 4e831aa4dee9347c0800000000000000
+      internalID: -4088249294725760796
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_14
+      name: Smoke_Rising_Small_sheet_14
       rect:
         serializedVersion: 2
-        x: 97
-        y: 159
-        width: 14
-        height: 13
+        x: 287
+        y: 2
+        width: 21
+        height: 41
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -487,20 +496,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6c008fef780fba8d0800000000000000
-      internalID: -2833907073610678074
+      spriteID: 9fe0c19665c0a6750800000000000000
+      internalID: 6298860594101227257
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_15
+      name: Smoke_Rising_Small_sheet_15
       rect:
         serializedVersion: 2
-        x: 33
-        y: 127
-        width: 14
-        height: 13
+        x: 314
+        y: 2
+        width: 19
+        height: 41
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -509,20 +518,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 94ff644de086b1e10800000000000000
-      internalID: 2169442058409279305
+      spriteID: c39c6e588fc45e160800000000000000
+      internalID: 7054129021627844924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_16
+      name: Smoke_Rising_Small_sheet_16
       rect:
         serializedVersion: 2
-        x: 65
-        y: 127
-        width: 14
-        height: 13
+        x: 338
+        y: 2
+        width: 19
+        height: 41
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -531,20 +540,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9db26b765af0a8fe0800000000000000
-      internalID: -1186118348774691879
+      spriteID: 86600a4b9b17ed4d0800000000000000
+      internalID: -3107921650425788824
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixelart Study - Expression Sheet - Profile - 16x16_17
+      name: Smoke_Rising_Small_sheet_17
       rect:
         serializedVersion: 2
-        x: 97
-        y: 127
-        width: 14
-        height: 13
+        x: 361
+        y: 2
+        width: 19
+        height: 39
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -553,8 +562,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ecb685788a2a6910800000000000000
-      internalID: 1831322964055211237
+      spriteID: 067931222331b8810800000000000000
+      internalID: 1768528384714053472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Rising_Small_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 2
+        width: 18
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861d820357dfde0a0800000000000000
+      internalID: -6850540778399674008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Rising_Small_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 26
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7735991a5af8670800000000000000
+      internalID: 8543229131625822136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Rising_Small_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 3
+        width: 18
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef4a5ca0dab0bcb0800000000000000
+      internalID: -4850171393270460440
       vertices: []
       indices: 
       edges: []
@@ -573,24 +648,27 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Pixelart Study - Expression Sheet - Profile - 16x16_0: -2493852180113666764
-      Pixelart Study - Expression Sheet - Profile - 16x16_1: -4740139617837304061
-      Pixelart Study - Expression Sheet - Profile - 16x16_10: 5225511122359568957
-      Pixelart Study - Expression Sheet - Profile - 16x16_11: -568572209422242055
-      Pixelart Study - Expression Sheet - Profile - 16x16_12: 7202780293390765213
-      Pixelart Study - Expression Sheet - Profile - 16x16_13: -9132327880262386224
-      Pixelart Study - Expression Sheet - Profile - 16x16_14: -2833907073610678074
-      Pixelart Study - Expression Sheet - Profile - 16x16_15: 2169442058409279305
-      Pixelart Study - Expression Sheet - Profile - 16x16_16: -1186118348774691879
-      Pixelart Study - Expression Sheet - Profile - 16x16_17: 1831322964055211237
-      Pixelart Study - Expression Sheet - Profile - 16x16_2: 2132219471488969177
-      Pixelart Study - Expression Sheet - Profile - 16x16_3: 7771729188838086437
-      Pixelart Study - Expression Sheet - Profile - 16x16_4: 1539439607760155893
-      Pixelart Study - Expression Sheet - Profile - 16x16_5: 4896731851582790417
-      Pixelart Study - Expression Sheet - Profile - 16x16_6: -1590690846577842287
-      Pixelart Study - Expression Sheet - Profile - 16x16_7: 3102346672402775137
-      Pixelart Study - Expression Sheet - Profile - 16x16_8: 4053197643160017742
-      Pixelart Study - Expression Sheet - Profile - 16x16_9: 4448815312637842422
+      Smoke_Rising_Small_sheet_0: -3526411836449889488
+      Smoke_Rising_Small_sheet_1: -1846391437245913290
+      Smoke_Rising_Small_sheet_10: 800523732001089081
+      Smoke_Rising_Small_sheet_11: 1564358290527870138
+      Smoke_Rising_Small_sheet_12: 3006725066636430222
+      Smoke_Rising_Small_sheet_13: -4088249294725760796
+      Smoke_Rising_Small_sheet_14: 6298860594101227257
+      Smoke_Rising_Small_sheet_15: 7054129021627844924
+      Smoke_Rising_Small_sheet_16: -3107921650425788824
+      Smoke_Rising_Small_sheet_17: 1768528384714053472
+      Smoke_Rising_Small_sheet_18: -6850540778399674008
+      Smoke_Rising_Small_sheet_19: 8543229131625822136
+      Smoke_Rising_Small_sheet_2: -1312545906010713095
+      Smoke_Rising_Small_sheet_20: -4850171393270460440
+      Smoke_Rising_Small_sheet_3: 6425715720184819927
+      Smoke_Rising_Small_sheet_4: -3134675495684394031
+      Smoke_Rising_Small_sheet_5: -7640304108482115875
+      Smoke_Rising_Small_sheet_6: 1176308829661381812
+      Smoke_Rising_Small_sheet_7: 7121977262356108893
+      Smoke_Rising_Small_sheet_8: 669484818925556809
+      Smoke_Rising_Small_sheet_9: -2692882400582803235
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

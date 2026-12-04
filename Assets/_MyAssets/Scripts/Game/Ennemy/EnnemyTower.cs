@@ -57,11 +57,13 @@ public class EnnemyTower : MonoBehaviour
     private void OnEnable()
     {
         AbilityManager.AbilityChange += HandleAbilityChange;
+        EnemyWaveManager.DifficultyChanged += HandleDifficultyChange;
     }
 
     private void OnDisable()
     {
         AbilityManager.AbilityChange -= HandleAbilityChange;
+        EnemyWaveManager.DifficultyChanged -= HandleDifficultyChange;
     }
 
     private void Awake()
@@ -251,6 +253,12 @@ public class EnnemyTower : MonoBehaviour
                 }
         }
 
+    }
+
+    private void HandleDifficultyChange(float p_augmentationPourcentage)
+    {
+       _speed += p_augmentationPourcentage;
+       _attackTime += p_augmentationPourcentage;
     }
 }
 
