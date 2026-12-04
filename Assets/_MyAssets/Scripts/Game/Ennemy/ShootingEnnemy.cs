@@ -3,6 +3,8 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
+
 public class ShootingEnnemy : MonoBehaviour
 {
     private const string MovingWest = "MovingWest";
@@ -25,6 +27,11 @@ public class ShootingEnnemy : MonoBehaviour
     /// </summary>
     public static event Action<int> Killed;
 
+
+    [Header("Données")]
+    [Tooltip("Caractéristiques de ce type d'ennemi")]
+    [SerializeField] private ProjectileData _data;
+    
     [Header("Déplacement")]
     [SerializeField] private float _speed = 3f;
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
@@ -38,10 +45,15 @@ public class ShootingEnnemy : MonoBehaviour
     [SerializeField] private int _points = 100;
     [SerializeField] private float _attackRange = 6f;
 
+    [Header("Particules")]
     [SerializeField] private ParticleSystem _walkingParticle;
     [SerializeField] private GameObject _enemyDeathParticle;
     [SerializeField] private GameObject[] _bloodSplash;
     [SerializeField] private Transform _bloodContainer;
+
+    [Header("Tir")]
+    [Tooltip("Point de départ des lasers ennemis")]
+    [SerializeField] private Transform _firePoint;
 
     private Transform _player;
     private Rigidbody2D _rb;
@@ -49,6 +61,8 @@ public class ShootingEnnemy : MonoBehaviour
     private string _lastDirection = "MovingSouth";
     private bool _isNearPlayer = false;
     private bool _isMoving;
+    private float _nextFireTime;
+
 
     private void Awake()
     {
@@ -117,6 +131,8 @@ public class ShootingEnnemy : MonoBehaviour
                 _rb.linearVelocity = Vector2.zero;
                 UpdateMovementAnimator(Vector2.zero, isMoving: false);
                 StartCoroutine(AttackPlayerSpeed());
+                
+
             }
             return;
         }
@@ -134,6 +150,7 @@ public class ShootingEnnemy : MonoBehaviour
         }
 
     }
+
 
     private Vector2 GetAvoidanceDirection(Vector2 p_desiredDir)
     {
@@ -223,7 +240,11 @@ public class ShootingEnnemy : MonoBehaviour
     {
         while (_isNearPlayer == true)
         {
-            EnnemyIsAttacking?.Invoke(_damage);
+            ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
+            thrownObject.SetReacheObject(_player);
+            thrownObject.AddSpeed(_speed);
+            Debug.Log("Coroutine started");
+
             yield return new WaitForSeconds(_attackTime);
         }
 

@@ -326,7 +326,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8758169084041936560, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -482,6 +482,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e735b2bd05702474892f47838427acd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootingEnnemy
+  _data: {fileID: 0}
   _speed: 3
   _obstacleCheckDistance: 1.1
   _obstacleRadius: 0.35
@@ -502,6 +503,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   _bloodContainer: {fileID: 1444200343}
+  _firePoint: {fileID: 0}
 --- !u!1001 &2032293733
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -567,6 +569,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
+--- !u!1001 &2689088232413059420
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 114291177814721389, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: fbab1c1830c8f1e42adf2160808acb2b, type: 2}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.7530355
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.38404217
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055690570458996315, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688395377294707718, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: m_Name
+      value: Skeleton
+      objectReference: {fileID: 0}
+    - target: {fileID: 6736529932618468189, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
+      propertyPath: _bloodContainer
+      value: 
+      objectReference: {fileID: 1444200343}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
 --- !u!1001 &9054068677744184884
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -634,3 +701,4 @@ SceneRoots:
   - {fileID: 2032293733}
   - {fileID: 354739798}
   - {fileID: 596384911}
+  - {fileID: 2689088232413059420}

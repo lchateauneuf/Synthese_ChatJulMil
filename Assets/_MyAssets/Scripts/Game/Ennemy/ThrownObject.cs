@@ -1,0 +1,78 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+[RequireComponent(typeof(Rigidbody2D))]
+
+public class ThrownObject : MonoBehaviour
+{
+    // Marge au-delà du bord de l'écran avant la destruction, en unités
+    private const float OffScreenMargin = 1f;
+
+    [Header("Paramètre du projectile")]
+    [Tooltip("Vitesse de l'objet, en unités par seconde")]
+    [SerializeField] private float _speed = 12f;
+    [Tooltip("Projectile à tête chercheuse")]
+    [SerializeField] private bool _isFollowing;
+    [Tooltip("Direction : vers quoi l'objet se dirige")]
+    [SerializeField] private Transform _reacheObject;
+
+
+
+    private Rigidbody2D _rb;
+    private float _limitY;
+    private Vector2 _direction;
+    private bool _hasThrown;
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        _limitY = Camera.main != null ? Camera.main.orthographicSize + OffScreenMargin : 10f;
+    }
+
+    public void SetReacheObject(Transform target)
+    {
+        _reacheObject = target;
+    }
+    private void FixedUpdate()
+    {
+        // Sorti de l'écran par le haut ou par le bas : il ne touchera plus rien
+        if (Mathf.Abs(_rb.position.y) > _limitY)
+        {
+            Destroy(gameObject);
+        }
+
+        if (_isFollowing == true && _reacheObject != null)
+        {
+            _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
+            _rb.linearVelocity = _direction * _speed;
+            _limitY = Camera.main.orthographicSize + OffScreenMargin;
+        }
+
+        if (_isFollowing == false && _hasThrown == false && _reacheObject != null)
+        {
+            _hasThrown = true;
+            _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
+            _rb.linearVelocity = _direction * _speed;
+            RotateProjectile();
+            _limitY = Camera.main.orthographicSize + OffScreenMargin;
+        }
+    }
+
+    private void RotateProjectile()
+    {
+        if (_direction.sqrMagnitude > 0.0001f) 
+        {
+            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg + 90f;
+            _rb.rotation = angle;
+        }
+
+    }
+    /// <summary>
+    /// Ajoute une vitesse à celle du laser, juste après sa création.
+    /// </summary>
+    /// <param name="extraSpeed">Vitesse ajoutée, en unités par seconde.</param>
+    public void AddSpeed(float extraSpeed)
+    {
+        _speed += extraSpeed;
+    }
+}
