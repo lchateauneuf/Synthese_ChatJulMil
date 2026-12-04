@@ -9,9 +9,11 @@ public class TowerManager : MonoBehaviour
     [SerializeField] private int _startingLives = 3;
 
     [SerializeField] private Slider _healtBar;
-
+    [SerializeField] private GameObject[] _smokeParticle;
+    [SerializeField] private GameObject _TowerExplosion;
 
     private int _lives;
+    private int _smokeIndex;
 
 
     /// <summary>
@@ -24,6 +26,7 @@ public class TowerManager : MonoBehaviour
     private void Awake()
     {
         _lives = _startingLives;
+        _smokeIndex = _startingLives/4;
 
         _healtBar.maxValue = _startingLives;
         _healtBar.value = _lives;
@@ -44,6 +47,20 @@ public class TowerManager : MonoBehaviour
         }
 
         _lives -= p_damage;
+        
+        if(_lives == 3 *_smokeIndex)
+        {
+            _smokeParticle[0].SetActive(true);
+        }
+        else if (_lives == 2 * _smokeIndex)
+        {
+            _smokeParticle[1].SetActive(true);
+        }
+        if (_lives == _smokeIndex)
+        {
+            _smokeParticle[2].SetActive(true);
+        }
+      
         _healtBar.value = _lives;
         LivesChanged?.Invoke(_lives);
         Debug.Log(_lives);
@@ -54,6 +71,8 @@ public class TowerManager : MonoBehaviour
         }
 
         Died?.Invoke();
+        Instantiate(_TowerExplosion, transform.position, Quaternion.identity);
         Destroy(gameObject);
+        
     }
 }

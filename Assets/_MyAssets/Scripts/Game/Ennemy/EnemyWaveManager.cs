@@ -106,6 +106,7 @@ public class EnemyWaveManager : MonoBehaviour
             _abilityManager.ShowAbilityPanel();
             yield return new WaitForSeconds(10);
             _abilityManager.HideAbilityPanel();
+            
             DifficultyChanged?.Invoke(_difficultyPourcentageAugmentation);
 
             _waveNumber++;

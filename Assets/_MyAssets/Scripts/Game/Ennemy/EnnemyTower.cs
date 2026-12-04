@@ -16,6 +16,7 @@ public class EnnemyTower : MonoBehaviour
     private const string AttackingSouth = "AttackingSouth";
     private const string AttackingNorth = "AttackingNorth";
 
+    private const string IsDead = "IsDead";
 
 
     [Header("Déplacement")]
@@ -35,6 +36,7 @@ public class EnnemyTower : MonoBehaviour
     [SerializeField] private GameObject _enemyDeathParticle;
     [SerializeField] private GameObject[] _bloodSplash;
     [SerializeField] private UnityEngine.Transform _bloodContainer;
+    [SerializeField] private GameObject _enemyDeathAnim;
 
 
 
@@ -238,6 +240,10 @@ public class EnnemyTower : MonoBehaviour
         Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
         Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
+        Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+        _animator.SetBool(IsDead, true);
+        _rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        yield return new WaitForSeconds(1.2f);
         Destroy(gameObject);
         Killed?.Invoke(_points);
     }

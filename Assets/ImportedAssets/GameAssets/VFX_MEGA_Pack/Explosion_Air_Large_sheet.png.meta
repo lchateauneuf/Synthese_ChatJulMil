@@ -1,0 +1,738 @@
+fileFormatVersion: 2
+guid: 17f1f03501af2b143838461ee7347edb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3106212232106367614
+    second: Explosion_Air_Large_sheet_0
+  - first:
+      213: 5073690137242508472
+    second: Explosion_Air_Large_sheet_1
+  - first:
+      213: 552805329874646518
+    second: Explosion_Air_Large_sheet_2
+  - first:
+      213: 4008861475651985924
+    second: Explosion_Air_Large_sheet_3
+  - first:
+      213: -6932489411307396280
+    second: Explosion_Air_Large_sheet_4
+  - first:
+      213: -2780125938574967562
+    second: Explosion_Air_Large_sheet_5
+  - first:
+      213: 7554249539095569210
+    second: Explosion_Air_Large_sheet_6
+  - first:
+      213: 2260570690515216728
+    second: Explosion_Air_Large_sheet_7
+  - first:
+      213: 5485810929445472207
+    second: Explosion_Air_Large_sheet_8
+  - first:
+      213: -7269549349194443110
+    second: Explosion_Air_Large_sheet_9
+  - first:
+      213: -4792210658663321175
+    second: Explosion_Air_Large_sheet_10
+  - first:
+      213: 1006040685046571476
+    second: Explosion_Air_Large_sheet_11
+  - first:
+      213: 3980526389595701041
+    second: Explosion_Air_Large_sheet_12
+  - first:
+      213: -4267475951512878449
+    second: Explosion_Air_Large_sheet_13
+  - first:
+      213: 1696557286309025082
+    second: Explosion_Air_Large_sheet_14
+  - first:
+      213: 8033421979596265620
+    second: Explosion_Air_Large_sheet_15
+  - first:
+      213: 1075705260898296972
+    second: Explosion_Air_Large_sheet_16
+  - first:
+      213: 1910846113730911885
+    second: Explosion_Air_Large_sheet_17
+  - first:
+      213: 233752213682257799
+    second: Explosion_Air_Large_sheet_18
+  - first:
+      213: -4322861019826563579
+    second: Explosion_Air_Large_sheet_19
+  - first:
+      213: -7893660267316128022
+    second: Explosion_Air_Large_sheet_20
+  - first:
+      213: -120165037059032018
+    second: Explosion_Air_Large_sheet_21
+  - first:
+      213: 7666583610754163279
+    second: Explosion_Air_Large_sheet_22
+  - first:
+      213: 6826312767001030485
+    second: Explosion_Air_Large_sheet_23
+  - first:
+      213: -2033060860788687949
+    second: Explosion_Air_Large_sheet_24
+  - first:
+      213: 5100332645642364201
+    second: Explosion_Air_Large_sheet_25
+  - first:
+      213: -3132742526791059226
+    second: Explosion_Air_Large_sheet_26
+  - first:
+      213: 3750771647724510322
+    second: Explosion_Air_Large_sheet_27
+  - first:
+      213: -2571262595850149070
+    second: Explosion_Air_Large_sheet_28
+  - first:
+      213: -1272279098360311959
+    second: Explosion_Air_Large_sheet_29
+  - first:
+      213: 8041123978911067016
+    second: Explosion_Air_Large_sheet_30
+  - first:
+      213: 8890310614704438888
+    second: Explosion_Air_Large_sheet_31
+  - first:
+      213: 4238913422250693998
+    second: Explosion_Air_Large_sheet_32
+  - first:
+      213: -2741356162045783721
+    second: Explosion_Air_Large_sheet_33
+  - first:
+      213: -5314222560651232491
+    second: Explosion_Air_Large_sheet_34
+  - first:
+      213: 2711118725077190607
+    second: Explosion_Air_Large_sheet_35
+  - first:
+      213: -5050878383913172505
+    second: Explosion_Air_Large_sheet_36
+  - first:
+      213: -8114749472111200789
+    second: Explosion_Air_Large_sheet_37
+  - first:
+      213: -914731791883613396
+    second: Explosion_Air_Large_sheet_38
+  - first:
+      213: 2504540689446138723
+    second: Explosion_Air_Large_sheet_39
+  - first:
+      213: -2737209801670499361
+    second: Explosion_Air_Large_sheet_40
+  - first:
+      213: -4790306493068998905
+    second: Explosion_Air_Large_sheet_41
+  - first:
+      213: 2974246550480483729
+    second: Explosion_Air_Large_sheet_42
+  - first:
+      213: 8967110364501006146
+    second: Explosion_Air_Large_sheet_43
+  - first:
+      213: 8203887536727406883
+    second: Explosion_Air_Large_sheet_44
+  - first:
+      213: 411726393043711111
+    second: Explosion_Air_Large_sheet_45
+  - first:
+      213: 2066254532892619977
+    second: Explosion_Air_Large_sheet_46
+  - first:
+      213: 621389698334424976
+    second: Explosion_Air_Large_sheet_47
+  - first:
+      213: 6481035380534867139
+    second: Explosion_Air_Large_sheet_48
+  - first:
+      213: -7216459249108799169
+    second: Explosion_Air_Large_sheet_49
+  - first:
+      213: 1282442157856874439
+    second: Explosion_Air_Large_sheet_50
+  - first:
+      213: -7297274685136179644
+    second: Explosion_Air_Large_sheet_51
+  - first:
+      213: -838080650453897052
+    second: Explosion_Air_Large_sheet_52
+  - first:
+      213: -6424904631041370168
+    second: Explosion_Air_Large_sheet_53
+  - first:
+      213: -5002103463048507071
+    second: Explosion_Air_Large_sheet_54
+  - first:
+      213: 7746743080181100346
+    second: Explosion_Air_Large_sheet_55
+  - first:
+      213: -7815789866978442742
+    second: Explosion_Air_Large_sheet_56
+  - first:
+      213: 7842010000700093560
+    second: Explosion_Air_Large_sheet_57
+  - first:
+      213: -4152146338933445452
+    second: Explosion_Air_Large_sheet_58
+  - first:
+      213: -255805371357849825
+    second: Explosion_Air_Large_sheet_59
+  - first:
+      213: 6755308225124032017
+    second: Explosion_Air_Large_sheet_60
+  - first:
+      213: -8495679177513593897
+    second: Explosion_Air_Large_sheet_61
+  - first:
+      213: 8798529129435721960
+    second: Explosion_Air_Large_sheet_62
+  - first:
+      213: -298088028220820025
+    second: Explosion_Air_Large_sheet_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285a35cae6484e4d0800000000000000
+      internalID: -3106212232106367614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc1eba5c4e596640800000000000000
+      internalID: 5073690137242508472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5fe15c485fba700800000000000000
+      internalID: 552805329874646518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4022cf1b54652a730800000000000000
+      internalID: 4008861475651985924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843addd3c99dacf90800000000000000
+      internalID: -6932489411307396280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fcb36840320b69d0800000000000000
+      internalID: -2780125938574967562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3323728ee516d860800000000000000
+      internalID: 7554249539095569210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859a1d5e0192f5f10800000000000000
+      internalID: 2260570690515216728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc78d8aa9f3812c40800000000000000
+      internalID: 5485810929445472207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a96d714f16f5d1b90800000000000000
+      internalID: -7269549349194443110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a13881dbc5ae7db0800000000000000
+      internalID: -4792210658663321175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1aacd3cac26fd00800000000000000
+      internalID: 1006040685046571476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f7bee59abad3730800000000000000
+      internalID: 3980526389595701041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f828d8e6b31e6c4c0800000000000000
+      internalID: -4267475951512878449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35dc87fcd16b8710800000000000000
+      internalID: 1696557286309025082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49896a04ab27c7f60800000000000000
+      internalID: 8033421979596265620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c84acd64c3cadee00800000000000000
+      internalID: 1075705260898296972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Air_Large_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 2176
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8edd559a60b48a10800000000000000
+      internalID: 1910846113730911885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2490dce809691214d896e29e9f0ed4e7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":18.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Explosion_Air_Large_sheet_0: -3106212232106367614
+      Explosion_Air_Large_sheet_1: 5073690137242508472
+      Explosion_Air_Large_sheet_10: -4792210658663321175
+      Explosion_Air_Large_sheet_11: 1006040685046571476
+      Explosion_Air_Large_sheet_12: 3980526389595701041
+      Explosion_Air_Large_sheet_13: -4267475951512878449
+      Explosion_Air_Large_sheet_14: 1696557286309025082
+      Explosion_Air_Large_sheet_15: 8033421979596265620
+      Explosion_Air_Large_sheet_16: 1075705260898296972
+      Explosion_Air_Large_sheet_17: 1910846113730911885
+      Explosion_Air_Large_sheet_2: 552805329874646518
+      Explosion_Air_Large_sheet_3: 4008861475651985924
+      Explosion_Air_Large_sheet_4: -6932489411307396280
+      Explosion_Air_Large_sheet_5: -2780125938574967562
+      Explosion_Air_Large_sheet_6: 7554249539095569210
+      Explosion_Air_Large_sheet_7: 2260570690515216728
+      Explosion_Air_Large_sheet_8: 5485810929445472207
+      Explosion_Air_Large_sheet_9: -7269549349194443110
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

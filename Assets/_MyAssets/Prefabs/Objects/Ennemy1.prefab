@@ -252,6 +252,7 @@ MonoBehaviour:
   - {fileID: 4027447345001042644, guid: 9dcf34b09651b5d4dbf7097e1c69fd5a, type: 3}
   - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
   _bloodContainer: {fileID: 0}
+  _enemyDeathAnim: {fileID: 3753878002622304159, guid: e7e452df4fa70ee4fb5d09e5fb25bdc8, type: 3}
 --- !u!114 &297828906859907023
 MonoBehaviour:
   m_ObjectHideFlags: 0

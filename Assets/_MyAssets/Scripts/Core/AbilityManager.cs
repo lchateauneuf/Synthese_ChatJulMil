@@ -11,6 +11,9 @@ public class AbilityManager : MonoBehaviour
     [SerializeField] private AbilityUI[] _AbilityUIList;
     [SerializeField] private GameObject _abilityPanel;
 
+    [SerializeField] private Transform _player;
+    [SerializeField] private GameObject _abilityEffectPrefab;
+
     private List<AbilityData> _abilityChoices = new List<AbilityData>();
 
     public static event Action<AbilityData> AbilityChange;
@@ -39,9 +42,12 @@ public class AbilityManager : MonoBehaviour
     {
         AbilityData selectedAbility = _abilityChoices[p_cardIndex];
         
-       AbilityChange?.Invoke(selectedAbility);
+        AbilityChange?.Invoke(selectedAbility);
 
+        
         _abilityPanel.SetActive(false);
+
+        Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player);
     }
 
     public void HideAbilityPanel()

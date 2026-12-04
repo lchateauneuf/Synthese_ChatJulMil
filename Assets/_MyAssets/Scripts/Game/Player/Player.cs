@@ -32,7 +32,8 @@ public class Player : MonoBehaviour
 
     [Header("Effets visuels")]
     [SerializeField] private ParticleSystem _walkingParticle;
-    
+   
+
 
     //[Header("Vie")]
     //[Tooltip("Points de vie du joueur")]
