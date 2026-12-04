@@ -42,6 +42,7 @@ public class EnnemyTower : MonoBehaviour
 
     private Rigidbody2D _rb;
     private Animator _animator;
+    private Collider2D _collider;
     private string _lastDirection = "MovingSouth";
     private bool _asReachedObject = false;
     private bool _isAttacking = false;
@@ -72,6 +73,7 @@ public class EnnemyTower : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
+        _collider = GetComponent<Collider2D>();
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
 
@@ -243,6 +245,7 @@ public class EnnemyTower : MonoBehaviour
         Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
         _animator.SetBool(IsDead, true);
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        _collider.enabled = false;
         yield return new WaitForSeconds(1.2f);
         Destroy(gameObject);
         Killed?.Invoke(_points);
