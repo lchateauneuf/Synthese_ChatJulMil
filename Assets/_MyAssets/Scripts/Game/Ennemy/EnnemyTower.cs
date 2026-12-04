@@ -204,6 +204,10 @@ public class EnnemyTower : MonoBehaviour
         {
             _isTouchingPlayer = false;
         }
+        else if (collision.TryGetComponent<TowerManager>(out TowerManager tower) && _isAttacking == true)
+        {
+            StopCoroutine(AttackObjectSpeed(tower));
+        }
     }
 
 
