@@ -54,3 +54,11 @@ MonoBehaviour:
   _firstEnemyDelay: 3
   _minEnemyDelay: 4
   _maxEnemyDelay: 7
+  _waveNumberUI: {fileID: 0}
+  _abilityManager: {fileID: 0}
+  _gameUI: {fileID: 0}
+  _pointPerWave: 500
+  _difficultyPourcentageAugmentation: 0
+  _enemyDataList:
+  - {fileID: 11400000, guid: e7c3db40073d84d438746a6544a7f53d, type: 2}
+  - {fileID: 11400000, guid: 5db0c6ae70ab91e4aa1b9d5fcf4343d1, type: 2}

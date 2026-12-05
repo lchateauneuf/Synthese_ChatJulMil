@@ -54,7 +54,7 @@ public class EnnemyPlayer : MonoBehaviour
     [SerializeField] private GameObject _enemyDeathParticle;
     [SerializeField] private GameObject[] _bloodSplash;
     [SerializeField] private UnityEngine.Transform _bloodContainer;
-    //[SerializeField] private GameObject _enemyDeathAnim;
+    [SerializeField] private GameObject _enemyDeathAnim;
 
 
 
@@ -262,7 +262,7 @@ public class EnnemyPlayer : MonoBehaviour
     {
         _life -= damage;
 
-        Debug.Log($"vous avez fait {damage} dégats");
+        Debug.Log($"Ennemi touché ! Dégâts : {damage} | Vie restante : {_life}");
 
         if (_life <= 0)
         {
@@ -280,7 +280,7 @@ public class EnnemyPlayer : MonoBehaviour
         Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
         Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
-        //Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+        Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
         //_animator.SetBool(IsDead, true);
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;

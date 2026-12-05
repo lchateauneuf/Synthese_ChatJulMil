@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 using Unity.VisualScripting;
+using System.Collections.Generic;
 
 public class EnemyWaveManager : MonoBehaviour
 {
@@ -37,6 +38,7 @@ public class EnemyWaveManager : MonoBehaviour
     [SerializeField] private int _pointPerWave = 500;
     [SerializeField] private float _difficultyPourcentageAugmentation;
 
+    [SerializeField] private List<EnemyData> _enemyDataList;
     
 
     private int _waveNumber = 1;
@@ -50,11 +52,13 @@ public class EnemyWaveManager : MonoBehaviour
     private void OnEnable()
     {
         EnnemyTower.Killed += EnnemyDeath;
+        EnnemyPlayer.Killed += EnnemyDeath;
         TowerManager.Died += HandleTowerDied;
     }
     private void OnDisable()
     {
         EnnemyTower.Killed -= EnnemyDeath;
+        EnnemyPlayer.Killed -= EnnemyDeath;
         TowerManager.Died -= HandleTowerDied;
     }
 
@@ -80,9 +84,10 @@ public class EnemyWaveManager : MonoBehaviour
             {
                 for (int j = 0; j < _spawnPoints.Length ; j++)
                 {
-                    //if (_waveNumber < 5)
-                    //{
-                        _spawnPoints[j].SpawnEnemyTower();
+
+                    EnemyData enemy = GetRandomEnemyData();
+
+                        _spawnPoints[j].SpawnEnemy(enemy);
                         _ennemyAlive++;
                     //}
                     //else 
@@ -129,4 +134,36 @@ public class EnemyWaveManager : MonoBehaviour
         // La boucle de la coroutine s'arrête à son prochain tour
         _isSpawning = false;
     }
+
+    private EnemyData GetRandomEnemyData()
+    {
+        List<EnemyData> dataChoices = new List<EnemyData>();
+        int totalChances = 0;
+
+        foreach (EnemyData enemyData in _enemyDataList)
+        {
+            if(_waveNumber < enemyData.MinimumWave)
+            {
+                continue;
+            }
+
+            dataChoices.Add(enemyData);
+            totalChances += enemyData.SpawnChance;
+        }
+
+        int randomChance = UnityEngine.Random.Range(0, totalChances);
+
+        foreach (EnemyData enemyData in dataChoices)
+        {
+            randomChance -= enemyData.SpawnChance;
+
+            if(randomChance < 0)
+            {
+                return enemyData;
+            }
+        }
+
+        return null;
+    }
+
 }
