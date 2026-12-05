@@ -98,6 +98,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8758169084041936560, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
       insertIndex: 3
       addedObject: {fileID: 3916926611104185857}
+    - targetCorrespondingSourceObject: {fileID: 8695910441486725276, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2708841207480410144}
   m_SourcePrefab: {fileID: 100100000, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
 --- !u!198 &6103966382771634738 stripped
 ParticleSystem:
@@ -140,4 +143,31 @@ MonoBehaviour:
   _obstacleRadius: 0.35
   _obstacleMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 512
+--- !u!1 &6762333368007210011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8695910441486725276, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
+  m_PrefabInstance: {fileID: 2699545307753612423}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2708841207480410144
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6762333368007210011}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 81133ed4945247c479df43e5f307c4d1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

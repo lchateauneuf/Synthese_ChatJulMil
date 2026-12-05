@@ -252,6 +252,11 @@ MonoBehaviour:
   - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
   _bloodContainer: {fileID: 0}
   _enemyDeathAnim: {fileID: 3753878002622304159, guid: e7e452df4fa70ee4fb5d09e5fb25bdc8, type: 3}
+  _obstacleCheckDistance: 2
+  _obstacleRadius: 0.5
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!58 &4111073222166211754
 CircleCollider2D:
   m_ObjectHideFlags: 0
