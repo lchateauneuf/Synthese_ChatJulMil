@@ -55,4 +55,9 @@ public class AbilityManager : MonoBehaviour
         _abilityPanel.SetActive(false);
     }
 
+    public void SetPlayer(Transform p_player)
+    {
+        _player = p_player;
+    }
+
 }

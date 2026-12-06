@@ -16,6 +16,8 @@ public class Player : MonoBehaviour
     private const string AttackingSouth = "AttackingSouth";
     private const string AttackingNorth = "AttackingNorth";
 
+    private const string IsDead = "IsDead";
+
     [Header("Mouvement du joueur")]
     [Tooltip("Vitesse de déplacement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
@@ -26,9 +28,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float _attackDelay = 1f;
     [SerializeField] private int _damage = 1;
 
-    [Header("Reanimation")]
-    [Tooltip("Temps de réanimation du joueur")]
-    [SerializeField] private float _reviveTime = 3f;
+    
 
     [Header("Effets visuels")]
     [SerializeField] private ParticleSystem _walkingParticle;
@@ -48,11 +48,10 @@ public class Player : MonoBehaviour
     private bool _ennemyIsInFront;
     private bool _isMoving;
     private string _lastDirection = "MovingSouth";
+    private bool _isDead;
 
-    private float _baseMovementSpeed;
-    private float _baseLifes;
-    private float _baseReviveTime;
 
+    public event Action<Player> PlayerDiedAction;
 
     // Abonnement aux événements
     private void OnEnable()
@@ -86,16 +85,16 @@ public class Player : MonoBehaviour
 
     }
 
-    private void Start()
-    {
-        _baseReviveTime = _reviveTime;
-        _baseMovementSpeed = _moveSpeed;
-        _baseLifes = _healthPoints;
-    }
+ 
 
 
     private void Update()
     {
+        if (_isDead)
+        {
+            return;
+        }
+
         _moveInput = _gameInput.GetVectorNormalized();
         
 
@@ -152,17 +151,20 @@ public class Player : MonoBehaviour
 
     }
 
-    private void FixedUpdate(){
+    private void FixedUpdate()
+    {
+       if(_isDead == true)
+        {
+            
+            return;
+        }
+                
         Vector2 step = _moveInput * (_moveSpeed * Time.fixedDeltaTime);
         Vector2 target = _rb.position + step;
 
 
         _rb.MovePosition(target);
 
-        if (_healthPoints <= 0)
-        {
-            PlayerDied();
-        }
     }
 
     /// <summary>
@@ -171,6 +173,12 @@ public class Player : MonoBehaviour
     /// <param name="damage">Le montant de dégâts à infliger au joueur.</param>
     public void HandleDamage(float damage)
     {
+        if(_isDead == true)
+        {
+            return;
+        }
+        
+        
         if (damage > 0)
         {
             _healthPoints -= damage;
@@ -208,22 +216,21 @@ public class Player : MonoBehaviour
 
     private void PlayerDied()
     {
+        if (_isDead)
+        {
+            return;
+        }
+
+        _isDead = true;
         Debug.Log("Le joueur est mort");
         
         _moveSpeed = 0f; // Réduit la vitesse de mouvement du joueur à zéro
+        _moveInput = Vector2.zero;
 
-        // Death animation
-        if (_reviveTime > 0f)
-        {
-            _reviveTime -= Time.fixedDeltaTime;
-        }
-        else
-        {
-            _healthPoints = _baseLifes; // Réinitialise les points de vie du joueur
-            _moveSpeed = _baseMovementSpeed; // Restaure la vitesse de mouvement du joueur
-            _baseReviveTime = _reviveTime; // Réinitialise le temps de réanimation de base
-            _rb.position = new Vector2(0, -2); // Réinitialise la position du joueur à l'origine (0,-2)
-        }
+        _walkingParticle.Stop();
+        _animator.SetBool(IsDead, true);
+
+        PlayerDiedAction?.Invoke(this);
     }
 
     private void HandleAttackReleased()
@@ -327,15 +334,5 @@ public class Player : MonoBehaviour
             
     }
 
-    //private void TakeDamage(int p_damage)
-    //{
-    //    _healthPoints -= p_damage;
-
-    //    Debug.Log($"vous avez perdu {p_damage} vie");
-
-    //    if (_healthPoints <= 0)
-    //    {
-    //        PlayerDied();
-    //    }
-    //}
+    
 }

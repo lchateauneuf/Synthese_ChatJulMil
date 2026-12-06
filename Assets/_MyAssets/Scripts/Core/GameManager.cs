@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Unity.Cinemachine;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,6 +11,19 @@ public class GameManager : MonoBehaviour
     [Tooltip("Délai avant l'écran de fin, après la mort du joueur, en secondes")]
     [SerializeField] private float _endDelay = 2f;
 
+
+    [Header("Réapparition du joueur")]
+    [SerializeField] private GameObject _playerPrefab;
+    [SerializeField] private Vector2 _spawnPosition = new Vector2(0, -2);
+    [SerializeField] private float _reviveTime = 3f;
+
+    [SerializeField] private CinemachineCamera _camera;
+
+    [Header("Gestion des capacités")]
+    [SerializeField] private AbilityManager _abilityManager;
+
+    private Player _currentPlayer;
+    private bool _isWaitingForRespawn;
     private int _score;
     private bool _isGameOver;
 
@@ -31,6 +45,11 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+    }
+
+    private void Start()
+    {
+        SpawnPlayer();
     }
 
     private void OnEnable()
@@ -94,6 +113,41 @@ public class GameManager : MonoBehaviour
         // Le temps de voir l'explosion du vaisseau
         yield return new WaitForSeconds(_endDelay);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
+
+    private void SpawnPlayer()
+    {
+        GameObject playerObject = Instantiate(_playerPrefab, _spawnPosition, Quaternion.identity);
+        _currentPlayer = playerObject.GetComponent<Player>();
+        _currentPlayer.PlayerDiedAction += HandlePlayerDeath;
+        _camera.Follow = _currentPlayer.transform;
+        _abilityManager.SetPlayer(_currentPlayer.transform);
+    }
+
+    private void HandlePlayerDeath(Player player)
+    {
+        if (_isWaitingForRespawn == true)
+        {
+            return;
+        }
+
+        _isWaitingForRespawn = true;
+
+        StartCoroutine(RespawnPlayerCoroutine());
+
+    }
+
+    private IEnumerator RespawnPlayerCoroutine()
+    {
+        
+        yield return new WaitForSeconds(_reviveTime);
+
+        Destroy(_currentPlayer.gameObject);
+
+        SpawnPlayer();
+
+        _isWaitingForRespawn = false;
+
     }
 }
 
