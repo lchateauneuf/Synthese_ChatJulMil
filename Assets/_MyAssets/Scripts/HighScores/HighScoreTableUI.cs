@@ -6,8 +6,10 @@ using UnityEngine;
 /// </summary>
 public class HighScoreTableUI : MonoBehaviour
 {
-    [Tooltip("Parent des lignes, muni d'un Vertical Layout Group")]
-    [SerializeField] private Transform _rowContainer;
+    [Tooltip("Parent des lignes de gauche, muni d'un Vertical Layout Group")]
+    [SerializeField] private Transform _leftRowContainer;
+    [Tooltip("Parent des lignes de droite, muni d'un Vertical Layout Group")]
+    [SerializeField] private Transform _rightRowContainer;
     [Tooltip("Prefab d'une ligne du tableau")]
     [SerializeField] private HighScoreRowUI _rowPrefab;
 
@@ -22,7 +24,11 @@ public class HighScoreTableUI : MonoBehaviour
     public void Refresh()
     {
         // On repart d'un tableau vide ; Destroy n'agit qu'à la fin de l'image
-        foreach (Transform child in _rowContainer)
+        foreach (Transform child in _leftRowContainer)
+        {
+            Destroy(child.gameObject);
+        }
+        foreach (Transform child in _rightRowContainer)
         {
             Destroy(child.gameObject);
         }
@@ -30,8 +36,16 @@ public class HighScoreTableUI : MonoBehaviour
         List<HighScoreEntry> entries = HighScoreStore.Load();
         for (int i = 0; i < entries.Count; i++)
         {
-            HighScoreRowUI row = Instantiate(_rowPrefab, _rowContainer);
-            row.SetValues(i + 1, entries[i].PlayerName, entries[i].Score);
+            if (i <= 5)
+            {
+                HighScoreRowUI row = Instantiate(_rowPrefab, _leftRowContainer);
+                row.SetValues(i + 1, entries[i].PlayerName, entries[i].Score, entries[i].Wave);
+            }
+            else
+            {
+                HighScoreRowUI row = Instantiate(_rowPrefab, _rightRowContainer);
+                row.SetValues(i + 1, entries[i].PlayerName, entries[i].Score, entries[i].Wave);
+            }
         }
     }
 }

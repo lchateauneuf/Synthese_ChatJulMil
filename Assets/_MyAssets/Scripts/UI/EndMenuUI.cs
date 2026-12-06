@@ -62,7 +62,7 @@ public class EndMenuUI : MonoBehaviour
     /// <param name="playerName">Nom saisi par le joueur.</param>
     public void SaveHighScore(string playerName)
     {
-        HighScoreStore.Add(playerName, GameResults.FinalScore);
+        HighScoreStore.Add(playerName, GameResults.FinalScore, GameResults.FinalWave);
         ShowResults();
     }
 

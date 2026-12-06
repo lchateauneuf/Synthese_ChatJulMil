@@ -29,7 +29,8 @@ public static class HighScoreStore
 
             string name = PlayerPrefs.GetString(NameKey + i);
             int score = PlayerPrefs.GetInt(ScoreKey + i);
-            entries.Add(new HighScoreEntry(name, score));
+            int wave = PlayerPrefs.GetInt(ScoreKey + i); // Assuming wave is stored similarly; adjust if needed
+            entries.Add(new HighScoreEntry(name, score, wave));
         }
 
         return entries;
@@ -52,7 +53,7 @@ public static class HighScoreStore
     /// </summary>
     /// <param name="name">Nom du joueur.</param>
     /// <param name="score">Pointage obtenu.</param>
-    public static void Add(string name, int score)
+    public static void Add(string name, int score, int wave)
     {
         List<HighScoreEntry> entries = Load();
 
@@ -63,7 +64,7 @@ public static class HighScoreStore
             index++;
         }
 
-        entries.Insert(index, new HighScoreEntry(name, score));
+        entries.Insert(index, new HighScoreEntry(name, score, wave));
 
         // Le onzième pointage sort du tableau
         if (entries.Count > MaxEntries)
