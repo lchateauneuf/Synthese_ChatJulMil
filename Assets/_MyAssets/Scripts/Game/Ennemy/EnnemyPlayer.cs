@@ -41,14 +41,14 @@ public class EnnemyPlayer : MonoBehaviour
     [SerializeField] private float _speed = 3f;
 
 
-    
     private GameObject _reacheObject;
 
-    [Header("Dégats")]
+    [Header("Statisiques")]
     [SerializeField] private int _damage = 1;
     [SerializeField] private float _attackTime = 2f;
     [SerializeField] private int _life = 2;
     [SerializeField] private int _points = 100;
+    [SerializeField]private EnemyData _enemyData;
 
     [SerializeField] private ParticleSystem _walkingParticle;
     [SerializeField] private GameObject _enemyDeathParticle;
@@ -63,11 +63,6 @@ public class EnnemyPlayer : MonoBehaviour
     [SerializeField] private LayerMask _obstacleMask;
 
 
-
-
-
-
-    
     private Rigidbody2D _rb;
     private Animator _animator;
     private Collider2D _collider;
@@ -105,6 +100,14 @@ public class EnnemyPlayer : MonoBehaviour
         }
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
+
+        if (_enemyData.IsBoss == true)
+        {
+            _rb.transform.localScale = new Vector3(2f, 2f, 1f);
+            _life *= 2;
+            _attackTime *= 0.5f;
+            _damage *= 2;
+        }
 
     }
 
