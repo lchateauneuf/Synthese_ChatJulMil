@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: daca1d0e753101c4b9717801ca220275
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6836995093407235829
+    second: Spawn_Poof_Small_sheet_0
+  - first:
+      213: 2257954337304335258
+    second: Spawn_Poof_Small_sheet_1
+  - first:
+      213: 7705959591511452096
+    second: Spawn_Poof_Small_sheet_2
+  - first:
+      213: -4021403447467119842
+    second: Spawn_Poof_Small_sheet_3
+  - first:
+      213: -2007508696767622106
+    second: Spawn_Poof_Small_sheet_4
+  - first:
+      213: 5588847925617705745
+    second: Spawn_Poof_Small_sheet_5
+  - first:
+      213: 6184321769313695477
+    second: Spawn_Poof_Small_sheet_6
+  - first:
+      213: -1513185607841029525
+    second: Spawn_Poof_Small_sheet_7
+  - first:
+      213: 323183365228276626
+    second: Spawn_Poof_Small_sheet_8
+  - first:
+      213: -2950243141288827676
+    second: Spawn_Poof_Small_sheet_9
+  - first:
+      213: -5662491699036219049
+    second: Spawn_Poof_Small_sheet_10
+  - first:
+      213: -2119891533707593031
+    second: Spawn_Poof_Small_sheet_11
+  - first:
+      213: 7244165193012510004
+    second: Spawn_Poof_Small_sheet_12
+  - first:
+      213: 6396052697460816184
+    second: Spawn_Poof_Small_sheet_13
+  - first:
+      213: -2721740520037636549
+    second: Spawn_Poof_Small_sheet_14
+  - first:
+      213: -1364501179703459566
+    second: Spawn_Poof_Small_sheet_15
+  - first:
+      213: 577927161838596684
+    second: Spawn_Poof_Small_sheet_16
+  - first:
+      213: 6596033244850501944
+    second: Spawn_Poof_Small_sheet_17
+  - first:
+      213: -1353869166877301180
+    second: Spawn_Poof_Small_sheet_18
+  - first:
+      213: 6477408346194050973
+    second: Spawn_Poof_Small_sheet_19
+  - first:
+      213: -4486167128393914862
+    second: Spawn_Poof_Small_sheet_20
+  - first:
+      213: 6385424823953822443
+    second: Spawn_Poof_Small_sheet_21
+  - first:
+      213: 8439002652242563655
+    second: Spawn_Poof_Small_sheet_22
+  - first:
+      213: -5934113664373456128
+    second: Spawn_Poof_Small_sheet_23
+  - first:
+      213: 8146686850517690095
+    second: Spawn_Poof_Small_sheet_24
+  - first:
+      213: -7817503027163649920
+    second: Spawn_Poof_Small_sheet_25
+  - first:
+      213: 3653777242464446734
+    second: Spawn_Poof_Small_sheet_26
+  - first:
+      213: 6185699187367142871
+    second: Spawn_Poof_Small_sheet_27
+  - first:
+      213: -2832431057360514338
+    second: Spawn_Poof_Small_sheet_28
+  - first:
+      213: 4888440813280971953
+    second: Spawn_Poof_Small_sheet_29
+  - first:
+      213: 1211803067705447240
+    second: Spawn_Poof_Small_sheet_30
+  - first:
+      213: -6624262501265854385
+    second: Spawn_Poof_Small_sheet_31
+  - first:
+      213: -4296426843106229174
+    second: Spawn_Poof_Small_sheet_32
+  - first:
+      213: -2931474464407028263
+    second: Spawn_Poof_Small_sheet_33
+  - first:
+      213: -6976865545693765313
+    second: Spawn_Poof_Small_sheet_34
+  - first:
+      213: -4706094108791717869
+    second: Spawn_Poof_Small_sheet_35
+  - first:
+      213: 5226584232034673414
+    second: Spawn_Poof_Small_sheet_36
+  - first:
+      213: 185636185835782581
+    second: Spawn_Poof_Small_sheet_37
+  - first:
+      213: -5327560742237119195
+    second: Spawn_Poof_Small_sheet_38
+  - first:
+      213: 4998679508885189948
+    second: Spawn_Poof_Small_sheet_39
+  - first:
+      213: -1135127726772461912
+    second: Spawn_Poof_Small_sheet_40
+  - first:
+      213: 2767207828939117841
+    second: Spawn_Poof_Small_sheet_41
+  - first:
+      213: -5910473045165667710
+    second: Spawn_Poof_Small_sheet_42
+  - first:
+      213: 6095714946441590936
+    second: Spawn_Poof_Small_sheet_43
+  - first:
+      213: -6143134663809016020
+    second: Spawn_Poof_Small_sheet_44
+  - first:
+      213: -8074535616177608436
+    second: Spawn_Poof_Small_sheet_45
+  - first:
+      213: -4768673005875840834
+    second: Spawn_Poof_Small_sheet_46
+  - first:
+      213: -2403620359035895466
+    second: Spawn_Poof_Small_sheet_47
+  - first:
+      213: -643691523952004751
+    second: Spawn_Poof_Small_sheet_48
+  - first:
+      213: 8775440665457813491
+    second: Spawn_Poof_Small_sheet_49
+  - first:
+      213: -7638588803102631742
+    second: Spawn_Poof_Small_sheet_50
+  - first:
+      213: 3354197008248531754
+    second: Spawn_Poof_Small_sheet_51
+  - first:
+      213: -8707235422873883072
+    second: Spawn_Poof_Small_sheet_52
+  - first:
+      213: 8005500902656532625
+    second: Spawn_Poof_Small_sheet_53
+  - first:
+      213: 4994806063866161262
+    second: Spawn_Poof_Small_sheet_54
+  - first:
+      213: -7765166159200643628
+    second: Spawn_Poof_Small_sheet_55
+  - first:
+      213: -4704818450067334100
+    second: Spawn_Poof_Small_sheet_56
+  - first:
+      213: 6118708430404741272
+    second: Spawn_Poof_Small_sheet_57
+  - first:
+      213: -5816730989524488397
+    second: Spawn_Poof_Small_sheet_58
+  - first:
+      213: -6555936920204100396
+    second: Spawn_Poof_Small_sheet_59
+  - first:
+      213: 7028056150976353747
+    second: Spawn_Poof_Small_sheet_60
+  - first:
+      213: -8934179161363081938
+    second: Spawn_Poof_Small_sheet_61
+  - first:
+      213: 7428791923076484339
+    second: Spawn_Poof_Small_sheet_62
+  - first:
+      213: 5978828725391839942
+    second: Spawn_Poof_Small_sheet_63
+  - first:
+      213: 3827146987719291858
+    second: Spawn_Poof_Small_sheet_64
+  - first:
+      213: 1621560130369933182
+    second: Spawn_Poof_Small_sheet_65
+  - first:
+      213: 5239059600922392361
+    second: Spawn_Poof_Small_sheet_66
+  - first:
+      213: -7156115933884435548
+    second: Spawn_Poof_Small_sheet_67
+  - first:
+      213: -5199600553091093261
+    second: Spawn_Poof_Small_sheet_68
+  - first:
+      213: -4443718601442996437
+    second: Spawn_Poof_Small_sheet_69
+  - first:
+      213: -7719226439897538395
+    second: Spawn_Poof_Small_sheet_70
+  - first:
+      213: -5470155732203306809
+    second: Spawn_Poof_Small_sheet_71
+  - first:
+      213: -491276281399755429
+    second: Spawn_Poof_Small_sheet_72
+  - first:
+      213: 8187625143379430996
+    second: Spawn_Poof_Small_sheet_73
+  - first:
+      213: -4910384811106314385
+    second: Spawn_Poof_Small_sheet_74
+  - first:
+      213: -3188370254206528368
+    second: Spawn_Poof_Small_sheet_75
+  - first:
+      213: 4046637348616218484
+    second: Spawn_Poof_Small_sheet_76
+  - first:
+      213: -2950377294492437976
+    second: Spawn_Poof_Small_sheet_77
+  - first:
+      213: 717923488786317642
+    second: Spawn_Poof_Small_sheet_78
+  - first:
+      213: -3713858912568829141
+    second: Spawn_Poof_Small_sheet_79
+  - first:
+      213: 5893598540169452088
+    second: Spawn_Poof_Small_sheet_80
+  - first:
+      213: 350821250209496852
+    second: Spawn_Poof_Small_sheet_81
+  - first:
+      213: -1055010279919779267
+    second: Spawn_Poof_Small_sheet_82
+  - first:
+      213: 6221282150357442466
+    second: Spawn_Poof_Small_sheet_83
+  - first:
+      213: -8565061727644204391
+    second: Spawn_Poof_Small_sheet_84
+  - first:
+      213: 3796326929277402582
+    second: Spawn_Poof_Small_sheet_85
+  - first:
+      213: 373815490918938374
+    second: Spawn_Poof_Small_sheet_86
+  - first:
+      213: -1107880838415262794
+    second: Spawn_Poof_Small_sheet_87
+  - first:
+      213: -7630286804694979564
+    second: Spawn_Poof_Small_sheet_88
+  - first:
+      213: 4503509020158459642
+    second: Spawn_Poof_Small_sheet_89
+  - first:
+      213: -7577691397060629593
+    second: Spawn_Poof_Small_sheet_90
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b018f5ebf2d1e11a0800000000000000
+      internalID: -6836995093407235829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93d312b18dd55f10800000000000000
+      internalID: 2257954337304335258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9ed89ab6111fa60800000000000000
+      internalID: 7705959591511452096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1be03feeda1138c0800000000000000
+      internalID: -4021403447467119842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62498adf975e324e0800000000000000
+      internalID: -2007508696767622106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1134f1ec3939f8d40800000000000000
+      internalID: 5588847925617705745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f678ac12ef13d550800000000000000
+      internalID: 6184321769313695477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62e665f4b5100be0800000000000000
+      internalID: -1513185607841029525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b2fb1fe8d2c7400800000000000000
+      internalID: 323183365228276626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4627a7e71ae07d0800000000000000
+      internalID: -2950243141288827676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75919570dc9ca61b0800000000000000
+      internalID: -5662491699036219049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba300bb1e1a492e0800000000000000
+      internalID: -2119891533707593031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d72cf9cd1788460800000000000000
+      internalID: 7244165193012510004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839b4d46a0853c850800000000000000
+      internalID: 6396052697460816184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36ae5cda6f6a3ad0800000000000000
+      internalID: -2721740520037636549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2118c201861501de0800000000000000
+      internalID: -1364501179703459566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spawn_Poof_Small_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42707311b5350800800000000000000
+      internalID: 577927161838596684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2d4a48674e91fd8419c3b5bef9f3e3a3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":18.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":48.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Spawn_Poof_Small_sheet_0: -6836995093407235829
+      Spawn_Poof_Small_sheet_1: 2257954337304335258
+      Spawn_Poof_Small_sheet_10: -5662491699036219049
+      Spawn_Poof_Small_sheet_11: -2119891533707593031
+      Spawn_Poof_Small_sheet_12: 7244165193012510004
+      Spawn_Poof_Small_sheet_13: 6396052697460816184
+      Spawn_Poof_Small_sheet_14: -2721740520037636549
+      Spawn_Poof_Small_sheet_15: -1364501179703459566
+      Spawn_Poof_Small_sheet_16: 577927161838596684
+      Spawn_Poof_Small_sheet_2: 7705959591511452096
+      Spawn_Poof_Small_sheet_3: -4021403447467119842
+      Spawn_Poof_Small_sheet_4: -2007508696767622106
+      Spawn_Poof_Small_sheet_5: 5588847925617705745
+      Spawn_Poof_Small_sheet_6: 6184321769313695477
+      Spawn_Poof_Small_sheet_7: -1513185607841029525
+      Spawn_Poof_Small_sheet_8: 323183365228276626
+      Spawn_Poof_Small_sheet_9: -2950243141288827676
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
