@@ -246,6 +246,11 @@ public class EnnemyPlayer : MonoBehaviour
         {
             _isTouchingPlayer = false;
             _isAttacking = false;
+
+            _animator.SetBool(AttackingWest, false);
+            _animator.SetBool(AttackingEast, false);
+            _animator.SetBool(AttackingSouth, false);
+            _animator.SetBool(AttackingNorth, false);
         }
     }
 
@@ -277,6 +282,8 @@ public class EnnemyPlayer : MonoBehaviour
 
     private IEnumerator HandleDeath()
     {
+        
+
         yield return new WaitForSeconds(0.4f);
 
         int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
