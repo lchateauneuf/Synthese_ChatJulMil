@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public static event Action<int> ScoreChanged;
 
+
   
     private void Awake()
     {

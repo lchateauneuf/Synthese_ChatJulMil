@@ -703,7 +703,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d5ccdbb403443364db9c1d3d203309b0, type: 3}
+  m_Sprite: {fileID: -397539618, guid: b79b9c0c28d515145898a66266fadd92, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -728,7 +728,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 35
     m_Right: 0
-    m_Top: 0
+    m_Top: 10
     m_Bottom: 0
   m_ChildAlignment: 0
   m_Spacing: 10
@@ -756,7 +756,7 @@ MonoBehaviour:
   _waveText: {fileID: 7851948404042864591}
   _scoreText: {fileID: 2893835222098945496}
   _background: {fileID: 1563908129588199595}
-  _firstPlaceBackground: {fileID: 0}
-  _secondPlaceBackground: {fileID: 0}
-  _thirdPlaceBackground: {fileID: 0}
-  _otherPlaceBackground: {fileID: 21300000, guid: d5ccdbb403443364db9c1d3d203309b0, type: 3}
+  _firstPlaceBackground: {fileID: -5251741457386673399, guid: b79b9c0c28d515145898a66266fadd92, type: 3}
+  _secondPlaceBackground: {fileID: -8417920325565874384, guid: b79b9c0c28d515145898a66266fadd92, type: 3}
+  _thirdPlaceBackground: {fileID: -3408066966323441884, guid: b79b9c0c28d515145898a66266fadd92, type: 3}
+  _otherPlaceBackground: {fileID: -397539618, guid: b79b9c0c28d515145898a66266fadd92, type: 3}
