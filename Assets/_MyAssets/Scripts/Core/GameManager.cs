@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class GameManager : MonoBehaviour
 {
@@ -22,11 +23,12 @@ public class GameManager : MonoBehaviour
     [Header("Gestion des capacités")]
     [SerializeField] private AbilityManager _abilityManager;
 
+    private EnemyWaveManager _enemyWaveManager;
     private Player _currentPlayer;
     private bool _isWaitingForRespawn;
     private int _score;
     private bool _isGameOver;
-
+    private int _totalWave;
     public static GameManager Instance { get; private set; }
 
     /// <summary>
@@ -84,7 +86,7 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
-
+        
         _score += points;
         ScoreChanged?.Invoke(_score);
     }
@@ -93,18 +95,24 @@ public class GameManager : MonoBehaviour
     {
         _isGameOver = true;
 
+
+        // Utiliser la méthode Record pour enregistrer le score final et la vague finale
+        GameResults.Record(_score, _totalWave);
+
         // Une classe statique survit au changement de scène
         //GameResults.Record(_score);
         StartCoroutine(LoadEndSceneRoutine());
     }
 
-    private void HandleWaveCompleted(int points)
+    private void HandleWaveCompleted(int points, int waveNumber)
     {
         if (_isGameOver)
         {
+
             return;
         }
 
+        _totalWave = waveNumber;
         _score += points;
         ScoreChanged?.Invoke(_score);
     }

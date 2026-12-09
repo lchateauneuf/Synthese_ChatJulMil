@@ -46,8 +46,7 @@ public class EnemyWaveManager : MonoBehaviour
     private bool _isSpawning = true;
 
 
-
-    public static event Action<int> WaveCompleted;
+    public static event Action<int, int> WaveCompleted;
     public static event Action<float> DifficultyChanged;
     private void OnEnable()
     {
@@ -107,7 +106,7 @@ public class EnemyWaveManager : MonoBehaviour
                 yield return null;
             }
 
-            WaveCompleted?.Invoke(_pointPerWave);
+            WaveCompleted?.Invoke(_pointPerWave, _waveNumber);
             _abilityManager.ShowAbilityPanel();
             yield return new WaitForSeconds(10);
             _abilityManager.HideAbilityPanel();
