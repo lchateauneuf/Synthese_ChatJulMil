@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class Ennemy
+
+public class Ennemy : MonoBehaviour
 {
+
 
     /// <summary>
     /// Méthode pour obtenir une direction d'évitement des obstacles. Si la direction souhaitée est libre, elle est renvoyée telle quelle. Sinon, la méthode tente de trouver une direction alternative en testant plusieurs angles autour de la direction souhaitée.
@@ -36,6 +38,7 @@ public class Ennemy
     }
 
 
+
     /// <summary>
     /// Méthode pour mettre à jour l'animation de mouvement de l'ennemi en fonction de la direction de déplacement et de l'état de mouvement. Elle ajuste également les particules de marche en fonction du mouvement.
     /// </summary>
@@ -49,7 +52,7 @@ public class Ennemy
     /// <param name="MovingSouth">Le nom de l'animation pour se déplacer vers le sud.</param>
     /// <param name="MovingNorth">Le nom de l'animation pour se déplacer vers le nord.</param>
     /// <param name="_isMoving">Indique si l'ennemi est en train de se déplacer.</param>
-    public void UpdateMovementAnimator(Vector2 moveDir, bool isMoving, Animator _animator, ParticleSystem _walkingParticle , string _lastDirection, 
+    public void UpdateMovementAnimator(Vector2 moveDir, bool isMoving, Animator _animator, ParticleSystem _walkingParticle, string _lastDirection,
         string MovingWest, string MovingEast, string MovingSouth, string MovingNorth, bool _isMoving)
     {
         if (_animator == null) return;
@@ -99,4 +102,6 @@ public class Ennemy
         _animator.SetBool(MovingSouth, south);
         _animator.SetBool(MovingNorth, north);
     }
+
+
 }

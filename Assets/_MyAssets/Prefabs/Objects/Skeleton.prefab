@@ -4993,7 +4993,6 @@ GameObject:
   - component: {fileID: 9221066695610112137}
   - component: {fileID: 5519733436210770270}
   - component: {fileID: 107034926680920516}
-  - component: {fileID: 4874050316969785691}
   - component: {fileID: 7196641367520184575}
   - component: {fileID: 6736529932618468189}
   m_Layer: 7
@@ -5107,7 +5106,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ennemy
   _speed: 3
-  _reacheObject: {fileID: 0}
   _damage: 1
   _attackTime: 2
   _life: 1
@@ -5122,23 +5120,14 @@ MonoBehaviour:
   - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
   _bloodContainer: {fileID: 4724112171521672505, guid: 35c5a0ebf4f5b194dba89fb8fccde583, type: 3}
   _enemyDeathAnim: {fileID: 3753878002622304159, guid: e7e452df4fa70ee4fb5d09e5fb25bdc8, type: 3}
---- !u!114 &4874050316969785691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6688395377294707718}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbe82333eccac844faf9138a155fc096, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ennemy
-  _speed: 3
-  _reacheObject: {fileID: 7855662777385723380, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
-  _damage: 1
-  _attackTime: 2
-  _life: 2
+  _obstacleCheckDistance: 1.1
+  _obstacleRadius: 0.35
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  _ennemy: {fileID: 0}
+  _enemyData: {fileID: 0}
+  _target: {fileID: 0}
 --- !u!58 &7196641367520184575
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -5209,3 +5198,5 @@ MonoBehaviour:
   - {fileID: 0}
   _bloodContainer: {fileID: 0}
   _firePoint: {fileID: 3668024158221443427}
+  _ennemy: {fileID: 0}
+  _target: {fileID: 0}

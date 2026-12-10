@@ -38,7 +38,6 @@ public class EnnemyPlayer : MonoBehaviour
     [SerializeField] private float _speed = 3f;
 
 
-    private GameObject _reacheObject;
 
     [Header("Statisiques")]
     [SerializeField] private int _damage = 1;
@@ -59,9 +58,12 @@ public class EnnemyPlayer : MonoBehaviour
     [SerializeField] private float _obstacleRadius = 0.35f;
     [SerializeField] private LayerMask _obstacleMask;
 
-    [Header("Script de l'ennemi")]
-    [SerializeField] private Ennemy _ennemy;
 
+    [Header("Cible")]
+    [SerializeField] private GameObject _target;
+
+    private GameObject _reacheTarget;
+    private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private Animator _animator;
     private Collider2D _collider;
@@ -95,19 +97,11 @@ public class EnnemyPlayer : MonoBehaviour
 
         if (player != null)
         {
-            _reacheObject = player.gameObject;
+            _reacheTarget = player.gameObject;
         }
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
-
-        if (_enemyData.IsBoss == true)
-        {
-            _rb.transform.localScale = new Vector3(2f, 2f, 1f);
-            _life *= 2;
-            _attackTime *= 0.5f;
-            _damage *= 2;
-        }
-
+        _ennemy = GetComponentInChildren<Ennemy>();
     }
 
     private void FixedUpdate()
@@ -120,13 +114,13 @@ public class EnnemyPlayer : MonoBehaviour
             return;
         }
 
-        if (_reacheObject == null)
+        if (_reacheTarget == null)
         {
             _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
-        Vector2 toPlayer = ((Vector2)_reacheObject.transform.position - _rb.position).normalized;
+        Vector2 toPlayer = ((Vector2)_reacheTarget.transform.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
         _rb.linearVelocity = moveDir * _speed;

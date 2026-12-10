@@ -41,8 +41,6 @@ public class EnnemyTower : MonoBehaviour
     [SerializeField] private float _obstacleRadius = 0.35f;
     [SerializeField] private LayerMask _obstacleMask;
 
-    [Header("Script de l'ennemi")]
-    [SerializeField] private Ennemy _ennemy;
 
     [Header("Données")]
     [SerializeField] private EnemyData _enemyData;
@@ -50,11 +48,12 @@ public class EnnemyTower : MonoBehaviour
     [Header("Cible")]
     [SerializeField] private GameObject _target;
 
+    private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private Animator _animator;
     private Collider2D _collider;
     private string _lastDirection = "MovingSouth";
-    private bool _asReachedObject = false;
+    private bool _asReachedTarget = false;
     private bool _isAttacking = false;
     private bool _isTouchingPlayer = false;
     private Vector2 _moveInput;
@@ -87,11 +86,13 @@ public class EnnemyTower : MonoBehaviour
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
 
+
+        _ennemy= GetComponentInChildren<Ennemy>();
     }
 
     private void FixedUpdate()
     {
-        if (_asReachedObject == true)
+        if (_asReachedTarget == true)
         {
             _rb.linearVelocity = Vector2.zero;
             _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
@@ -126,7 +127,7 @@ public class EnnemyTower : MonoBehaviour
     {
         if (collision.gameObject == _target)
         {
-            _asReachedObject = false;
+            _asReachedTarget = false;
         }
         else if (collision.TryGetComponent<Player>(out _))
         {
@@ -141,7 +142,7 @@ public class EnnemyTower : MonoBehaviour
 
     private IEnumerator AttackObjectSpeed(TowerManager tower)
     {
-        while(_asReachedObject == true)
+        while(_asReachedTarget == true)
         {
             tower.TakeDamage(_damage);
            
@@ -182,12 +183,6 @@ public class EnnemyTower : MonoBehaviour
         Destroy(gameObject);
         Killed?.Invoke(_points);
     }
-
-
-
-
-
-
 
 
     private void HandleAbilityChange(AbilityData p_ability)

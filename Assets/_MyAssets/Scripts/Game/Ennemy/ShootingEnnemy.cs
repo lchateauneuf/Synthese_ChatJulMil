@@ -55,13 +55,12 @@ public class ShootingEnnemy : MonoBehaviour
     [Tooltip("Point de départ des lasers ennemis")]
     [SerializeField] private Transform _firePoint;
 
-    [Header("Script de l'ennemi")]
-    [SerializeField] private Ennemy _ennemy;
 
     [Header("Cible")]
     [SerializeField] private Transform _target;
 
 
+    private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private Animator _animator;
     private string _lastDirection = "MovingSouth";
@@ -74,11 +73,6 @@ public class ShootingEnnemy : MonoBehaviour
     private void Awake()
     {
         _rb = GetComponentInChildren<Rigidbody2D>();
-        if (_rb == null)
-        {
-            _rb = GetComponent<Rigidbody2D>();
-        }
-
         _animator = GetComponentInChildren<Animator>();
 
         GameObject bloodObj = GameObject.Find("BloodContainer");
@@ -86,6 +80,8 @@ public class ShootingEnnemy : MonoBehaviour
         {
             _bloodContainer = bloodObj.transform;
         }
+
+        _ennemy = GetComponentInChildren<Ennemy>();
     }
 
 

@@ -26,17 +26,26 @@ public class HighScoreTableUI : MonoBehaviour
         // On repart d'un tableau vide ; Destroy n'agit qu'à la fin de l'image
         foreach (Transform child in _leftRowContainer)
         {
+            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
         }
         foreach (Transform child in _rightRowContainer)
         {
+            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
         }
 
         List<HighScoreEntry> entries = HighScoreStore.Load();
+
+        if (entries.Count == 0)
+        {
+            Debug.LogError("Aucun pointage enregistré. Le tableau ne peut pas être affiché.");
+            return;
+        }
+
         for (int i = 0; i < entries.Count; i++)
         {
-            if (i <= 4)
+            if (i < 5)
             {
                 HighScoreRowUI row = Instantiate(_rowPrefab, _leftRowContainer);
                 row.SetValues(i + 1, entries[i].PlayerName, entries[i].Score, entries[i].Wave);

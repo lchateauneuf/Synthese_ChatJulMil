@@ -42,7 +42,7 @@ public class HighScoreRowUI : MonoBehaviour
             _rankText.text = "1er";
             _background.sprite = _firstPlaceBackground;
         }
-        if (rank == 2)
+        else if (rank == 2)
         {
             _rankText.text = "2e";
             _background.sprite = _secondPlaceBackground;
@@ -52,7 +52,7 @@ public class HighScoreRowUI : MonoBehaviour
             _rankText.text = "3e";
             _background.sprite = _thirdPlaceBackground;
         }
-        else
+        else if (rank > 3)
         {
             _rankText.text = $"{rank}e";
             _background.sprite = _otherPlaceBackground;

@@ -12,6 +12,7 @@ public static class HighScoreStore
     // Début des clés des PlayerPrefs : HighScoreName0, HighScoreScore0, HighScoreName1…
     private const string NameKey = "HighScoreName";
     private const string ScoreKey = "HighScoreScore";
+    private const string WaveKey = "HighScoreWave";
 
     /// <summary>
     /// Lit les meilleurs pointages, du meilleur au moins bon.
@@ -29,7 +30,7 @@ public static class HighScoreStore
 
             string name = PlayerPrefs.GetString(NameKey + i);
             int score = PlayerPrefs.GetInt(ScoreKey + i);
-            int wave = PlayerPrefs.GetInt(ScoreKey + i); // Assuming wave is stored similarly; adjust if needed
+            int wave = PlayerPrefs.GetInt(WaveKey + i); // Assuming wave is stored similarly; adjust if needed
             entries.Add(new HighScoreEntry(name, score, wave));
         }
 
@@ -76,6 +77,7 @@ public static class HighScoreStore
         {
             PlayerPrefs.SetString(NameKey + i, entries[i].PlayerName);
             PlayerPrefs.SetInt(ScoreKey + i, entries[i].Score);
+            PlayerPrefs.SetInt(WaveKey + i, entries[i].Wave);
         }
 
         PlayerPrefs.Save();
@@ -90,6 +92,7 @@ public static class HighScoreStore
         {
             PlayerPrefs.DeleteKey(NameKey + i);
             PlayerPrefs.DeleteKey(ScoreKey + i);
+            PlayerPrefs.DeleteKey(WaveKey + i);
         }
 
         PlayerPrefs.Save();
