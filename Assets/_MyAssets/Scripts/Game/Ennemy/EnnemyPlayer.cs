@@ -27,10 +27,8 @@ public class EnnemyPlayer : MonoBehaviour
     /// <summary>
     /// Événement déclenché lorsque l'ennemi attaque le joueur. Le paramètre float représente les dégâts infligés par l'ennemi.
     /// </summary>
-    public static event System.Action<float> EnnemyIsAttacking;
+    public static event Action<float> EnnemyIsAttacking;
     
-
-
 
 
     [Header("Déplacement")]
@@ -71,7 +69,6 @@ public class EnnemyPlayer : MonoBehaviour
     
     private bool _isAttacking = false;
     private bool _isTouchingPlayer = false;
-    private Vector2 _moveInput;
     private bool _isMoving;
 
 
