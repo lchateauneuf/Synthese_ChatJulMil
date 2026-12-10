@@ -62,6 +62,7 @@ public class ShootingEnnemy : MonoBehaviour
     private bool _isNearPlayer = false;
     private bool _isMoving;
     private float _nextFireTime;
+    private Coroutine _attackCoroutine;
 
 
     private void Awake()
@@ -130,19 +131,26 @@ public class ShootingEnnemy : MonoBehaviour
                 _isNearPlayer = true;
                 _rb.linearVelocity = Vector2.zero;
                 UpdateMovementAnimator(Vector2.zero, isMoving: false);
-                StartCoroutine(AttackPlayerSpeed());
-                
+                if (_attackCoroutine == null)
+                {
+                    _attackCoroutine = StartCoroutine(AttackPlayerSpeed());
+                }
+
 
             }
             return;
         }
 
-       if (_isNearPlayer)
+        if (_isNearPlayer)
         {
             _isNearPlayer = false;
-            StopAllCoroutines();
 
-            // Anuler les animations d'attaque si l'ennemi n'est pas proche du joueur
+            if (_attackCoroutine != null)
+            {
+                StopCoroutine(_attackCoroutine);
+                _attackCoroutine = null;
+            }
+
             _animator.SetBool(AttackingWest, false);
             _animator.SetBool(AttackingEast, false);
             _animator.SetBool(AttackingSouth, false);
@@ -240,15 +248,32 @@ public class ShootingEnnemy : MonoBehaviour
     {
         while (_isNearPlayer == true)
         {
+            // Attend le cooldown si on vient de re-rentrer trop tôt
+            float remainingCooldown = _nextFireTime - Time.time;
+            if (remainingCooldown > 0f)
+            {
+                yield return new WaitForSeconds(remainingCooldown);
+            }
+
+            if (!_isNearPlayer)
+            {
+                break;
+            }
+
+            _nextFireTime = Time.time + _attackTime;
+
             ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
             thrownObject.SetReacheObject(_player);
+            thrownObject.SetDamage(_damage);
             thrownObject.AddSpeed(_speed);
-            Debug.Log("Coroutine started");
 
             yield return new WaitForSeconds(_attackTime);
         }
 
+        _attackCoroutine = null;
     }
+
+
 
     public void TakeDamage(int damage)
     {
@@ -271,7 +296,8 @@ public class ShootingEnnemy : MonoBehaviour
         Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
         Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
-        Destroy(gameObject);
         Killed?.Invoke(_points);
+        Destroy(gameObject);
+        
     }
 }

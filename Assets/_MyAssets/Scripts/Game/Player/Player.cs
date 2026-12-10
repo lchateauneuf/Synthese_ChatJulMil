@@ -166,6 +166,16 @@ public class Player : MonoBehaviour
         _rb.MovePosition(target);
 
     }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        Debug.Log($"OnTriggerEnter2D touché par : {other.name}");
+
+        if (other.TryGetComponent<ThrownObject>(out ThrownObject thrownObject))
+        {
+            Destroy(thrownObject.gameObject);
+            HandleDamage(thrownObject.Damage);
+        }
+    }
 
     /// <summary>
     /// Méthode pour gérer les dégâts subis par le joueur. Si le joueur reçoit des dégâts, ses points de vie sont réduits en conséquence.

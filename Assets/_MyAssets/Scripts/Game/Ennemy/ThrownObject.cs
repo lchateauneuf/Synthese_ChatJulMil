@@ -22,6 +22,8 @@ public class ThrownObject : MonoBehaviour
     private float _limitY;
     private Vector2 _direction;
     private bool _hasThrown;
+    private float _damage;
+    public float Damage => _damage;
 
     private void Awake()
     {
@@ -29,6 +31,10 @@ public class ThrownObject : MonoBehaviour
         _limitY = Camera.main != null ? Camera.main.orthographicSize + OffScreenMargin : 10f;
     }
 
+    /// <summary>
+    /// Méthode pour définir l'objet que le projectile doit atteindre. Cela peut être utilisé pour ajuster la cible du projectile en fonction du contexte du jeu.
+    /// </summary>
+    /// <param name="target">L'objet que le projectile doit atteindre.</param>
     public void SetReacheObject(Transform target)
     {
         _reacheObject = target;
@@ -56,6 +62,15 @@ public class ThrownObject : MonoBehaviour
             RotateProjectile();
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
         }
+    }
+
+    /// <summary>
+    /// Méthode pour définir les dégâts de l'objet lancé. Cela peut être utilisé pour ajuster la puissance de l'attaque en fonction du contexte du jeu.
+    /// </summary>
+    /// <param name="damage">Les dégâts à infliger par l'objet lancé.</param>
+    public void SetDamage(float damage)
+    {
+        _damage = damage;
     }
 
     private void RotateProjectile()
