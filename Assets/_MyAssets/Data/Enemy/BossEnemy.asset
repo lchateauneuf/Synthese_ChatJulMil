@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1a52cb10377bf547b1a4bba06a575d6, type: 3}
-  m_Name: ChassingPlayerEnemy
+  m_Name: BossEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   _enemyName: ChassingEnemy
   _enemyPrefab: {fileID: 6700778205249976887, guid: 2649d643c9b63eb4e94100860b28abaa, type: 3}
   _minimumWave: 1
   _spawnChance: 30
-  _isBoss: 0
+  _isBoss: 1

@@ -36,7 +36,7 @@ public class HighScoreTableUI : MonoBehaviour
         List<HighScoreEntry> entries = HighScoreStore.Load();
         for (int i = 0; i < entries.Count; i++)
         {
-            if (i <= 5)
+            if (i <= 4)
             {
                 HighScoreRowUI row = Instantiate(_rowPrefab, _leftRowContainer);
                 row.SetValues(i + 1, entries[i].PlayerName, entries[i].Score, entries[i].Wave);

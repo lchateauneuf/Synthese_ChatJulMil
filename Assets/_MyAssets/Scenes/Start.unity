@@ -292,7 +292,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "L'\xC9veil Du Guardien"
+  m_text: "L'\xC9veil Du Gardien"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a71edefc01906e0488c945fa31c1328d, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: ef4e65d0607ea614d8b005a6958c195b, type: 2}

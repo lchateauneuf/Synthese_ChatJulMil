@@ -23,7 +23,7 @@ public class EnemyData : ScriptableObject
 
     [Header("Type d'ennemi")]
     [SerializeField] private bool _isBoss;
-    [SerializeField] private int _numberOfEnemiesToSpawn;
+
 
 
     public bool IsBoss => _isBoss;

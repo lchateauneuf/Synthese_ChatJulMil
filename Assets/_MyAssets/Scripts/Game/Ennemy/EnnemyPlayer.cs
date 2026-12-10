@@ -1,9 +1,6 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class EnnemyPlayer : MonoBehaviour
 {
@@ -128,33 +125,13 @@ public class EnnemyPlayer : MonoBehaviour
         }
 
         Vector2 toPlayer = ((Vector2)_reacheObject.transform.position - _rb.position).normalized;
-        Vector2 moveDir = GetAvoidanceDirection(toPlayer);
+        Vector2 moveDir = new Ennemy().GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
         _rb.linearVelocity = moveDir * _speed;
         UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f);
     }
 
-    private Vector2 GetAvoidanceDirection(Vector2 p_desiredDir)
-    {
-        RaycastHit2D hit = Physics2D.CircleCast(_rb.position, _obstacleRadius, p_desiredDir, _obstacleCheckDistance, _obstacleMask);
-        if (hit.collider == null)
-        {
-            return p_desiredDir;
-        }
 
-        float[] angles = { 35f, -35f, 70f, -70f, 105f, -105f };
-        foreach (float angle in angles)
-        {
-            Vector2 candidate = Quaternion.Euler(0, 0, angle) * p_desiredDir;
-            RaycastHit2D check = Physics2D.CircleCast(_rb.position, _obstacleRadius, candidate, _obstacleCheckDistance, _obstacleMask);
-            if (check.collider == null)
-            {
-                return candidate.normalized;
-            }
-        }
-
-        return p_desiredDir;
-    }
 
     private void UpdateMovementAnimator(Vector2 moveDir, bool isMoving)
     {
