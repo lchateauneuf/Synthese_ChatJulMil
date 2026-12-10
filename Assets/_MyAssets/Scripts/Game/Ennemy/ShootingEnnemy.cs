@@ -1,7 +1,10 @@
+using NUnit.Framework.Internal;
 using System;
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.InputSystem.EnhancedTouch;
 
 [RequireComponent(typeof(Rigidbody2D))]
 
@@ -59,21 +62,29 @@ public class ShootingEnnemy : MonoBehaviour
     [Header("Cible")]
     [SerializeField] private Transform _target;
 
+    [Header("Animation")]
+    [Tooltip("Animator de l'ennemi pour les mouvements")]
+    [SerializeField] private Animator _movementAnimator;
+    [Tooltip("Animator de l'ennemi pour les attaques")]
+    [SerializeField] private Animator _attackAnimator;
+    [Tooltip("SpriteRenderer de l'ennemi")]
+    [SerializeField] private SpriteRenderer _bowSpriteRenderer;
+
+
 
     private Ennemy _ennemy;
     private Rigidbody2D _rb;
-    private Animator _animator;
     private string _lastDirection = "MovingSouth";
     private bool _isNearPlayer = false;
     private bool _isMoving;
     private float _nextFireTime;
     private Coroutine _attackCoroutine;
+    private Vector2 _moveDir;
 
 
     private void Awake()
     {
         _rb = GetComponentInChildren<Rigidbody2D>();
-        _animator = GetComponentInChildren<Animator>();
 
         GameObject bloodObj = GameObject.Find("BloodContainer");
         if (bloodObj != null)
@@ -84,7 +95,25 @@ public class ShootingEnnemy : MonoBehaviour
         _ennemy = GetComponentInChildren<Ennemy>();
     }
 
-
+    private void Update()
+    {
+        if (_moveDir.x < -0.1f)
+        {
+            _lastDirection = MovingWest;
+        }
+        else if (_moveDir.x > 0.1f)
+        {
+            _lastDirection = MovingEast;
+        }
+        else if (_moveDir.y < -0.1f)
+        {
+            _lastDirection = MovingSouth;
+        }
+        else if (_moveDir.y > 0.1f)
+        {
+            _lastDirection = MovingNorth;
+        }
+    }
 
     private void FixedUpdate()
     {
@@ -92,15 +121,15 @@ public class ShootingEnnemy : MonoBehaviour
         if (_target == null)
         {
             _rb.linearVelocity = Vector2.zero;
-            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
         Vector2 toPlayer = ((Vector2)_target.position - _rb.position).normalized;
-        Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
-        _rb.linearVelocity = moveDir * _speed;
+        _moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+        _rb.linearVelocity = _moveDir * _speed;
 
-        _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+        _ennemy.UpdateMovementAnimator(_moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
         //Attaque de l'ennemi si le joueur est à proximité
         float distanceToPlayer = Vector2.Distance(_rb.position, _target.position);
@@ -108,24 +137,14 @@ public class ShootingEnnemy : MonoBehaviour
         if (distanceToPlayer <= _attackRange)
         {
             _rb.linearVelocity = Vector2.zero;
-            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
             if (!_isNearPlayer)
             {
-                // Animation
-                if (_lastDirection == MovingWest) 
-                    _animator.SetBool(AttackingWest, true);
-                else if (_lastDirection == MovingEast) 
-                    _animator.SetBool(AttackingEast, true);
-                else if (_lastDirection == MovingSouth) 
-                    _animator.SetBool(AttackingSouth, true);
-                else if (_lastDirection == MovingNorth) 
-                    _animator.SetBool(AttackingNorth, true);
-
                 // L'ennemi est proche du joueur et commence à attaquer
                 _isNearPlayer = true;
                 _rb.linearVelocity = Vector2.zero;
-                _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+                _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
                 if (_attackCoroutine == null)
                 {
                     _attackCoroutine = StartCoroutine(AttackPlayerSpeed());
@@ -146,10 +165,10 @@ public class ShootingEnnemy : MonoBehaviour
                 _attackCoroutine = null;
             }
 
-            _animator.SetBool(AttackingWest, false);
-            _animator.SetBool(AttackingEast, false);
-            _animator.SetBool(AttackingSouth, false);
-            _animator.SetBool(AttackingNorth, false);
+            _attackAnimator.SetBool(AttackingWest, false);
+            _attackAnimator.SetBool(AttackingEast, false);
+            _attackAnimator.SetBool(AttackingSouth, false);
+            _attackAnimator.SetBool(AttackingNorth, false);
         }
 
     }
@@ -177,6 +196,7 @@ public class ShootingEnnemy : MonoBehaviour
                 yield return new WaitForSeconds(remainingCooldown);
             }
 
+            // Vérifie si le joueur est toujours à proximité avant d'attaquer
             if (!_isNearPlayer)
             {
                 break;
@@ -184,6 +204,12 @@ public class ShootingEnnemy : MonoBehaviour
 
             _nextFireTime = Time.time + _attackTime;
 
+            // Déclenche l'événement d'attaque avec les dégâts infligés
+            AttackAnimation();
+
+            yield return new WaitForSeconds(0.6f); // Attendre un court instant pour que l'animation se déclenche avant de tirer
+
+            // Déclenche l'événement d'attaque avec les dégâts infligés
             ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
             thrownObject.SetReacheObject(_target);
             thrownObject.SetDamage(_damage);
@@ -221,5 +247,41 @@ public class ShootingEnnemy : MonoBehaviour
         Killed?.Invoke(_points);
         Destroy(gameObject);
         
+    }
+
+    private void AttackAnimation()
+    {
+
+        // Animation
+        if (_lastDirection == MovingWest)
+        {
+            _attackAnimator.SetTrigger(AttackingWest);
+            _bowSpriteRenderer.sortingOrder = 5;
+        }
+
+        else if (_lastDirection == MovingEast)
+        {
+            _attackAnimator.SetTrigger(AttackingEast);
+            _bowSpriteRenderer.sortingOrder = 5;
+        }
+
+        else if (_lastDirection == MovingSouth || _lastDirection == MovingNorth)
+        {
+            if (_lastDirection == MovingNorth)
+                _bowSpriteRenderer.sortingOrder = 3;
+            if (_lastDirection == MovingSouth)
+                _bowSpriteRenderer.sortingOrder = 5;
+
+            if (_moveDir.x < 0)
+            {
+                _attackAnimator.SetTrigger(AttackingEast);
+            }
+            
+            else if (_moveDir.x > 0)
+            {
+                _attackAnimator.SetTrigger(AttackingWest);
+            }
+        }
+
     }
 }
