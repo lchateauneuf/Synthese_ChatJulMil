@@ -36,4 +36,67 @@ public class Ennemy
     }
 
 
+    /// <summary>
+    /// Méthode pour mettre à jour l'animation de mouvement de l'ennemi en fonction de la direction de déplacement et de l'état de mouvement. Elle ajuste également les particules de marche en fonction du mouvement.
+    /// </summary>
+    /// <param name="moveDir">La direction de déplacement de l'ennemi.</param>
+    /// <param name="isMoving">Indique si l'ennemi est en train de se déplacer.</param>
+    /// <param name="_animator">L'Animator de l'ennemi.</param>
+    /// <param name="_walkingParticle">Le système de particules de marche de l'ennemi.</param>
+    /// <param name="_lastDirection">La dernière direction de déplacement de l'ennemi.</param>
+    /// <param name="MovingWest">Le nom de l'animation pour se déplacer vers l'ouest.</param>
+    /// <param name="MovingEast">Le nom de l'animation pour se déplacer vers l'est.</param>
+    /// <param name="MovingSouth">Le nom de l'animation pour se déplacer vers le sud.</param>
+    /// <param name="MovingNorth">Le nom de l'animation pour se déplacer vers le nord.</param>
+    /// <param name="_isMoving">Indique si l'ennemi est en train de se déplacer.</param>
+    public void UpdateMovementAnimator(Vector2 moveDir, bool isMoving, Animator _animator, ParticleSystem _walkingParticle , string _lastDirection, 
+        string MovingWest, string MovingEast, string MovingSouth, string MovingNorth, bool _isMoving)
+    {
+        if (_animator == null) return;
+
+        bool west = false;
+        bool east = false;
+        bool south = false;
+        bool north = false;
+
+        if (isMoving)
+        {
+            if (moveDir.x < -0.1f)
+            {
+                west = true;
+                _lastDirection = MovingWest;
+            }
+            else if (moveDir.x > 0.1f)
+            {
+                east = true;
+                _lastDirection = MovingEast;
+            }
+            else if (moveDir.y < -0.1f)
+            {
+                south = true;
+                _lastDirection = MovingSouth;
+            }
+            else if (moveDir.y > 0.1f)
+            {
+                north = true;
+                _lastDirection = MovingNorth;
+            }
+        }
+
+        _isMoving = moveDir.x != 0 || moveDir.y != 0;
+
+        if (_isMoving && !_walkingParticle.isPlaying)
+        {
+            _walkingParticle.Play();
+        }
+        else if (!_isMoving && _walkingParticle.isPlaying)
+        {
+            _walkingParticle.Stop();
+        }
+
+        _animator.SetBool(MovingWest, west);
+        _animator.SetBool(MovingEast, east);
+        _animator.SetBool(MovingSouth, south);
+        _animator.SetBool(MovingNorth, north);
+    }
 }

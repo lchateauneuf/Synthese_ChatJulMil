@@ -59,6 +59,8 @@ public class EnnemyPlayer : MonoBehaviour
     [SerializeField] private float _obstacleRadius = 0.35f;
     [SerializeField] private LayerMask _obstacleMask;
 
+    [Header("Script de l'ennemi")]
+    [SerializeField] private Ennemy _ennemy;
 
     private Rigidbody2D _rb;
     private Animator _animator;
@@ -114,74 +116,26 @@ public class EnnemyPlayer : MonoBehaviour
         if (_isTouchingPlayer == true)
         {
             _rb.linearVelocity = Vector2.zero;
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
         if (_reacheObject == null)
         {
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
         Vector2 toPlayer = ((Vector2)_reacheObject.transform.position - _rb.position).normalized;
-        Vector2 moveDir = new Ennemy().GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+        Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
         _rb.linearVelocity = moveDir * _speed;
-        UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f);
+        _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f,_animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
     }
 
 
 
-    private void UpdateMovementAnimator(Vector2 moveDir, bool isMoving)
-    {
-        if (_animator == null) return;
 
-        bool west = false;
-        bool east = false;
-        bool south = false;
-        bool north = false;
-
-        if (isMoving)
-        {
-            if (moveDir.x < -0.1f)
-            {
-                west = true;
-                _lastDirection = MovingWest;
-            }
-            else if (moveDir.x > 0.1f)
-            {
-                east = true;
-                _lastDirection = MovingEast;
-            }
-            else if (moveDir.y < -0.1f)
-            {
-                south = true;
-                _lastDirection = MovingSouth;
-            }
-            else if (moveDir.y > 0.1f)
-            {
-                north = true;
-                _lastDirection = MovingNorth;
-            }
-        }
-
-        _isMoving = moveDir.x != 0 || moveDir.y != 0;
-
-        if (_isMoving && !_walkingParticle.isPlaying)
-        {
-            _walkingParticle.Play();
-        }
-        else if (!_isMoving && _walkingParticle.isPlaying)
-        {
-            _walkingParticle.Stop();
-        }
-
-        _animator.SetBool(MovingWest, west);
-        _animator.SetBool(MovingEast, east);
-        _animator.SetBool(MovingSouth, south);
-        _animator.SetBool(MovingNorth, north);
-    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -208,7 +162,7 @@ public class EnnemyPlayer : MonoBehaviour
             _isAttacking = true;
             _rb.linearVelocity = Vector2.zero;
             _isTouchingPlayer = true;
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving :false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             StartCoroutine(AttackObjectSpeed(player));
 
         }

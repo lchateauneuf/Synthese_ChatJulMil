@@ -55,7 +55,13 @@ public class ShootingEnnemy : MonoBehaviour
     [Tooltip("Point de départ des lasers ennemis")]
     [SerializeField] private Transform _firePoint;
 
-    private Transform _player;
+    [Header("Script de l'ennemi")]
+    [SerializeField] private Ennemy _ennemy;
+
+    [Header("Cible")]
+    [SerializeField] private Transform _target;
+
+
     private Rigidbody2D _rb;
     private Animator _animator;
     private string _lastDirection = "MovingSouth";
@@ -82,38 +88,31 @@ public class ShootingEnnemy : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        Player playerComp = FindAnyObjectByType<Player>();
-        if (playerComp != null)
-        {
-            _player = playerComp.transform;
-        }
-    }
+
 
     private void FixedUpdate()
     {
 
-        if (_player == null)
+        if (_target == null)
         {
             _rb.linearVelocity = Vector2.zero;
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
-        Vector2 toPlayer = ((Vector2)_player.position - _rb.position).normalized;
-        Vector2 moveDir = GetAvoidanceDirection(toPlayer);
+        Vector2 toPlayer = ((Vector2)_target.position - _rb.position).normalized;
+        Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
         _rb.linearVelocity = moveDir * _speed;
 
-        UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f);
+        _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
         //Attaque de l'ennemi si le joueur est à proximité
-        float distanceToPlayer = Vector2.Distance(_rb.position, _player.position);
+        float distanceToPlayer = Vector2.Distance(_rb.position, _target.position);
 
         if (distanceToPlayer <= _attackRange)
         {
             _rb.linearVelocity = Vector2.zero;
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
             if (!_isNearPlayer)
             {
@@ -130,7 +129,7 @@ public class ShootingEnnemy : MonoBehaviour
                 // L'ennemi est proche du joueur et commence à attaquer
                 _isNearPlayer = true;
                 _rb.linearVelocity = Vector2.zero;
-                UpdateMovementAnimator(Vector2.zero, isMoving: false);
+                _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
                 if (_attackCoroutine == null)
                 {
                     _attackCoroutine = StartCoroutine(AttackPlayerSpeed());
@@ -160,80 +159,7 @@ public class ShootingEnnemy : MonoBehaviour
     }
 
 
-    private Vector2 GetAvoidanceDirection(Vector2 p_desiredDir)
-    {
-        RaycastHit2D hit = Physics2D.CircleCast(_rb.position, _obstacleRadius, p_desiredDir, _obstacleCheckDistance, _obstacleMask);
-        if (hit.collider == null)
-        {
-            return p_desiredDir;
-        }
 
-        float[] angles = { 35f, -35f, 70f, -70f, 105f, -105f };
-        foreach (float angle in angles)
-        {
-            Vector2 candidate = Quaternion.Euler(0, 0, angle) * p_desiredDir;
-            RaycastHit2D check = Physics2D.CircleCast(_rb.position, _obstacleRadius, candidate, _obstacleCheckDistance, _obstacleMask);
-            if (check.collider == null)
-            {
-                return candidate.normalized;
-            }
-        }
-
-        return p_desiredDir;
-    }
-
-    private void UpdateMovementAnimator(Vector2 moveDir, bool isMoving)
-    {
-        if (_animator == null) return;
-
-        bool west = false;
-        bool east = false;
-        bool south = false;
-        bool north = false;
-
-        if (isMoving)
-        {
-            if (moveDir.x < -0.1f)
-            {
-                west = true;
-                _lastDirection = MovingWest;
-            }
-            else if (moveDir.x > 0.1f)
-            {
-                east = true;
-                _lastDirection = MovingEast;
-            }
-            else if (moveDir.y < -0.1f)
-            {
-                south = true;
-                _lastDirection = MovingSouth;
-            }
-            else if (moveDir.y > 0.1f)
-            {
-                north = true;
-                _lastDirection = MovingNorth;
-            }
-        }
-
-        _isMoving = moveDir.x != 0 || moveDir.y != 0;
-
-        if (_walkingParticle != null)
-        {
-            if (_isMoving && !_walkingParticle.isPlaying)
-            {
-                _walkingParticle.Play();
-            }
-            else if (!_isMoving && _walkingParticle.isPlaying)
-            {
-                _walkingParticle.Stop();
-            }
-        }
-
-        _animator.SetBool(MovingWest, west);
-        _animator.SetBool(MovingEast, east);
-        _animator.SetBool(MovingSouth, south);
-        _animator.SetBool(MovingNorth, north);
-    }
 
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -263,7 +189,7 @@ public class ShootingEnnemy : MonoBehaviour
             _nextFireTime = Time.time + _attackTime;
 
             ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
-            thrownObject.SetReacheObject(_player);
+            thrownObject.SetReacheObject(_target);
             thrownObject.SetDamage(_damage);
             thrownObject.AddSpeed(_speed);
 

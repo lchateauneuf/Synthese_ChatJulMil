@@ -22,8 +22,7 @@ public class EnnemyTower : MonoBehaviour
     [Header("Déplacement")]
     [Tooltip("Vitesse de descente, en unités par seconde")]
     [SerializeField] private float _speed = 3f;
-    [Tooltip("objet que l'ennemy doit atteindre")]
-    [SerializeField] private GameObject _reacheObject;
+
 
 
     [Header("Dégats")]
@@ -41,6 +40,15 @@ public class EnnemyTower : MonoBehaviour
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
     [SerializeField] private float _obstacleRadius = 0.35f;
     [SerializeField] private LayerMask _obstacleMask;
+
+    [Header("Script de l'ennemi")]
+    [SerializeField] private Ennemy _ennemy;
+
+    [Header("Données")]
+    [SerializeField] private EnemyData _enemyData;
+
+    [Header("Cible")]
+    [SerializeField] private GameObject _target;
 
     private Rigidbody2D _rb;
     private Animator _animator;
@@ -86,120 +94,37 @@ public class EnnemyTower : MonoBehaviour
         if (_asReachedObject == true)
         {
             _rb.linearVelocity = Vector2.zero;
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
         if (_isTouchingPlayer == true)
         {
             _rb.linearVelocity = Vector2.zero;
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
-        if (_reacheObject == null)
+        if (_target == null)
         {
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
 
-        Vector2 toTower = ((Vector2)_reacheObject.transform.position - _rb.position).normalized;
-        Vector2 moveDir = new Ennemy().GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+        Vector2 toTower = ((Vector2)_target.transform.position - _rb.position).normalized;
+        Vector2 moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
         _rb.linearVelocity = moveDir * _speed;
-        UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f);
+        _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f,_animator, _walkingParticle,_lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
     }
 
 
-    private void UpdateMovementAnimator(Vector2 moveDir, bool isMoving)
-    {
-        if (_animator == null) return;
-
-        bool west = false;
-        bool east = false;
-        bool south = false;
-        bool north = false;
-
-        if (isMoving)
-        {
-            if (moveDir.x < -0.1f)
-            {
-                west = true;
-                _lastDirection = MovingWest;
-            }
-            else if (moveDir.x > 0.1f)
-            {
-                east = true;
-                _lastDirection = MovingEast;
-            }
-            else if (moveDir.y < -0.1f)
-            {
-                south = true;
-                _lastDirection = MovingSouth;
-            }
-            else if (moveDir.y > 0.1f)
-            {
-                north = true;
-                _lastDirection = MovingNorth;
-            }
-        }
-
-        _isMoving = moveDir.x != 0 || moveDir.y != 0;
-
-        if (_isMoving && !_walkingParticle.isPlaying)
-        {
-            _walkingParticle.Play();
-        }
-        else if (!_isMoving && _walkingParticle.isPlaying)
-        {
-            _walkingParticle.Stop();
-        }
-
-        _animator.SetBool(MovingWest, west);
-        _animator.SetBool(MovingEast, east);
-        _animator.SetBool(MovingSouth, south);
-        _animator.SetBool(MovingNorth, north);
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.TryGetComponent<TowerManager>(out TowerManager tower) && _isAttacking == false)
-        {
-            if (_lastDirection == MovingWest)
-            {
-                _animator.SetBool(AttackingWest, true);
-            }
-            else if (_lastDirection == MovingEast)
-            {
-                _animator.SetBool(AttackingEast, true);
-            }
-            else if (_lastDirection == MovingSouth)
-            {
-                _animator.SetBool(AttackingSouth, true);
-            }
-            else if (_lastDirection == MovingNorth)
-            {
-                _animator.SetBool(AttackingNorth, true);
-            }
-            _asReachedObject = true;
-            _isAttacking = true;
-            _rb.linearVelocity = Vector2.zero;
-            UpdateMovementAnimator(Vector2.zero, isMoving: false);
-            StartCoroutine(AttackObjectSpeed(tower));
-           
-        }
-        else if (collision.TryGetComponent<Player>(out _))
-        {
-            _isTouchingPlayer = true;
-            _rb.linearVelocity = Vector2.zero;
-        }
-    }
-
+    
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject == _reacheObject)
+        if (collision.gameObject == _target)
         {
             _asReachedObject = false;
         }
