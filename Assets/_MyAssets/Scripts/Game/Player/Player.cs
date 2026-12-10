@@ -57,6 +57,7 @@ public class Player : MonoBehaviour
     private void OnEnable()
     {
         EnnemyPlayer.EnnemyIsAttacking += HandleDamage;
+        BossEnnemyPlayer.EnnemyIsAttacking += HandleDamage;
         _gameInput.AttackPressed += HandleAttackPressed;
         _gameInput.AttackReleased += HandleAttackReleased;
         AbilityManager.AbilityChange += HandleAbilityChange;
@@ -65,6 +66,7 @@ public class Player : MonoBehaviour
     private void OnDisable()
     {
         EnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
+        BossEnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
         _gameInput.AttackPressed -= HandleAttackPressed;
         _gameInput.AttackReleased -= HandleAttackReleased;
         AbilityManager.AbilityChange -= HandleAbilityChange;
