@@ -231,7 +231,7 @@ public class EnnemyPlayer : MonoBehaviour
         {
             case AbilityType.EnemySpeed:
                 {
-                    _speed *= 1 - p_ability.Value;
+                    _speed *= (1 - p_ability.Value);
                     break;
                 }
         }

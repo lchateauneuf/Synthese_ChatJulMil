@@ -257,8 +257,8 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
-  _enemyData: {fileID: 0}
-  _target: {fileID: 0}
+  _enemyData: {fileID: 11400000, guid: e7c3db40073d84d438746a6544a7f53d, type: 2}
+  _target: {fileID: 7855662777385723380, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
 --- !u!58 &4111073222166211754
 CircleCollider2D:
   m_ObjectHideFlags: 0

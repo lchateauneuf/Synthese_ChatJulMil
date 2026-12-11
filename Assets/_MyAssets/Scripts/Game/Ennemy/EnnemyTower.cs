@@ -121,8 +121,40 @@ public class EnnemyTower : MonoBehaviour
 
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent<TowerManager>(out TowerManager tower) && _isAttacking == false)
+        {
+            if (_lastDirection == MovingWest)
+            {
+                _animator.SetBool(AttackingWest, true);
+            }
+            else if (_lastDirection == MovingEast)
+            {
+                _animator.SetBool(AttackingEast, true);
+            }
+            else if (_lastDirection == MovingSouth)
+            {
+                _animator.SetBool(AttackingSouth, true);
+            }
+            else if (_lastDirection == MovingNorth)
+            {
+                _animator.SetBool(AttackingNorth, true);
+            }
+            _asReachedTarget = true;
+            _isAttacking = true;
+            _rb.linearVelocity = Vector2.zero;
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+            StartCoroutine(AttackObjectSpeed(tower));
 
-    
+        }
+        else if (collision.TryGetComponent<Player>(out _))
+        {
+            _isTouchingPlayer = true;
+            _rb.linearVelocity = Vector2.zero;
+        }
+    }
+
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject == _target)
@@ -191,7 +223,7 @@ public class EnnemyTower : MonoBehaviour
         {
             case AbilityType.EnemySpeed:
                 {
-                    _speed *= 1 - p_ability.Value;
+                    _speed *= (1 - p_ability.Value);
                     break;
                 }
         }

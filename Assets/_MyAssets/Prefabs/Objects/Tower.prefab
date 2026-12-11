@@ -598,7 +598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c0550da60d3aaf42b69e45348f881f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerManager
-  _startingLives: 40
+  _startingLives: 100
   _healtBar: {fileID: 0}
   _smokeParticle:
   - {fileID: 19083724860638548}

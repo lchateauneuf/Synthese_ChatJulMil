@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   _enemyName: Skeleton
   _enemyPrefab: {fileID: 6688395377294707718, guid: 731c109b4248c094aa230fe1412429e6, type: 3}
-  _minimumWave: 1
+  _minimumWave: 5
   _spawnChance: 50
   _isBoss: 0

@@ -9589,10 +9589,6 @@ PrefabInstance:
       propertyPath: _healtBar
       value: 
       objectReference: {fileID: 188735648}
-    - target: {fileID: 6076323978996784791, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
-      propertyPath: _startingLives
-      value: 100
-      objectReference: {fileID: 0}
     - target: {fileID: 7855662777385723380, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
       propertyPath: m_Name
       value: Tower
@@ -55218,6 +55214,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1123247129}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
+      propertyPath: _enemyTextUI
+      value: 
+      objectReference: {fileID: 378115137}
+    - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: _waveNumberUI
       value: 
       objectReference: {fileID: 948653823}
@@ -55231,7 +55231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: _enemyDataList.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: '_spawnPoints.Array.data[0]'
@@ -55257,6 +55257,10 @@ PrefabInstance:
       propertyPath: '_enemyDataList.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 92a178ff56cd3334581ca61a79152131, type: 2}
+    - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
+      propertyPath: '_enemyDataList.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: aa51703e33a636d4b98be1e63b91765b, type: 2}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: _difficultyPourcentageAugmentation
       value: 1

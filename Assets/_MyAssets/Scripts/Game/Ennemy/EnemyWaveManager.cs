@@ -29,6 +29,8 @@ public class EnemyWaveManager : MonoBehaviour
     [Header("UI et Scripts")]
     [Tooltip("Texte qui affiche le numéro de la vague")]
     [SerializeField] private TMP_Text _waveNumberUI;
+    [Tooltip("Texte qui affiche le nombre d'ennemi restant")]
+    [SerializeField] private TMP_Text _enemyTextUI;
     [Tooltip("assignation du script AbilityManager")]
     [SerializeField] private AbilityManager _abilityManager;
     [Tooltip("assignation du script GameUI")]
@@ -68,6 +70,10 @@ public class EnemyWaveManager : MonoBehaviour
         StartCoroutine(SpawnEnemyCoroutine());
     }
 
+    private void Update()
+    {
+        UpdateEnemyNumberText();
+    }
 
     private IEnumerator SpawnEnemyCoroutine()
     {
@@ -163,6 +169,11 @@ public class EnemyWaveManager : MonoBehaviour
         }
 
         return null;
+    }
+
+    private void UpdateEnemyNumberText()
+    {
+        _enemyTextUI.text = $"{_ennemyAlive} restant";
     }
 
 }

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   _enemyName: Magician
   _enemyPrefab: {fileID: 4770931349668931853, guid: 620a9c1f1d542e4438022d30db58fe24, type: 3}
-  _minimumWave: 1
+  _minimumWave: 5
   _spawnChance: 25
   _isBoss: 0
