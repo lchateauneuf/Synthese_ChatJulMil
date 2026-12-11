@@ -165,10 +165,6 @@ public class ShootingEnnemy : MonoBehaviour
                 _attackCoroutine = null;
             }
 
-            _attackAnimator.SetBool(AttackingWest, false);
-            _attackAnimator.SetBool(AttackingEast, false);
-            _attackAnimator.SetBool(AttackingSouth, false);
-            _attackAnimator.SetBool(AttackingNorth, false);
         }
 
     }
@@ -207,7 +203,7 @@ public class ShootingEnnemy : MonoBehaviour
             // Déclenche l'événement d'attaque avec les dégâts infligés
             AttackAnimation();
 
-            yield return new WaitForSeconds(0.6f); // Attendre un court instant pour que l'animation se déclenche avant de tirer
+            yield return new WaitForSeconds(0.5f); // Attendre un court instant pour que l'animation se déclenche avant de tirer
 
             // Déclenche l'événement d'attaque avec les dégâts infligés
             ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
