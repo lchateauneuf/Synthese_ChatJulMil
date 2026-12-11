@@ -5014,7 +5014,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: -0.02, y: -0.24}
-  m_Radius: 0.5530259
+  m_Radius: 0.37
 --- !u!114 &7124295115475015999
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5038,7 +5038,7 @@ MonoBehaviour:
   _attackTime: 2
   _life: 1
   _points: 100
-  _attackRange: 4
+  _attackRange: 10
   _walkingParticle: {fileID: 6652734301764865978}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
   _bloodSplash:
@@ -5049,7 +5049,6 @@ MonoBehaviour:
   - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
   _bloodContainer: {fileID: 0}
   _firePoint: {fileID: 1573670180259031594}
-  _target: {fileID: 0}
   _movementAnimator: {fileID: 558527077690539986}
   _attackAnimator: {fileID: 558527077690539986}
   _bowSpriteRenderer: {fileID: 0}

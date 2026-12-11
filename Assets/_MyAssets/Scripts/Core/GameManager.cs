@@ -29,7 +29,17 @@ public class GameManager : MonoBehaviour
     private int _score;
     private bool _isGameOver;
     private int _totalWave;
+
+    /// <summary>
+    /// Instance unique du GameManager, accessible depuis n'importe quel script.
+    /// </summary>
     public static GameManager Instance { get; private set; }
+
+    /// <summary>
+    /// Transform du joueur actuel, accessible depuis n'importe quel script.
+    /// </summary>
+    public Transform PlayerTransform => _currentPlayer.transform;
+
 
     /// <summary>
     /// Déclenché quand le pointage change, avec le nouveau pointage.
@@ -126,11 +136,24 @@ public class GameManager : MonoBehaviour
 
     private void SpawnPlayer()
     {
+        // Instancier le joueur à la position de spawn
         GameObject playerObject = Instantiate(_playerPrefab, _spawnPosition, Quaternion.identity);
         _currentPlayer = playerObject.GetComponent<Player>();
+
+        // S'abonner à l'événement de mort du joueur
         _currentPlayer.PlayerDiedAction += HandlePlayerDeath;
+
+        // Mettre à jour la caméra pour suivre le joueur
         _camera.Follow = _currentPlayer.transform;
+
+        // Mettre à jour le gestionnaire de capacités pour le joueur actuel
         _abilityManager.SetPlayer(_currentPlayer.transform);
+
+        foreach (ShootingEnnemy enemy in FindObjectsByType<ShootingEnnemy>(FindObjectsSortMode.None))
+        {
+            enemy.SetTarget(_currentPlayer.transform);
+        }
+
     }
 
     private void HandlePlayerDeath(Player player)

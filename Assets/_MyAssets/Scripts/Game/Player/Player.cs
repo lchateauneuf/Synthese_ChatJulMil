@@ -50,7 +50,9 @@ public class Player : MonoBehaviour
     private string _lastDirection = "MovingSouth";
     private bool _isDead;
 
-
+    /// <summary>
+    /// Déclenché lorsque le joueur meurt, avec une référence au joueur.
+    /// </summary>
     public event Action<Player> PlayerDiedAction;
 
     // Abonnement aux événements

@@ -62,8 +62,6 @@ public class ShootingEnnemy : MonoBehaviour
     [SerializeField] private Transform _firePoint;
 
 
-    [Header("Cible")]
-    [SerializeField] private Transform _target;
 
     [Header("Animation")]
     [Tooltip("Animator de l'ennemi pour les mouvements")]
@@ -77,7 +75,7 @@ public class ShootingEnnemy : MonoBehaviour
 
 
 
-
+    private Transform _target;
     private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private string _lastDirection = "MovingSouth";
@@ -102,6 +100,18 @@ public class ShootingEnnemy : MonoBehaviour
         }
 
         _ennemy = GetComponentInChildren<Ennemy>();
+    }
+
+    private void Start()
+    {
+        if (_target == null)
+        {
+            GameManager gameManager = FindAnyObjectByType<GameManager>();
+            if (gameManager != null && gameManager.PlayerTransform != null)
+            {
+                _target = gameManager.PlayerTransform;
+            }
+        }
     }
 
     private void Update()
@@ -178,10 +188,6 @@ public class ShootingEnnemy : MonoBehaviour
 
     }
 
-
-
-
-
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.TryGetComponent<Player>(out _))
@@ -234,9 +240,12 @@ public class ShootingEnnemy : MonoBehaviour
         {
             thrownObject.DestroyObject();
         }
-    }   
+    }
 
-
+    /// <summary>
+    /// Méthode pour infliger des dégâts à l'ennemi. Si la vie de l'ennemi tombe à zéro ou en dessous, il déclenche la coroutine HandleDeath pour gérer la mort de l'ennemi.
+    /// </summary>
+    /// <param name="damage"></param>
 
     public void TakeDamage(int damage)
     {
@@ -249,6 +258,10 @@ public class ShootingEnnemy : MonoBehaviour
         }
     }
 
+    public void SetTarget(Transform target)
+    {
+        _target = target;
+    }
 
     private IEnumerator HandleDeath()
     {
