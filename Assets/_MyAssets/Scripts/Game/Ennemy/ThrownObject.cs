@@ -15,6 +15,8 @@ public class ThrownObject : MonoBehaviour
     [SerializeField] private bool _isFollowing;
     [Tooltip("Direction : vers quoi l'objet se dirige")]
     [SerializeField] private Transform _reacheObject;
+    [Tooltip("Décalage de rotation pour que le projectile pointe vers sa direction de déplacement")]
+    [SerializeField] private float _rotationOffset = 90f;
 
 
 
@@ -51,6 +53,7 @@ public class ThrownObject : MonoBehaviour
         {
             _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
             _rb.linearVelocity = _direction * _speed;
+            RotateProjectile();
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
         }
 
@@ -77,7 +80,7 @@ public class ThrownObject : MonoBehaviour
     {
         if (_direction.sqrMagnitude > 0.0001f) 
         {
-            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg + 90f;
+            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg + _rotationOffset;
             _rb.rotation = angle;
         }
 
@@ -89,5 +92,13 @@ public class ThrownObject : MonoBehaviour
     public void AddSpeed(float extraSpeed)
     {
         _speed += extraSpeed;
+    }
+
+    /// <summary>
+    /// Méthode pour détruire l'objet lancé. Cela peut être utilisé pour retirer le projectile du jeu lorsqu'il atteint sa cible ou sort de l'écran.
+    /// </summary>
+    public void DestroyObject()
+    {
+        Destroy(gameObject);
     }
 }

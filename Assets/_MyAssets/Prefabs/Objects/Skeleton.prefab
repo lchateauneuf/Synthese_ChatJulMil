@@ -4992,7 +4992,6 @@ GameObject:
   - component: {fileID: 2055690570458996315}
   - component: {fileID: 9221066695610112137}
   - component: {fileID: 5519733436210770270}
-  - component: {fileID: 107034926680920516}
   - component: {fileID: 7196641367520184575}
   - component: {fileID: 6736529932618468189}
   - component: {fileID: 6622777768522497865}
@@ -5095,40 +5094,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &107034926680920516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6688395377294707718}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02b25fe1f7a156a4996890c2de0f3831, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ennemy
-  _speed: 3
-  _damage: 5
-  _attackTime: 2
-  _life: 1
-  _points: 100
-  _walkingParticle: {fileID: 7597838358009940742}
-  _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
-  _bloodSplash:
-  - {fileID: 5216316075076813449, guid: a2490a92d23a1f34dac6905fa4276730, type: 3}
-  - {fileID: 2933981309181282232, guid: aaa813a3550adca4592ebeeee576a74b, type: 3}
-  - {fileID: 138577094396658180, guid: c787964a7ae7bcd4a83055839abb7add, type: 3}
-  - {fileID: 4027447345001042644, guid: 9dcf34b09651b5d4dbf7097e1c69fd5a, type: 3}
-  - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
-  _bloodContainer: {fileID: 4724112171521672505, guid: 35c5a0ebf4f5b194dba89fb8fccde583, type: 3}
-  _enemyDeathAnim: {fileID: 3753878002622304159, guid: e7e452df4fa70ee4fb5d09e5fb25bdc8, type: 3}
-  _obstacleCheckDistance: 1.1
-  _obstacleRadius: 0.35
-  _obstacleMask:
-    serializedVersion: 2
-    m_Bits: 0
-  _enemyData: {fileID: 0}
-  _target: {fileID: 0}
 --- !u!58 &7196641367520184575
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -5186,23 +5151,24 @@ MonoBehaviour:
     m_Bits: 512
   _damage: 0.1
   _attackTime: 2
-  _life: 2
+  _life: 1
   _points: 100
   _attackRange: 4
   _walkingParticle: {fileID: 7597838358009940742}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
   _bloodSplash:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 5216316075076813449, guid: a2490a92d23a1f34dac6905fa4276730, type: 3}
+  - {fileID: 2933981309181282232, guid: aaa813a3550adca4592ebeeee576a74b, type: 3}
+  - {fileID: 138577094396658180, guid: c787964a7ae7bcd4a83055839abb7add, type: 3}
+  - {fileID: 4027447345001042644, guid: 9dcf34b09651b5d4dbf7097e1c69fd5a, type: 3}
+  - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
   _bloodContainer: {fileID: 0}
   _firePoint: {fileID: 3668024158221443427}
   _target: {fileID: 0}
   _movementAnimator: {fileID: 114291177814721389}
   _attackAnimator: {fileID: 1518051114635363518}
-  _bowSpriteRenderer: {fileID: 436343790999434586}
+  _bowSpriteRenderer: {fileID: 5416438673560744080}
+  _enemyDeathAnim: {fileID: 3753878002622304159, guid: e7e452df4fa70ee4fb5d09e5fb25bdc8, type: 3}
 --- !u!114 &6622777768522497865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5225,7 +5191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5482148061608879905}
   - component: {fileID: 1518051114635363518}
-  - component: {fileID: 436343790999434586}
+  - component: {fileID: 5416438673560744080}
   m_Layer: 7
   m_Name: BowContainer
   m_TagString: Untagged
@@ -5270,7 +5236,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!212 &436343790999434586
+--- !u!212 &5416438673560744080
 SpriteRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -5324,7 +5290,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.8, y: 0.88}
+  m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0

@@ -194,7 +194,7 @@ public class Player : MonoBehaviour
         if (damage > 0)
         {
             _healthPoints -= damage;
-            Debug.Log("la vie du jouer est descendu");
+            Debug.Log("la vie du joueur est descendue");
         }
         
         if (_healthPoints <= 0)
@@ -323,6 +323,38 @@ public class Player : MonoBehaviour
             if (_ennemyIsInFront == true)
             {
                 ennemy.TakeDamage(_damage);
+                _nextAttackTime = Time.time + _attackDelay;
+            }
+        }
+
+        if (collision.TryGetComponent<ShootingEnnemy>(out ShootingEnnemy shootingEnnemy))
+        {
+
+            Vector2 enemyPosition = shootingEnnemy.transform.position;
+            Vector2 playerPostion = transform.position;
+
+            _ennemyIsInFront = false;
+
+            if (_lastMoveDirection == Vector2.up)
+            {
+                _ennemyIsInFront = enemyPosition.y > playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.down)
+            {
+                _ennemyIsInFront = enemyPosition.y < playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.left)
+            {
+                _ennemyIsInFront = enemyPosition.x < playerPostion.x;
+            }
+            else if (_lastMoveDirection == Vector2.right)
+            {
+                _ennemyIsInFront = enemyPosition.x > playerPostion.x;
+            }
+
+            if (_ennemyIsInFront == true)
+            {
+                shootingEnnemy.TakeDamage(_damage);
                 _nextAttackTime = Time.time + _attackDelay;
             }
         }

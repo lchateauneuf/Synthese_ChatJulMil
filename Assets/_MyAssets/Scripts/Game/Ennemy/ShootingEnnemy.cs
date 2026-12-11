@@ -20,6 +20,9 @@ public class ShootingEnnemy : MonoBehaviour
     private const string AttackingSouth = "AttackingSouth";
     private const string AttackingNorth = "AttackingNorth";
 
+    private const string IsDead = "IsDead";
+
+
     /// <summary>
     /// Événement déclenché lorsque l'ennemi attaque le joueur. Le paramètre float représente les dégâts infligés par l'ennemi.
     /// </summary>
@@ -69,6 +72,9 @@ public class ShootingEnnemy : MonoBehaviour
     [SerializeField] private Animator _attackAnimator;
     [Tooltip("SpriteRenderer de l'ennemi")]
     [SerializeField] private SpriteRenderer _bowSpriteRenderer;
+    [Tooltip("Animation de la mort de l'ennemi")]
+    [SerializeField] private GameObject _enemyDeathAnim;
+
 
 
 
@@ -80,11 +86,14 @@ public class ShootingEnnemy : MonoBehaviour
     private float _nextFireTime;
     private Coroutine _attackCoroutine;
     private Vector2 _moveDir;
+    private Collider2D _collider;
 
 
     private void Awake()
     {
         _rb = GetComponentInChildren<Rigidbody2D>();
+        _collider = GetComponent<Collider2D>();
+
 
         GameObject bloodObj = GameObject.Find("BloodContainer");
         if (bloodObj != null)
@@ -210,6 +219,7 @@ public class ShootingEnnemy : MonoBehaviour
             thrownObject.SetReacheObject(_target);
             thrownObject.SetDamage(_damage);
             thrownObject.AddSpeed(_speed);
+            StartCoroutine(LifetimeProjectile(thrownObject));
 
             yield return new WaitForSeconds(_attackTime);
         }
@@ -217,13 +227,21 @@ public class ShootingEnnemy : MonoBehaviour
         _attackCoroutine = null;
     }
 
+    private IEnumerator LifetimeProjectile(ThrownObject thrownObject)
+    {
+        yield return new WaitForSeconds(3.5f);
+        if (thrownObject != null)
+        {
+            thrownObject.DestroyObject();
+        }
+    }   
+
 
 
     public void TakeDamage(int damage)
     {
         _life -= damage;
 
-        Debug.Log($"vous avez fait {damage} dégats");
 
         if (_life <= 0)
         {
@@ -231,8 +249,11 @@ public class ShootingEnnemy : MonoBehaviour
         }
     }
 
+
     private IEnumerator HandleDeath()
     {
+        StopCoroutine(_attackCoroutine);
+
         yield return new WaitForSeconds(0.4f);
 
         int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
@@ -240,42 +261,64 @@ public class ShootingEnnemy : MonoBehaviour
         Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
         Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
-        Killed?.Invoke(_points);
+        Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+        _movementAnimator.SetBool(IsDead, true);
+        _rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        _collider.enabled = false;
+        yield return new WaitForSeconds(0.9f);
         Destroy(gameObject);
-        
+        Killed?.Invoke(_points);
     }
 
     private void AttackAnimation()
     {
+        if (_attackAnimator == null) 
+            return;
 
         // Animation
         if (_lastDirection == MovingWest)
         {
             _attackAnimator.SetTrigger(AttackingWest);
-            _bowSpriteRenderer.sortingOrder = 5;
+
+            if (_bowSpriteRenderer != null) 
+                _bowSpriteRenderer.sortingOrder = 5;
         }
 
         else if (_lastDirection == MovingEast)
         {
             _attackAnimator.SetTrigger(AttackingEast);
-            _bowSpriteRenderer.sortingOrder = 5;
+
+            if (_bowSpriteRenderer != null)
+                _bowSpriteRenderer.sortingOrder = 5;
         }
 
         else if (_lastDirection == MovingSouth || _lastDirection == MovingNorth)
         {
-            if (_lastDirection == MovingNorth)
-                _bowSpriteRenderer.sortingOrder = 3;
-            if (_lastDirection == MovingSouth)
-                _bowSpriteRenderer.sortingOrder = 5;
-
-            if (_moveDir.x < 0)
-            {
-                _attackAnimator.SetTrigger(AttackingEast);
-            }
+            if (_bowSpriteRenderer != null) 
+            { 
+                if (_lastDirection == MovingNorth)
+                    _bowSpriteRenderer.sortingOrder = 3;
+                if (_lastDirection == MovingSouth)
+                    _bowSpriteRenderer.sortingOrder = 5;
+ 
+                if (_moveDir.x < 0)
+                {
+                    _attackAnimator.SetTrigger(AttackingEast);
+                }
             
-            else if (_moveDir.x > 0)
+                else if (_moveDir.x > 0)
+                {
+                    _attackAnimator.SetTrigger(AttackingWest);
+                }
+            }
+
+            if (_lastDirection == MovingSouth)
             {
-                _attackAnimator.SetTrigger(AttackingWest);
+                _attackAnimator.SetTrigger(AttackingSouth);
+            }
+            else if (_lastDirection == MovingNorth)
+            {
+                _attackAnimator.SetTrigger(AttackingNorth);
             }
         }
 
