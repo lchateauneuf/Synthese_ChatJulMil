@@ -23,12 +23,21 @@ public class GameManager : MonoBehaviour
     [Header("Gestion des capacités")]
     [SerializeField] private AbilityManager _abilityManager;
 
+    [Header("Sons")]
+    [Tooltip("Son joué à la fin de la partie")]
+    [SerializeField] private AudioClip _gameOverSound;
+    [Tooltip("Vague réussie")]
+    [SerializeField] private AudioClip _waveCompletedSound;
+    [Tooltip("Son joué lors de la apparition du joueur")]
+    [SerializeField] private AudioClip _playerSpawnSound;
+
     private EnemyWaveManager _enemyWaveManager;
     private Player _currentPlayer;
     private bool _isWaitingForRespawn;
     private int _score;
     private bool _isGameOver;
     private int _totalWave;
+    private AudioSource _audioSource;
 
     /// <summary>
     /// Instance unique du GameManager, accessible depuis n'importe quel script.
@@ -58,6 +67,8 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+
+        _audioSource = GetComponent<AudioSource>();
     }
 
     private void Start()
@@ -109,6 +120,9 @@ public class GameManager : MonoBehaviour
         // Utiliser la méthode Record pour enregistrer le score final et la vague finale
         GameResults.Record(_score, _totalWave);
 
+        // Jouer le son de fin de partie
+        _audioSource.PlayOneShot(_gameOverSound);
+
         // Une classe statique survit au changement de scène
         //GameResults.Record(_score);
         StartCoroutine(LoadEndSceneRoutine());
@@ -125,6 +139,9 @@ public class GameManager : MonoBehaviour
         _totalWave = waveNumber;
         _score += points;
         ScoreChanged?.Invoke(_score);
+
+        // Jouer le son de vague réussie
+        _audioSource.PlayOneShot(_waveCompletedSound);
     }
 
     private IEnumerator LoadEndSceneRoutine()
@@ -153,6 +170,9 @@ public class GameManager : MonoBehaviour
         {
             enemy.SetTarget(_currentPlayer.transform);
         }
+
+        // Jouer le son de spawn du joueur
+        _audioSource.PlayOneShot(_playerSpawnSound);
 
     }
 

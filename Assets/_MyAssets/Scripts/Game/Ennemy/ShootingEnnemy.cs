@@ -73,6 +73,9 @@ public class ShootingEnnemy : MonoBehaviour
     [Tooltip("Animation de la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
+    [Header("Sons")]
+    [SerializeField] private AudioClip _deathSound;
+
 
 
     private Transform _target;
@@ -85,11 +88,13 @@ public class ShootingEnnemy : MonoBehaviour
     private Coroutine _attackCoroutine;
     private Vector2 _moveDir;
     private Collider2D _collider;
+    private AudioSource _audioSource;
 
 
     private void Awake()
     {
         _rb = GetComponentInChildren<Rigidbody2D>();
+        _audioSource = GetComponent<AudioSource>();
         _collider = GetComponent<Collider2D>();
 
 
@@ -265,7 +270,11 @@ public class ShootingEnnemy : MonoBehaviour
 
     private IEnumerator HandleDeath()
     {
-        StopCoroutine(_attackCoroutine);
+        if (_attackCoroutine != null)
+        {
+            StopCoroutine(_attackCoroutine);
+            _attackCoroutine = null;
+        }
 
         yield return new WaitForSeconds(0.4f);
 
@@ -275,10 +284,14 @@ public class ShootingEnnemy : MonoBehaviour
         Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
         Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+
+        // Animation et son de mort
         _movementAnimator.SetBool(IsDead, true);
+        _audioSource.PlayOneShot(_deathSound);
+
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
-        yield return new WaitForSeconds(0.9f);
+        yield return new WaitForSeconds(1.2f);
         Destroy(gameObject);
         Killed?.Invoke(_points);
     }

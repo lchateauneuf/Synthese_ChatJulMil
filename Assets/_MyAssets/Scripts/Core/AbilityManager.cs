@@ -14,9 +14,19 @@ public class AbilityManager : MonoBehaviour
     [SerializeField] private Transform _player;
     [SerializeField] private GameObject _abilityEffectPrefab;
 
+    [Header("Sons")]
+    [SerializeField] private AudioClip _upgradeSound;
+
+    private AudioSource _audioSource;
     private List<AbilityData> _abilityChoices = new List<AbilityData>();
 
     public static event Action<AbilityData> AbilityChange;
+
+    public void Awake()
+    {
+        _audioSource = GetComponent<AudioSource>();
+    }
+
     public void AbilitySelection()
     {
         _abilityChoices.Clear();
@@ -44,7 +54,9 @@ public class AbilityManager : MonoBehaviour
         
         AbilityChange?.Invoke(selectedAbility);
 
-        
+        // Effet sonore d'amélioration
+        _audioSource.PlayOneShot(_upgradeSound);
+
         _abilityPanel.SetActive(false);
 
         Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player);

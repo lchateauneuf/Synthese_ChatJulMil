@@ -4,9 +4,17 @@ using System.Collections;
 
 public class GameUI : MonoBehaviour
 {
+
+    [SerializeField] AudioClip _newWaveSound;
+
     private Coroutine _fadeOutCoroutine;
     private const float fadeDuration = 5.0f; // Durée par défaut, à ajuster selon le besoin
+    private AudioSource _audioSource;
 
+    private void Awake()
+    {
+        _audioSource = GetComponent<AudioSource>();
+    }
 
     /// <summary>
     /// Méthode pour afficher le texte de la vague et lancer la coroutine de fondu.
@@ -19,6 +27,9 @@ public class GameUI : MonoBehaviour
             Debug.LogError("Le wave text est null.");
             return;
         }
+
+        // Jouer le son de nouvelle vague
+        _audioSource.PlayOneShot(_newWaveSound);
 
         Color color = p_waveText.color;
         color.a = 1f;

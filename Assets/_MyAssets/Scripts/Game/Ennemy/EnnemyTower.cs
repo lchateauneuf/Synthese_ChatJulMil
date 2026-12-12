@@ -48,6 +48,9 @@ public class EnnemyTower : MonoBehaviour
     [Header("Cible")]
     [SerializeField] private GameObject _target;
 
+    [Header("Sons")]
+    [SerializeField] private AudioClip _deathSound;
+
     private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private Animator _animator;
@@ -58,7 +61,7 @@ public class EnnemyTower : MonoBehaviour
     private bool _isTouchingPlayer = false;
     private Vector2 _moveInput;
     private bool _isMoving;
-
+    private AudioSource _audioSource;
 
 
     /// <summary>
@@ -83,6 +86,7 @@ public class EnnemyTower : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
         _collider = GetComponent<Collider2D>();
+        _audioSource = GetComponent<AudioSource>();
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
 
@@ -208,7 +212,11 @@ public class EnnemyTower : MonoBehaviour
         Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
         Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+
+        // Animation et son de mort
         _animator.SetBool(IsDead, true);
+        _audioSource.PlayOneShot(_deathSound);
+
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
         yield return new WaitForSeconds(1.2f);

@@ -60,17 +60,19 @@ public class EnnemyPlayer : MonoBehaviour
     [Header("Cible")]
     [SerializeField] private GameObject _target;
 
+    [Header("Son")]
+    [SerializeField] private AudioClip _deathSound;
+
     private GameObject _reacheTarget;
     private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private Animator _animator;
     private Collider2D _collider;
     private string _lastDirection = "MovingSouth";
-    
     private bool _isAttacking = false;
     private bool _isTouchingPlayer = false;
     private bool _isMoving;
-
+    private AudioSource _audioSource;
 
     private void OnEnable()
     {
@@ -89,6 +91,7 @@ public class EnnemyPlayer : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
         _collider = GetComponent<Collider2D>();
+        _audioSource = GetComponent<AudioSource>();
 
         Player player = FindAnyObjectByType<Player>();
 
@@ -214,7 +217,11 @@ public class EnnemyPlayer : MonoBehaviour
         Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
         Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+
+        //Aimation et son de mort
         _animator.SetBool(IsDead, true);
+        _audioSource.PlayOneShot(_deathSound);
+
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
         yield return new WaitForSeconds(1.2f);
