@@ -116,6 +116,12 @@ public class GameManager : MonoBehaviour
     {
         _isGameOver = true;
 
+        // Afficher le texte de fin de partie via le GameUI
+        GameUI gameUI = FindFirstObjectByType<GameUI>();
+        if (gameUI != null)
+        {
+            gameUI.ShowGameOverText();
+        }
 
         // Utiliser la méthode Record pour enregistrer le score final et la vague finale
         GameResults.Record(_score, _totalWave);
@@ -146,7 +152,8 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator LoadEndSceneRoutine()
     {
-        // Le temps de voir l'explosion du vaisseau
+
+        // Le temps de voir l'explosion de la tour
         yield return new WaitForSeconds(_endDelay);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
@@ -166,7 +173,17 @@ public class GameManager : MonoBehaviour
         // Mettre à jour le gestionnaire de capacités pour le joueur actuel
         _abilityManager.SetPlayer(_currentPlayer.transform);
 
-        foreach (ShootingEnnemy enemy in FindObjectsByType<ShootingEnnemy>(FindObjectsSortMode.None))
+        foreach (AbilityData ability in _abilityManager.AcquiredAbilities) // Appliquer les capacités acquises au joueur
+        {
+            _currentPlayer.ApplyAbility(ability);
+        }
+
+        foreach (ShootingEnnemy enemy in FindObjectsByType<ShootingEnnemy>(FindObjectsSortMode.None)) // Appliquer la cible du joueur à tous les ennemis existants
+        {
+            enemy.SetTarget(_currentPlayer.transform);
+        }
+
+        foreach (EnnemyPlayer enemy in FindObjectsByType<EnnemyPlayer>(FindObjectsSortMode.None)) // Appliquer la cible du joueur à tous les ennemis existants
         {
             enemy.SetTarget(_currentPlayer.transform);
         }

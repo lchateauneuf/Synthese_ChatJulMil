@@ -6,6 +6,7 @@ public class GameUI : MonoBehaviour
 {
 
     [SerializeField] AudioClip _newWaveSound;
+    [SerializeField] GameObject _gameOverText;
 
     private Coroutine _fadeOutCoroutine;
     private const float fadeDuration = 5.0f; // Durée par défaut, à ajuster selon le besoin
@@ -43,6 +44,14 @@ public class GameUI : MonoBehaviour
         {
             _fadeOutCoroutine = StartCoroutine(FadeOutText(p_waveText));
         }
+    }
+
+    /// <summary>
+    /// Méthode pour afficher le texte de fin de partie.
+    /// </summary>
+    public void ShowGameOverText()
+    {
+        _gameOverText.SetActive(true);
     }
 
     private IEnumerator FadeOutText(TMP_Text p_waveText)

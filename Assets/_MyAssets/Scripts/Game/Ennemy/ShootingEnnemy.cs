@@ -78,7 +78,7 @@ public class ShootingEnnemy : MonoBehaviour
 
 
 
-    private Transform _target;
+    private Transform _reacheTarget;
     private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private string _lastDirection = "MovingSouth";
@@ -109,12 +109,12 @@ public class ShootingEnnemy : MonoBehaviour
 
     private void Start()
     {
-        if (_target == null)
+        if (_reacheTarget == null)
         {
             GameManager gameManager = FindAnyObjectByType<GameManager>();
             if (gameManager != null && gameManager.PlayerTransform != null)
             {
-                _target = gameManager.PlayerTransform;
+                _reacheTarget = gameManager.PlayerTransform;
             }
         }
     }
@@ -142,21 +142,21 @@ public class ShootingEnnemy : MonoBehaviour
     private void FixedUpdate()
     {
 
-        if (_target == null)
+        if (_reacheTarget == null)
         {
             _rb.linearVelocity = Vector2.zero;
             _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
             return;
         }
 
-        Vector2 toPlayer = ((Vector2)_target.position - _rb.position).normalized;
+        Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         _moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
         _rb.linearVelocity = _moveDir * _speed;
 
         _ennemy.UpdateMovementAnimator(_moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
         //Attaque de l'ennemi si le joueur est à proximité
-        float distanceToPlayer = Vector2.Distance(_rb.position, _target.position);
+        float distanceToPlayer = Vector2.Distance(_rb.position, _reacheTarget.position);
 
         if (distanceToPlayer <= _attackRange)
         {
@@ -227,7 +227,7 @@ public class ShootingEnnemy : MonoBehaviour
 
             // Déclenche l'événement d'attaque avec les dégâts infligés
             ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
-            thrownObject.SetReacheObject(_target);
+            thrownObject.SetReacheObject(_reacheTarget);
             thrownObject.SetDamage(_damage);
             thrownObject.AddSpeed(_speed);
             StartCoroutine(LifetimeProjectile(thrownObject));
@@ -263,9 +263,13 @@ public class ShootingEnnemy : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Méthode pour définir la cible de l'ennemi. Cette méthode est utilisée pour assigner le joueur ou un autre objet comme cible de l'ennemi.
+    /// </summary>
+    /// <param name="target">La cible à assigner à l'ennemi.</param>
     public void SetTarget(Transform target)
     {
-        _target = target;
+        _reacheTarget = target;
     }
 
     private IEnumerator HandleDeath()

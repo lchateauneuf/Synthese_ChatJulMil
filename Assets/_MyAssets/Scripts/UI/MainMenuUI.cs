@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using System.Collections;
+
 
 public class MainMenuUI : MonoBehaviour
 {
@@ -20,6 +22,16 @@ public class MainMenuUI : MonoBehaviour
     [Tooltip("Bouton selectionner à l'affichage du panneaux des crédits")]
     [SerializeField] private GameObject _creditFirstSelected;
 
+    [Header("Sons")]
+    [SerializeField] private AudioClip _clic;
+
+    private AudioSource _audioSource;
+
+    private void Awake()
+    {
+        _audioSource = GetComponent<AudioSource>();
+    }
+
     private void Start()
     {
         ShowMainPanel();
@@ -37,29 +49,27 @@ public class MainMenuUI : MonoBehaviour
 
     public void PlayGame()
     {
-        // Charge la scène suivante
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        // Démarre la coroutine pour jouer le son de clic et charger la scène suivante
+        StartCoroutine(ClicAndLoadScene(SceneManager.GetActiveScene().buildIndex + 1));
     }
 
     public void ShowInstruction()
     {
+        _audioSource.PlayOneShot(_clic);
         _mainPanel.SetActive(false);
         _instructionPanel.SetActive(true);
     }
 
     public void ShowCredit()
     {
+        _audioSource.PlayOneShot(_clic);
         _creditPanel.SetActive(true);
         _mainPanel.SetActive(false);
     }
 
     public void Quit()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        StartCoroutine(ClicAndQuitGame());
     }
 
     /// <summary>
@@ -67,10 +77,35 @@ public class MainMenuUI : MonoBehaviour
     /// </summary>
     public void ShowMainPanel()
     {
+        if (_mainPanel.activeSelf == false)
+        {
+            _audioSource.PlayOneShot(_clic);
+
+        }
         _mainPanel.SetActive(true);
         _instructionPanel.SetActive(false);
         _creditPanel.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_mainFirstSelected);
     }
 
-}
+    private IEnumerator ClicAndLoadScene(int sceneIndex)
+    {
+        _audioSource.PlayOneShot(_clic);
+        yield return new WaitForSeconds(0.3f);
+        SceneManager.LoadScene(sceneIndex);
+    }
+
+    private IEnumerator ClicAndQuitGame()
+    {
+        _audioSource.PlayOneShot(_clic);
+        yield return new WaitForSeconds(0.3f);
+
+        // Quitte le jeu ou arrête le mode Play dans l'éditeur
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+
+    }
+}  

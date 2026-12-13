@@ -380,5 +380,14 @@ public class Player : MonoBehaviour
             
     }
 
-    
+    /// <summary>
+    /// Méthode publique pour appliquer une capacité au joueur. Cette méthode est appelée lorsqu'une capacité est activée et elle déclenche la gestion des changements de capacité.
+    /// </summary>
+    /// <param name="p_ability">La capacité à appliquer au joueur.</param>
+    public void ApplyAbility(AbilityData p_ability)
+    {
+        HandleAbilityChange(p_ability);
+    }
+
+
 }

@@ -57,13 +57,10 @@ public class EnnemyPlayer : MonoBehaviour
     [SerializeField] private LayerMask _obstacleMask;
 
 
-    [Header("Cible")]
-    [SerializeField] private GameObject _target;
-
     [Header("Son")]
     [SerializeField] private AudioClip _deathSound;
 
-    private GameObject _reacheTarget;
+    private Transform _reacheTarget;
     private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private Animator _animator;
@@ -97,7 +94,7 @@ public class EnnemyPlayer : MonoBehaviour
 
         if (player != null)
         {
-            _reacheTarget = player.gameObject;
+            _reacheTarget = player.transform;
         }
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
@@ -120,7 +117,7 @@ public class EnnemyPlayer : MonoBehaviour
             return;
         }
 
-        Vector2 toPlayer = ((Vector2)_reacheTarget.transform.position - _rb.position).normalized;
+        Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
         _rb.linearVelocity = moveDir * _speed;
@@ -249,5 +246,14 @@ public class EnnemyPlayer : MonoBehaviour
     {
         _speed += p_augmentationPourcentage;
         _attackTime += p_augmentationPourcentage;
+    }
+
+    /// <summary>
+    /// Méthode pour définir la cible de l'ennemi. Cette méthode est utilisée pour assigner le joueur ou un autre objet comme cible de l'ennemi.
+    /// </summary>
+    /// <param name="target">La cible à assigner à l'ennemi.</param>
+    public void SetTarget(Transform target)
+    {
+        _reacheTarget = target;
     }
 }

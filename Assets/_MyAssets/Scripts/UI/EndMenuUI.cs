@@ -40,6 +40,17 @@ public class EndMenuUI : MonoBehaviour
     [Tooltip("Mot de passe qui efface les meilleurs vagues, en majuscules")]
     [SerializeField] private string _resetPassword = "CHAJUMIL";
 
+    [Header("Sons")]
+    [Tooltip("Son joué lors d'un clic sur un bouton")]
+    [SerializeField] private AudioClip _clic;
+
+    private AudioSource _audioSource;
+
+    private void Awake()
+    {
+        _audioSource = GetComponent<AudioSource>();
+    }
+
     private void Start()
     {
         int score = GameResults.FinalScore;
@@ -73,6 +84,7 @@ public class EndMenuUI : MonoBehaviour
     /// </summary>
     public void ShowResetPanel()
     {
+        _audioSource.PlayOneShot(_clic);
         ShowPanel(_resetPanel, _resetFirstSelected);
     }
 
@@ -104,7 +116,7 @@ public class EndMenuUI : MonoBehaviour
     /// </summary>
     public void PlayAgain()
     {
-        SceneManager.LoadScene(GameSceneIndex);
+        StartCoroutine(ClicAndLoadScene(GameSceneIndex));
     }
 
     /// <summary>
@@ -112,7 +124,7 @@ public class EndMenuUI : MonoBehaviour
     /// </summary>
     public void ReturnToMainMenu()
     {
-        SceneManager.LoadScene(MainMenuSceneIndex);
+        StartCoroutine(ClicAndLoadScene(MainMenuSceneIndex));
     }
 
     /// <summary>
@@ -120,11 +132,7 @@ public class EndMenuUI : MonoBehaviour
     /// </summary>
     public void QuitGame()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        StartCoroutine(ClicAndQuitGame());
     }
 
     private IEnumerator NameEntryTimeoutRoutine()
@@ -140,9 +148,35 @@ public class EndMenuUI : MonoBehaviour
 
     private void ShowPanel(GameObject panel, GameObject firstSelected)
     {
+        if (_resultsPanel.activeSelf == false) 
+        {
+            _audioSource.PlayOneShot(_clic);
+        }
         _resultsPanel.SetActive(panel == _resultsPanel);
         _nameEntryPanel.SetActive(panel == _nameEntryPanel);
         _resetPanel.SetActive(panel == _resetPanel);
         EventSystem.current.SetSelectedGameObject(firstSelected);
     }
+
+    private IEnumerator ClicAndLoadScene(int sceneIndex)
+    {
+        _audioSource.PlayOneShot(_clic);
+        yield return new WaitForSeconds(0.3f);
+        SceneManager.LoadScene(sceneIndex);
+    }
+
+    private IEnumerator ClicAndQuitGame()
+    {
+        _audioSource.PlayOneShot(_clic);
+        yield return new WaitForSeconds(0.3f);
+
+        // Quitte le jeu ou arrête le mode Play dans l'éditeur
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+
+    }
 }
+

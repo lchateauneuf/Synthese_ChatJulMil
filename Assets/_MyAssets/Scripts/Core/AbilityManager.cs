@@ -19,7 +19,14 @@ public class AbilityManager : MonoBehaviour
 
     private AudioSource _audioSource;
     private List<AbilityData> _abilityChoices = new List<AbilityData>();
+    private readonly List<AbilityData> _acquiredAbilities = new List<AbilityData>();
 
+    //Liste en lecture seule des capacités acquises par le joueur, accessible depuis d'autres scripts.
+    public IReadOnlyList<AbilityData> AcquiredAbilities => _acquiredAbilities;
+
+    /// <summary>
+    /// Événement déclenché lorsqu'une capacité est sélectionnée, avec la capacité choisie en paramètre.
+    /// </summary>
     public static event Action<AbilityData> AbilityChange;
 
     public void Awake()
@@ -51,7 +58,8 @@ public class AbilityManager : MonoBehaviour
     public void SelectedAbility(int p_cardIndex)
     {
         AbilityData selectedAbility = _abilityChoices[p_cardIndex];
-        
+        _acquiredAbilities.Add(selectedAbility); // Ajoute la capacité sélectionnée à la liste des capacités acquises
+
         AbilityChange?.Invoke(selectedAbility);
 
         // Effet sonore d'amélioration
