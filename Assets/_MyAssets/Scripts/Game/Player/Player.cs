@@ -32,7 +32,9 @@ public class Player : MonoBehaviour
 
     [Header("Effets visuels")]
     [SerializeField] private ParticleSystem _walkingParticle;
-   
+
+    [Header("Data")]
+    [SerializeField] private ProjectileData _data;
 
     private Rigidbody2D _rb;
     private GameInput _gameInput;
@@ -176,7 +178,10 @@ public class Player : MonoBehaviour
 
         if (other.TryGetComponent<ThrownObject>(out ThrownObject thrownObject))
         {
-            Destroy(thrownObject.gameObject);
+            if (_data.DestroyOnHit)
+            {
+                Destroy(thrownObject.gameObject);
+            }
             HandleDamage(thrownObject.Damage);
         }
     }
