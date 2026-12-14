@@ -42,7 +42,7 @@ public class AbilityManager : MonoBehaviour
         {
             int index = UnityEngine.Random.Range(0, _abilities.Length);
 
-            _abilityChoices.Add(_abilities[3]);
+            _abilityChoices.Add(_abilities[index]);
 
             _AbilityUIList[i].UpdateCardeUI(_abilityChoices[i]);
         }
