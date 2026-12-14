@@ -1,0 +1,340 @@
+fileFormatVersion: 2
+guid: 4c8665e9b7828bb4f9c331b0c9a2a070
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6774971936575357997
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_0
+  - first:
+      213: -7489802464162823086
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_1
+  - first:
+      213: -851274469579860167
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_2
+  - first:
+      213: 3327722231362095466
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_3
+  - first:
+      213: 80908281080730263
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_4
+  - first:
+      213: -8253318297535116599
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_5
+  - first:
+      213: -3737597586146156975
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_6
+  - first:
+      213: -4997223847632534425
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_7
+  - first:
+      213: -8523051525579545081
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_8
+  - first:
+      213: -1201521172463229941
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_9
+  - first:
+      213: 5182539889504294707
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_10
+  - first:
+      213: 6980751070676962099
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_11
+  - first:
+      213: 8354331318499531047
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_12
+  - first:
+      213: -5255904154916901905
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_13
+  - first:
+      213: 3678707598951124890
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_14
+  - first:
+      213: -216894244103406176
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_15
+  - first:
+      213: -6608064054549206004
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_16
+  - first:
+      213: -1062811945681583749
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_17
+  - first:
+      213: 3532203591223916199
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_18
+  - first:
+      213: -4108266766081612590
+    second: Gemini_Generated_Image_qx67u8qx67u8qx67_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 700
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Skeleton_8 death_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 170
+        height: 1024
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8661d91d1eb844292dd00597b1ad9e
+      internalID: -884981660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 death_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 170
+        height: 1024
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69307341960b0dd4aa2acacd90af2006
+      internalID: -111037532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 death_2
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 0
+        width: 170
+        height: 1024
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a17122ca012474e8bece47ce0926ca
+      internalID: 1091092655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 death_3
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 170
+        height: 1024
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d99d4c83185d6c4fb77fbd45c63add2
+      internalID: 1250830421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 death_4
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 170
+        height: 1024
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbc2433fdf437414b96a728439243289
+      internalID: -380265475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 death_5
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 0
+        width: 170
+        height: 1024
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ea136ad1bd654d40a3eac072ab620e1
+      internalID: -1977378717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 death_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 418, z: 0, w: 381}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2729e4696a712bb4d88d9bbb547b8536
+      internalID: 371682040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1f82197850ceab04d923413eada6e2bd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":170.0,"y":1024.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Skeleton_8 death_0: -884981660
+      Skeleton_8 death_1: -111037532
+      Skeleton_8 death_2: 1091092655
+      Skeleton_8 death_3: 1250830421
+      Skeleton_8 death_4: -380265475
+      Skeleton_8 death_5: -1977378717
+      Skeleton_8 death_6: 371682040
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

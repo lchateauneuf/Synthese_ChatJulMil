@@ -1,0 +1,764 @@
+fileFormatVersion: 2
+guid: 90f8454cfd7ee5a408c04f33a14e4369
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2435067690694416924
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_0
+  - first:
+      213: -713230976860632424
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_1
+  - first:
+      213: -1805441576478467458
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_2
+  - first:
+      213: -132076501898452490
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_3
+  - first:
+      213: 5819044817223101447
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_4
+  - first:
+      213: -6293185943248605699
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_5
+  - first:
+      213: 851107671007445295
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_6
+  - first:
+      213: 4749204890515808140
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_7
+  - first:
+      213: -1396290625681609621
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_8
+  - first:
+      213: -4783922720201054905
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_9
+  - first:
+      213: -1710846890962762640
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_10
+  - first:
+      213: -2761932772790979060
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_11
+  - first:
+      213: 8288234865857236084
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_12
+  - first:
+      213: 1031520170733193976
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_13
+  - first:
+      213: -3037276291069404885
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_14
+  - first:
+      213: 8356164568682922074
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_15
+  - first:
+      213: 8638610145915049704
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_16
+  - first:
+      213: -5314495328838427722
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_17
+  - first:
+      213: 4769037741279184331
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_18
+  - first:
+      213: 2875717496155777400
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_19
+  - first:
+      213: 7043825175880565998
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_20
+  - first:
+      213: 329383957747657114
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_21
+  - first:
+      213: 5192553072363954539
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_22
+  - first:
+      213: 7539249886042119043
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_23
+  - first:
+      213: -5124847634849324798
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_24
+  - first:
+      213: 8943730723231468418
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_25
+  - first:
+      213: -5240744272811449237
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_26
+  - first:
+      213: 8820594101750848923
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_27
+  - first:
+      213: -4834234155212356815
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_28
+  - first:
+      213: 3048461078227027705
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_29
+  - first:
+      213: 8267703277090869296
+    second: Gemini_Generated_Image_kyw5ixkyw5ixkyw5_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 700
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98d24161630827b478da2ed34513fcdf
+      internalID: 1387678900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 648
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18487bd0e64564d4192394b5cf9ed71b
+      internalID: 749793506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 648
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c319649b275f43439e089ef92a138ef
+      internalID: 1086468581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 648
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acf63714f33c97e4db535f45ebca88e5
+      internalID: -344939350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 648
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ae8517497fb0e8489eb96eb688e7c29
+      internalID: 590472053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 648
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32065071dca162e43b3e225f431c91a7
+      internalID: 1322724937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bcfc269aa0e70a4a9db79b03eb43908
+      internalID: -1507709083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 432
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7df7fbc0bf821d1469e4a37fd681d9f3
+      internalID: -127332253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 432
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c047c6c430a154ba2f32e575d1bad5
+      internalID: -1919523015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 432
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf47464fcb3be3b498a17bd9f792f323
+      internalID: -476952294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_10
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 432
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fae068d8076af74897e35ff4082caa5
+      internalID: -180671157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_11
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 432
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 754ab30ba48be7e43ab449500eebfabc
+      internalID: -1746676906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13312a6f9f4f9f4a99cb5ef1907791b
+      internalID: 869375669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_13
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 216
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a502d4c0a01cd95469ed856ba134e92e
+      internalID: 1100283212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_14
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 216
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74dde89b18441644197afa40e3b7004f
+      internalID: -978621735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_15
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 216
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d4bb2d06b7e61c4bba74781cd58e508
+      internalID: -1903062176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_16
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 216
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9ebc2cddae660e44a0ca7748748e02d
+      internalID: 2068443246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_17
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 216
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58e547623ead11f43ac75b01b3ab4686
+      internalID: 1166814334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29a79f24c81f90148805ea341b3cf269
+      internalID: 1094535263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_19
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1082b188c31060841b9aec05473ce51a
+      internalID: 73183272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_20
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a10079e0424567f47857720420fe1b73
+      internalID: -1715230297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_21
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a93353f1eef67cb4e85eb9a200957420
+      internalID: 1508246170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f36a2536d3f8344cbd109b171e37ed4
+      internalID: 720857351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skeleton_8 Special attack_23
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 029014a50fca170489d62674d175fd49
+      internalID: 565124853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 58b401f681f694b4b84aa63e5de8accd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":4.0},"gridSpriteSize":{"x":192.0,"y":216.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Skeleton_8 Special attack_0: 1387678900
+      Skeleton_8 Special attack_1: 749793506
+      Skeleton_8 Special attack_10: -180671157
+      Skeleton_8 Special attack_11: -1746676906
+      Skeleton_8 Special attack_12: 869375669
+      Skeleton_8 Special attack_13: 1100283212
+      Skeleton_8 Special attack_14: -978621735
+      Skeleton_8 Special attack_15: -1903062176
+      Skeleton_8 Special attack_16: 2068443246
+      Skeleton_8 Special attack_17: 1166814334
+      Skeleton_8 Special attack_18: 1094535263
+      Skeleton_8 Special attack_19: 73183272
+      Skeleton_8 Special attack_2: 1086468581
+      Skeleton_8 Special attack_20: -1715230297
+      Skeleton_8 Special attack_21: 1508246170
+      Skeleton_8 Special attack_22: 720857351
+      Skeleton_8 Special attack_23: 565124853
+      Skeleton_8 Special attack_3: -344939350
+      Skeleton_8 Special attack_4: 590472053
+      Skeleton_8 Special attack_5: 1322724937
+      Skeleton_8 Special attack_6: -1507709083
+      Skeleton_8 Special attack_7: -127332253
+      Skeleton_8 Special attack_8: -1919523015
+      Skeleton_8 Special attack_9: -476952294
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

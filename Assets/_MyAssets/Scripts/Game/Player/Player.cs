@@ -5,7 +5,7 @@ using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
-    // les constante de animator à ajouter
+    // les constante de animator ï¿½ ajouter
     private const string MovingWest = "MovingWest";
     private const string MovingEast = "MovingEast";
     private const string MovingSouth = "MovingSouth";
@@ -21,7 +21,7 @@ public class Player : MonoBehaviour
     //[SerializeField] private bool _isInvincibleNextWave = false;
 
     [Header("Mouvement du joueur")]
-    [Tooltip("Vitesse de déplacement du joueur")]
+    [Tooltip("Vitesse de dï¿½placement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
     [SerializeField] private float _healthPoints = 10f;
 
@@ -33,10 +33,13 @@ public class Player : MonoBehaviour
     
 
     [Header("Effets visuels")]
-    [Tooltip("Système de particules pour l'effet de marche du joueur")]
+    [Tooltip("Systï¿½me de particules pour l'effet de marche du joueur")]
     [SerializeField] private ParticleSystem _walkingParticle;
-    [Tooltip("Animation du bouclier d'invincibilité")]
+    [Tooltip("Animation du bouclier d'invincibilitÃ©")]
     [SerializeField] private GameObject _invincibilityShield;
+
+    [Header("Data")]
+    [SerializeField] private ProjectileData _data;
 
     private Rigidbody2D _rb;
     private GameInput _gameInput;
@@ -58,11 +61,11 @@ public class Player : MonoBehaviour
     private GameObject _activeShieldInstance;
 
     /// <summary>
-    /// Déclenché lorsque le joueur meurt, avec une référence au joueur.
+    /// Dï¿½clenchï¿½ lorsque le joueur meurt, avec une rï¿½fï¿½rence au joueur.
     /// </summary>
     public event Action<Player> PlayerDiedAction;
 
-    // Abonnement aux événements
+    // Abonnement aux ï¿½vï¿½nements
     private void OnEnable()
     {
         EnnemyPlayer.EnnemyIsAttacking += HandleDamage;
@@ -81,7 +84,7 @@ public class Player : MonoBehaviour
         AbilityManager.AbilityChange -= HandleAbilityChange;
     }
 
-    // Désabonnement aux événements
+    // Dï¿½sabonnement aux ï¿½vï¿½nements
     
 
 
@@ -179,19 +182,22 @@ public class Player : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"OnTriggerEnter2D touché par : {other.name}");
+        Debug.Log($"OnTriggerEnter2D touchï¿½ par : {other.name}");
 
         if (other.TryGetComponent<ThrownObject>(out ThrownObject thrownObject))
         {
-            Destroy(thrownObject.gameObject);
+            if (_data.DestroyOnHit)
+            {
+                Destroy(thrownObject.gameObject);
+            }
             HandleDamage(thrownObject.Damage);
         }
     }
 
     /// <summary>
-    /// Méthode pour gérer les dégâts subis par le joueur. Si le joueur reçoit des dégâts, ses points de vie sont réduits en conséquence.
+    /// Mï¿½thode pour gï¿½rer les dï¿½gï¿½ts subis par le joueur. Si le joueur reï¿½oit des dï¿½gï¿½ts, ses points de vie sont rï¿½duits en consï¿½quence.
     /// </summary>
-    /// <param name="damage">Le montant de dégâts à infliger au joueur.</param>
+    /// <param name="damage">Le montant de dï¿½gï¿½ts ï¿½ infliger au joueur.</param>
     public void HandleDamage(float damage)
     {
         if(_isDead == true)
@@ -249,7 +255,7 @@ public class Player : MonoBehaviour
         _isDead = true;
         Debug.Log("Le joueur est mort");
         
-        _moveSpeed = 0f; // Réduit la vitesse de mouvement du joueur à zéro
+        _moveSpeed = 0f; // Rï¿½duit la vitesse de mouvement du joueur ï¿½ zï¿½ro
         _moveInput = Vector2.zero;
 
         _walkingParticle.Stop();
@@ -402,25 +408,25 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode publique pour définir l'état d'invincibilité du joueur pour la prochaine vague. Cette méthode est utilisée pour rendre le joueur invincible ou vulnérable lors de la prochaine vague d'ennemis.
+    /// Mï¿½thode publique pour dï¿½finir l'ï¿½tat d'invincibilitï¿½ du joueur pour la prochaine vague. Cette mï¿½thode est utilisï¿½e pour rendre le joueur invincible ou vulnï¿½rable lors de la prochaine vague d'ennemis.
     /// </summary>
-    /// <param name="p_isInvincible">Indique si le joueur doit être invincible lors de la prochaine vague.</param>
+    /// <param name="p_isInvincible">Indique si le joueur doit ï¿½tre invincible lors de la prochaine vague.</param>
     public void SetInvincibleNextWave(bool p_isInvincible)
     {
         _isInvincibleNextWave = p_isInvincible;
     }
 
     /// <summary>
-    /// Méthode publique appelée lorsqu'une nouvelle vague d'ennemis commence. Elle vérifie si le joueur doit être invincible pour cette vague et applique l'état d'invincibilité en conséquence.
+    /// Mï¿½thode publique appelï¿½e lorsqu'une nouvelle vague d'ennemis commence. Elle vï¿½rifie si le joueur doit ï¿½tre invincible pour cette vague et applique l'ï¿½tat d'invincibilitï¿½ en consï¿½quence.
     /// </summary>
     public void OnWaveStarted()
     {
         if (_isInvincibleNextWave)
         {
             _isInvincible = true; // Rendre le joueur invincible pour cette vague
-            _isInvincibleNextWave = false; // Réinitialiser l'état d'invincibilité pour la prochaine vague
+            _isInvincibleNextWave = false; // Rï¿½initialiser l'ï¿½tat d'invincibilitï¿½ pour la prochaine vague
 
-            // Instancier le bouclier d'invincibilité si nécessaire
+            // Instancier le bouclier d'invincibilitï¿½ si nï¿½cessaire
             if (_activeShieldInstance == null && _invincibilityShield != null)
             {
                 _activeShieldInstance = Instantiate(_invincibilityShield, transform.position, Quaternion.identity, transform);
@@ -432,13 +438,13 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode publique appelée lorsqu'une vague d'ennemis se termine. Elle réinitialise l'état d'invincibilité du joueur après la fin de la vague.
+    /// Mï¿½thode publique appelï¿½e lorsqu'une vague d'ennemis se termine. Elle rï¿½initialise l'ï¿½tat d'invincibilitï¿½ du joueur aprï¿½s la fin de la vague.
     /// </summary>
     public void OnWaveEnded()
     {
-        _isInvincible = false; // Réinitialiser l'état d'invincibilité après la fin de la vague
+        _isInvincible = false; // Rï¿½initialiser l'ï¿½tat d'invincibilitï¿½ aprï¿½s la fin de la vague
 
-        // Détruire le bouclier d'invincibilité si nécessaire
+        // Dï¿½truire le bouclier d'invincibilitï¿½ si nï¿½cessaire
         if (_activeShieldInstance != null)
         {
             Destroy(_activeShieldInstance);
@@ -448,9 +454,9 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode publique pour appliquer une capacité au joueur. Cette méthode est appelée lorsqu'une capacité est activée et elle déclenche la gestion des changements de capacité.
+    /// Mï¿½thode publique pour appliquer une capacitï¿½ au joueur. Cette mï¿½thode est appelï¿½e lorsqu'une capacitï¿½ est activï¿½e et elle dï¿½clenche la gestion des changements de capacitï¿½.
     /// </summary>
-    /// <param name="p_ability">La capacité à appliquer au joueur.</param>
+    /// <param name="p_ability">La capacitï¿½ ï¿½ appliquer au joueur.</param>
     public void ApplyAbility(AbilityData p_ability)
     {
         HandleAbilityChange(p_ability);

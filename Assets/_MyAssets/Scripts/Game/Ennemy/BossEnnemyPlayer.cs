@@ -14,6 +14,11 @@ public class BossEnnemyPlayer : MonoBehaviour
     private const string AttackingSouth = "AttackingSouth";
     private const string AttackingNorth = "AttackingNorth";
 
+    private const string SpecialAttackNorth = "SpecialAttackNorth";
+    private const string SpecialAttackSouth = "SpecialAttackSouth";
+    private const string SpecialAttackEast = "SpecialAttackEast";
+    private const string SpecialAttackWest = "SpecialAttackWest";
+
     private const string IsDead = "IsDead";
 
 
@@ -43,6 +48,7 @@ public class BossEnnemyPlayer : MonoBehaviour
     [Header("Statisiques")]
     [SerializeField] private int _damage = 5;
     [SerializeField] private float _attackTime = 0.5f;
+    [SerializeField] private float _attackRange = 1.5f;
     [SerializeField] private int _life = 10;
     [SerializeField] private int _points = 250;
     [SerializeField] private EnemyData _enemyData;
@@ -52,6 +58,13 @@ public class BossEnnemyPlayer : MonoBehaviour
     [SerializeField] private float _specialAttackRange = 6f;
     [SerializeField] private float _specialAttackCooldown = 5f;
     [SerializeField] private float _nextSpecialAttackTime = 0f;
+    [SerializeField] private Transform _firePoint;
+
+    [Header("Projectil data")]
+    [SerializeField] private ProjectileData _data;
+
+    [Header("Son")]
+    [SerializeField] private AudioClip _deathSound;
 
     [SerializeField] private ParticleSystem _walkingParticle;
     [SerializeField] private GameObject _enemyDeathParticle;
@@ -70,6 +83,8 @@ public class BossEnnemyPlayer : MonoBehaviour
     private Rigidbody2D _rb;
     private Animator _animator;
     private Collider2D _collider;
+    private AudioSource _audioSource;
+    private Vector2 _moveDir;
     private string _lastDirection = "MovingSouth";
 
     private bool _isNearPlayer = false;
@@ -89,26 +104,48 @@ public class BossEnnemyPlayer : MonoBehaviour
         _targetPlayer = FindAnyObjectByType<Player>().gameObject;
     }
 
+    private void Update()
+    {
+        if (_moveDir.x < -0.1f)
+        {
+            _lastDirection = MovingWest;
+        }
+        else if (_moveDir.x > 0.1f)
+        {
+            _lastDirection = MovingEast;
+        }
+        else if (_moveDir.y < -0.1f)
+        {
+            _lastDirection = MovingSouth;
+        }
+        else if (_moveDir.y > 0.1f)
+        {
+            _lastDirection = MovingNorth;
+        }
+    }
+
     private void FixedUpdate()
     {
-        Vector2 toPlayer = (_targetPlayer.transform.position - transform.position).normalized;
-        Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+        Vector2 toPlayer = ((Vector2)_targetPlayer.transform.position - _rb.position).normalized;
+        _moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
         if (_targetPlayer == null)
         {
             Vector2 toTower = (_targetTower.transform.position - transform.position).normalized;
-            moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+            _moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
         }
 
-        _rb.linearVelocity = moveDir * _speed;
-        _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+        _rb.linearVelocity = _moveDir * _speed;
+        _ennemy.UpdateMovementAnimator(_moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+        float distanceToPlayer = Vector2.Distance(transform.position, _targetPlayer.transform.position);
+
+        if (distanceToPlayer >= _specialAttackRange)
+        {
+            StartCoroutine(AttackPlayer());
+        }
+
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        
-
-    }
 
     private void SpecialAttack()
     {
@@ -124,28 +161,68 @@ public class BossEnnemyPlayer : MonoBehaviour
             {
                 // Animation
                 if (_lastDirection == MovingWest)
-                    _animator.SetBool(AttackingWest, true);
+                    _animator.SetBool(SpecialAttackWest, true);
                 else if (_lastDirection == MovingEast)
-                    _animator.SetBool(AttackingEast, true);
+                    _animator.SetBool(SpecialAttackEast, true);
                 else if (_lastDirection == MovingSouth)
-                    _animator.SetBool(AttackingSouth, true);
+                    _animator.SetBool(SpecialAttackSouth, true);
                 else if (_lastDirection == MovingNorth)
-                    _animator.SetBool(AttackingNorth, true);
+                    _animator.SetBool(SpecialAttackNorth, true);
 
                 // L'ennemi est proche du joueur et commence à attaquer
                 _isNearPlayer = true;
                 _rb.linearVelocity = Vector2.zero;
+                ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
+                thrownObject.SetReacheObject(_targetPlayer.transform);
+                thrownObject.SetDamage(_damage);
+                thrownObject.AddSpeed(_speed);
+                StartCoroutine(LifetimeProjectile(thrownObject));
                 _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
-                if (_attackCoroutine == null)
-                {
-                    _attackCoroutine = StartCoroutine(AttackPlayer());
-                }
 
             }
 
         }
 
 
+    }
+
+    private void Attack()
+    {
+
+        if (_lastDirection == MovingNorth)
+        {
+            _animator.SetBool(AttackingNorth, true);
+        }
+        else if (_lastDirection == MovingSouth)
+        {
+            _animator.SetBool(AttackingSouth, true);
+        }
+        else if (_lastDirection == MovingEast)
+        {
+            _animator.SetBool(AttackingEast, true);
+        }
+        else if (_lastDirection == MovingWest)
+        {
+            _animator.SetBool(AttackingWest, true);
+        }
+
+        float distanceToPlayer = Vector2.Distance(transform.position, _targetPlayer.transform.position);
+        _isAttacking = true;
+        _rb.linearVelocity = Vector2.zero;
+        _isTouchingPlayer = true;
+        _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+
+    }
+
+    public void TakeDamage(int damage)
+    {
+        _life -= damage;
+
+
+        if (_life <= 0)
+        {
+            StartCoroutine(HandleDeath());
+        }
     }
 
     private IEnumerator AttackPlayer()
@@ -153,19 +230,68 @@ public class BossEnnemyPlayer : MonoBehaviour
         while (_isNearPlayer == true)
         {
             float remainingCooldown = Time.deltaTime;
-            if (remainingCooldown > 0f) 
-            { 
+            if (remainingCooldown > 0f)
+            {
                 yield return new WaitForSeconds(_specialAttackCooldown);
                 if (!_isNearPlayer || _targetPlayer == null) break;
             }
-
-            //Animation
-            //Attaque speciale
-            _nextSpecialAttackTime = Time.time + _specialAttackCooldown;
-            EnnemyIsAttacking?.Invoke(_specialAttackDamage);
-
+            else if (remainingCooldown <= 0f)
+            {
+                SpecialAttack();
+                _nextSpecialAttackTime = Time.time + _specialAttackCooldown;
+                EnnemyIsAttacking?.Invoke(_specialAttackDamage);
+            }
+            else if (_attackTime > Time.time)
+            {
+                yield return new WaitForSeconds(_attackTime);
+                if (!_isNearPlayer || _targetPlayer == null) break;
+            }
+            else
+            {
+                Attack();
+                _attackTime = Time.time + _attackTime;
+                EnnemyIsAttacking?.Invoke(_damage);
+            }
 
         }
         yield return new WaitForSeconds(_specialAttackCooldown);
     }
+
+    private IEnumerator LifetimeProjectile(ThrownObject thrownObject)
+    {
+        yield return new WaitForSeconds(3.5f);
+        if (thrownObject != null)
+        {
+            thrownObject.DestroyObject();
+        }
+    }
+
+    private IEnumerator HandleDeath()
+    {
+        if (_attackCoroutine != null)
+        {
+            StopCoroutine(_attackCoroutine);
+            _attackCoroutine = null;
+        }
+
+        yield return new WaitForSeconds(0.4f);
+
+        int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
+        float randomRotation = UnityEngine.Random.Range(0f, 360f);
+        Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
+        Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
+        Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
+        Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+
+        // Animation et son de mort
+        _animator.SetBool(IsDead, true);
+        _audioSource.PlayOneShot(_deathSound);
+
+        _rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        _collider.enabled = false;
+        yield return new WaitForSeconds(1.2f);
+        Destroy(gameObject);
+        Killed?.Invoke(_points);
+    }
+
 }
