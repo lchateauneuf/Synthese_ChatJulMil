@@ -239,10 +239,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _moveSpeed: 5
-  _healthPoints: 10
+  _healthPoints: 20
   _attackDelay: 1
   _damage: 1
   _walkingParticle: {fileID: 2583175752484756123}
+  _invincibilityShield: {fileID: 6132676369839171476, guid: 0b9bf90538b7630438f82b9018598c3d, type: 3}
 --- !u!58 &4405383701021574698
 CircleCollider2D:
   m_ObjectHideFlags: 0

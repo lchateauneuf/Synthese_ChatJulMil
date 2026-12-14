@@ -83,8 +83,18 @@ public class EnemyWaveManager : MonoBehaviour
         _waveNumberUI.text = $"Vague {_waveNumber}";
         _gameUI.ShowWaveText(_waveNumberUI);
 
+        
+
         while (_isSpawning == true)
         {
+            // On récupère le joueur pour lui signaler le début et la fin de la vague (pour l'habilité d'invincibilité)
+            Player player = FindAnyObjectByType<Player>();
+            if (player != null)
+            {
+                Debug.Log($"[WaveManager] Avant OnWaveStarted -> Player={player.gameObject.name} (ID={player.GetInstanceID()})");
+                player.OnWaveStarted(); // On signale au joueur que la vague a commencé
+            }
+
             for (int i = 0; i < _EnnemyPerSpawnPoint; i++)
             {
                 for (int j = 0; j < _spawnPoints.Length ; j++)
@@ -112,6 +122,7 @@ public class EnemyWaveManager : MonoBehaviour
                 yield return null;
             }
 
+            // La vague est terminée, on peut déclencher l'événement WaveCompleted
             WaveCompleted?.Invoke(_pointPerWave, _waveNumber);
             _abilityManager.ShowAbilityPanel();
             yield return new WaitForSeconds(10);
@@ -123,6 +134,11 @@ public class EnemyWaveManager : MonoBehaviour
             _waveNumberUI.text = $"Vague {_waveNumber}";
             _gameUI.ShowWaveText(_waveNumberUI);
 
+            // La vague est terminée, on peut appeler la méthode OnWaveEnded() du joueur
+            if (player != null)
+            {
+                player.OnWaveEnded();
+            }
 
             _EnnemyPerSpawnPoint += _numberIncreasePerWave;
             yield return new WaitForSeconds(_betweenWaveDelay);

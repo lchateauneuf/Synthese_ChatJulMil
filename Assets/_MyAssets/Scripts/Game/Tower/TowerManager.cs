@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class TowerManager : MonoBehaviour
@@ -8,9 +10,15 @@ public class TowerManager : MonoBehaviour
     [Tooltip("Nombre de vies au début de la partie")]
     [SerializeField] private int _startingLives = 3;
 
+    [Header("UI et Particules")]
+    [Tooltip("Barre de vie de la tour")]
     [SerializeField] private Slider _healtBar;
+    [Tooltip("Tableau de particules de fumée pour indiquer les dégâts")]
     [SerializeField] private GameObject[] _smokeParticle;
+    [Tooltip("Explosion de la tour quand elle est détruite")]
     [SerializeField] private GameObject _TowerExplosion;
+    [Tooltip("Particule de soin quand la tour est régénérée")]
+    [SerializeField] private GameObject _healBurst;
 
     private int _lives;
     private int _smokeIndex;
@@ -22,6 +30,16 @@ public class TowerManager : MonoBehaviour
     public static event Action<int> LivesChanged;
 
     public static event Action Died;
+
+    private void OnEnable()
+    {
+        AbilityManager.AbilityChange += HandleAbilityChange;
+    }
+
+    private void OnDisable()
+    {
+        AbilityManager.AbilityChange -= HandleAbilityChange;
+    }
 
     private void Awake()
     {
@@ -74,5 +92,26 @@ public class TowerManager : MonoBehaviour
         Instantiate(_TowerExplosion, transform.position, Quaternion.identity);
         Destroy(gameObject);
         
+    }
+
+    private void HandleAbilityChange(AbilityData p_ability)
+    {
+        if (p_ability.Type == AbilityType.TowerRegen)
+        {
+            if (_lives < _startingLives)
+            {
+                _lives = _startingLives;
+            }
+            _healtBar.value = _lives;
+            LivesChanged?.Invoke(_lives);
+            StartCoroutine(HealBurstAnim());
+        }
+    }
+
+    private IEnumerator HealBurstAnim()
+    {
+        GameObject healBurstInstance = Instantiate(_healBurst, transform.position, Quaternion.identity);
+        yield return new WaitForSeconds(1.5f);
+        Destroy(healBurstInstance);
     }
 }

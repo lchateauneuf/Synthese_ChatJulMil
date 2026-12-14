@@ -39,5 +39,8 @@ public enum AbilityType
 {
     PlayerSpeed,
     PlayerDamage,
-    EnemySpeed
+    EnemySpeed,
+    PlayerHealth,
+    TowerRegen,
+    PlayerInvincible
 }

@@ -18,6 +18,8 @@ public class Player : MonoBehaviour
 
     private const string IsDead = "IsDead";
 
+    //[SerializeField] private bool _isInvincibleNextWave = false;
+
     [Header("Mouvement du joueur")]
     [Tooltip("Vitesse de déplacement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
@@ -31,8 +33,10 @@ public class Player : MonoBehaviour
     
 
     [Header("Effets visuels")]
+    [Tooltip("Système de particules pour l'effet de marche du joueur")]
     [SerializeField] private ParticleSystem _walkingParticle;
-   
+    [Tooltip("Animation du bouclier d'invincibilité")]
+    [SerializeField] private GameObject _invincibilityShield;
 
     private Rigidbody2D _rb;
     private GameInput _gameInput;
@@ -49,6 +53,9 @@ public class Player : MonoBehaviour
     private bool _isMoving;
     private string _lastDirection = "MovingSouth";
     private bool _isDead;
+    private bool _isInvincible = false;
+    private bool _isInvincibleNextWave = false;
+    private GameObject _activeShieldInstance;
 
     /// <summary>
     /// Déclenché lorsque le joueur meurt, avec une référence au joueur.
@@ -191,7 +198,11 @@ public class Player : MonoBehaviour
         {
             return;
         }
-        
+
+        if (_isInvincible)
+        {
+            return;
+        }
         
         if (damage > 0)
         {
@@ -376,8 +387,64 @@ public class Player : MonoBehaviour
                     _damage += (int)p_ability.Value;
                     break;
                 }
+            case AbilityType.PlayerHealth:
+                {
+                    _healthPoints += p_ability.Value;
+                    break;
+                }
+            case AbilityType.PlayerInvincible:
+                {
+                    SetInvincibleNextWave(true);
+                    break;
+                }
         }
             
+    }
+
+    /// <summary>
+    /// Méthode publique pour définir l'état d'invincibilité du joueur pour la prochaine vague. Cette méthode est utilisée pour rendre le joueur invincible ou vulnérable lors de la prochaine vague d'ennemis.
+    /// </summary>
+    /// <param name="p_isInvincible">Indique si le joueur doit être invincible lors de la prochaine vague.</param>
+    public void SetInvincibleNextWave(bool p_isInvincible)
+    {
+        _isInvincibleNextWave = p_isInvincible;
+    }
+
+    /// <summary>
+    /// Méthode publique appelée lorsqu'une nouvelle vague d'ennemis commence. Elle vérifie si le joueur doit être invincible pour cette vague et applique l'état d'invincibilité en conséquence.
+    /// </summary>
+    public void OnWaveStarted()
+    {
+        if (_isInvincibleNextWave)
+        {
+            _isInvincible = true; // Rendre le joueur invincible pour cette vague
+            _isInvincibleNextWave = false; // Réinitialiser l'état d'invincibilité pour la prochaine vague
+
+            // Instancier le bouclier d'invincibilité si nécessaire
+            if (_activeShieldInstance == null && _invincibilityShield != null)
+            {
+                _activeShieldInstance = Instantiate(_invincibilityShield, transform.position, Quaternion.identity, transform);
+                _activeShieldInstance.transform.localPosition = Vector3.zero;
+            }
+
+
+        }
+    }
+
+    /// <summary>
+    /// Méthode publique appelée lorsqu'une vague d'ennemis se termine. Elle réinitialise l'état d'invincibilité du joueur après la fin de la vague.
+    /// </summary>
+    public void OnWaveEnded()
+    {
+        _isInvincible = false; // Réinitialiser l'état d'invincibilité après la fin de la vague
+
+        // Détruire le bouclier d'invincibilité si nécessaire
+        if (_activeShieldInstance != null)
+        {
+            Destroy(_activeShieldInstance);
+            _activeShieldInstance = null;
+        }
+
     }
 
     /// <summary>

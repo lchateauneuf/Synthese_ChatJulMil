@@ -42,7 +42,7 @@ public class AbilityManager : MonoBehaviour
         {
             int index = UnityEngine.Random.Range(0, _abilities.Length);
 
-            _abilityChoices.Add(_abilities[index]);
+            _abilityChoices.Add(_abilities[3]);
 
             _AbilityUIList[i].UpdateCardeUI(_abilityChoices[i]);
         }
@@ -52,22 +52,25 @@ public class AbilityManager : MonoBehaviour
     public void ShowAbilityPanel()
     {
         AbilitySelection();
-        _abilityPanel.SetActive(true);
+        _abilityPanel.SetActive(true); // Affiche le panneau d'amélioration
     }
 
     public void SelectedAbility(int p_cardIndex)
     {
-        AbilityData selectedAbility = _abilityChoices[p_cardIndex];
+        
+        AbilityData selectedAbility = _abilityChoices[p_cardIndex]; // Récupère la capacité sélectionnée à partir de la liste des choix
+
         _acquiredAbilities.Add(selectedAbility); // Ajoute la capacité sélectionnée à la liste des capacités acquises
 
+        // Déclenche l'événement AbilityChange pour notifier les autres scripts de la sélection de la capacité
         AbilityChange?.Invoke(selectedAbility);
 
         // Effet sonore d'amélioration
         _audioSource.PlayOneShot(_upgradeSound);
 
-        _abilityPanel.SetActive(false);
+        _abilityPanel.SetActive(false); // Masque le panneau d'amélioration après la sélection
 
-        Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player);
+        Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player); // Instancie l'effet visuel d'amélioration à la position du joueur
     }
 
     public void HideAbilityPanel()
