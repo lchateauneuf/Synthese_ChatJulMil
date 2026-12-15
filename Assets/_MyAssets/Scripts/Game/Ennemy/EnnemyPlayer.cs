@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
+using UnityEditor.Toolbars;
 using UnityEngine;
 
 public class EnnemyPlayer : MonoBehaviour
@@ -70,18 +72,12 @@ public class EnnemyPlayer : MonoBehaviour
     private bool _isTouchingPlayer = false;
     private bool _isMoving;
     private AudioSource _audioSource;
-
-    private void OnEnable()
-    {
-        AbilityManager.AbilityChange += HandleAbilityChange;
-        EnemyWaveManager.DifficultyChanged += HandleDifficultyChange;
-    }
-
-    private void OnDisable()
-    {
-        AbilityManager.AbilityChange -= HandleAbilityChange;
-        EnemyWaveManager.DifficultyChanged -= HandleDifficultyChange;
-    }
+    private float _currentSpeed;
+    private float _difficultyMultiplier;
+    private float _abilityMultiplier;
+    private float _attackMultiplier;
+    private float _currentAttackTime;
+    private EnemySpeedManager _enemySpeedManager;
 
     private void Awake()
     {
@@ -89,6 +85,8 @@ public class EnnemyPlayer : MonoBehaviour
         _animator = GetComponentInChildren<Animator>();
         _collider = GetComponent<Collider2D>();
         _audioSource = GetComponent<AudioSource>();
+        _enemySpeedManager = FindAnyObjectByType<EnemySpeedManager>();
+        
 
         Player player = FindAnyObjectByType<Player>();
 
@@ -99,6 +97,8 @@ public class EnnemyPlayer : MonoBehaviour
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
         _ennemy = GetComponentInChildren<Ennemy>();
+
+        RecalculatedSpeed();
     }
 
     private void FixedUpdate()
@@ -120,7 +120,7 @@ public class EnnemyPlayer : MonoBehaviour
         Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
-        _rb.linearVelocity = moveDir * _speed;
+        _rb.linearVelocity = moveDir * _currentSpeed;
         _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f,_animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
     }
 
@@ -181,7 +181,7 @@ public class EnnemyPlayer : MonoBehaviour
     {
         while (_isTouchingPlayer == true)
         {
-            yield return new WaitForSeconds(_attackTime);
+            yield return new WaitForSeconds(_currentAttackTime);
 
             Debug.Log($"Ennemi attaque le joueur ! Dégâts : {_damage}");
             EnnemyIsAttacking?.Invoke(_damage);
@@ -229,28 +229,6 @@ public class EnnemyPlayer : MonoBehaviour
         Killed?.Invoke(_points);
     }
 
-
-
-
-    private void HandleAbilityChange(AbilityData p_ability)
-    {
-        switch (p_ability.Type)
-        {
-            case AbilityType.EnemySpeed:
-                {
-                    _speed *= (1 - p_ability.Value);
-                    break;
-                }
-        }
-
-    }
-
-    private void HandleDifficultyChange(float p_augmentationPourcentage)
-    {
-        _speed += p_augmentationPourcentage;
-        _attackTime += p_augmentationPourcentage;
-    }
-
     /// <summary>
     /// Méthode pour définir la cible de l'ennemi. Cette méthode est utilisée pour assigner le joueur ou un autre objet comme cible de l'ennemi.
     /// </summary>
@@ -259,4 +237,23 @@ public class EnnemyPlayer : MonoBehaviour
     {
         _reacheTarget = target;
     }
+
+    private void RecalculatedSpeed() 
+    {
+        _difficultyMultiplier = _enemySpeedManager.DifficultyMultiplier;
+        _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
+        _attackMultiplier = _enemySpeedManager.AttackMultiplier;
+
+        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficulté
+        _currentAttackTime = _attackTime * _attackMultiplier;
+
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficulté et du multiplicateur d'aptitude
+        _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
+
+    }
+
+    
+
 }
+
+

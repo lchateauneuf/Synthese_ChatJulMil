@@ -89,13 +89,19 @@ public class ShootingEnnemy : MonoBehaviour
     private Vector2 _moveDir;
     private Collider2D _collider;
     private AudioSource _audioSource;
-
+    private float _currentSpeed;
+    private float _difficultyMultiplier;
+    private float _abilityMultiplier;
+    private float _attackMultiplier;
+    private float _currentAttackTime;
+    private EnemySpeedManager _enemySpeedManager;
 
     private void Awake()
     {
         _rb = GetComponentInChildren<Rigidbody2D>();
         _audioSource = GetComponent<AudioSource>();
         _collider = GetComponent<Collider2D>();
+        _enemySpeedManager = FindAnyObjectByType<EnemySpeedManager>();
 
 
         GameObject bloodObj = GameObject.Find("BloodContainer");
@@ -105,6 +111,7 @@ public class ShootingEnnemy : MonoBehaviour
         }
 
         _ennemy = GetComponentInChildren<Ennemy>();
+        RecalculatedSpeed();
     }
 
     private void Start()
@@ -151,7 +158,7 @@ public class ShootingEnnemy : MonoBehaviour
 
         Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         _moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
-        _rb.linearVelocity = _moveDir * _speed;
+        _rb.linearVelocity = _moveDir * _currentSpeed;
 
         _ennemy.UpdateMovementAnimator(_moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
@@ -229,10 +236,10 @@ public class ShootingEnnemy : MonoBehaviour
             ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
             thrownObject.SetReacheObject(_reacheTarget);
             thrownObject.SetDamage(_damage);
-            thrownObject.AddSpeed(_speed);
+            thrownObject.AddSpeed(_currentSpeed);
             StartCoroutine(LifetimeProjectile(thrownObject));
 
-            yield return new WaitForSeconds(_attackTime);
+            yield return new WaitForSeconds(_currentAttackTime);
         }
 
         _attackCoroutine = null;
@@ -351,6 +358,20 @@ public class ShootingEnnemy : MonoBehaviour
                 _attackAnimator.SetTrigger(AttackingNorth);
             }
         }
+
+    }
+
+    private void RecalculatedSpeed()
+    {
+        _difficultyMultiplier = _enemySpeedManager.DifficultyMultiplier;
+        _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
+        _attackMultiplier = _enemySpeedManager.AttackMultiplier;
+
+        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficulté
+        _currentAttackTime = _attackTime * _attackMultiplier;
+
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficulté et du multiplicateur d'aptitude
+        _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
 
     }
 }

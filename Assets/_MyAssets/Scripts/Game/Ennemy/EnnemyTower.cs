@@ -62,6 +62,12 @@ public class EnnemyTower : MonoBehaviour
     private Vector2 _moveInput;
     private bool _isMoving;
     private AudioSource _audioSource;
+    private float _currentSpeed;
+    private float _difficultyMultiplier;
+    private float _abilityMultiplier;
+    private float _attackMultiplier;
+    private float _currentAttackTime;
+    private EnemySpeedManager _enemySpeedManager;
 
 
     /// <summary>
@@ -89,9 +95,13 @@ public class EnnemyTower : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
 
         _bloodContainer = GameObject.Find("BloodContainer").transform;
+        _enemySpeedManager = FindAnyObjectByType<EnemySpeedManager>();
 
 
-        _ennemy= GetComponentInChildren<Ennemy>();
+        _ennemy = GetComponentInChildren<Ennemy>();
+
+        RecalculatedSpeed();
+
     }
 
     private void FixedUpdate()
@@ -120,7 +130,7 @@ public class EnnemyTower : MonoBehaviour
         Vector2 toTower = ((Vector2)_target.transform.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
-        _rb.linearVelocity = moveDir * _speed;
+        _rb.linearVelocity = moveDir * _currentSpeed;
         _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f,_animator, _walkingParticle,_lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
     }
@@ -182,7 +192,7 @@ public class EnnemyTower : MonoBehaviour
         {
             tower.TakeDamage(_damage);
            
-            yield return new WaitForSeconds(_attackTime);
+            yield return new WaitForSeconds(_currentAttackTime);
         }
         
         _isAttacking = false;
@@ -224,24 +234,18 @@ public class EnnemyTower : MonoBehaviour
         Killed?.Invoke(_points);
     }
 
-
-    private void HandleAbilityChange(AbilityData p_ability)
+    private void RecalculatedSpeed()
     {
-        switch (p_ability.Type)
-        {
-            case AbilityType.EnemySpeed:
-                {
-                    _speed *= (1 - p_ability.Value);
-                    break;
-                }
-        }
+        _difficultyMultiplier = _enemySpeedManager.DifficultyMultiplier;
+        _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
+        _attackMultiplier = _enemySpeedManager.AttackMultiplier;
 
-    }
+        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficulté
+        _currentAttackTime = _attackTime * _attackMultiplier;
 
-    private void HandleDifficultyChange(float p_augmentationPourcentage)
-    {
-       _speed += p_augmentationPourcentage;
-       _attackTime += p_augmentationPourcentage;
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficulté et du multiplicateur d'aptitude
+        _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
+
     }
 }
 
