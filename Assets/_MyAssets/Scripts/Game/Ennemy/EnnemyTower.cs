@@ -75,18 +75,6 @@ public class EnnemyTower : MonoBehaviour
     /// </summary>
     public static event Action<int> Killed;
 
-    private void OnEnable()
-    {
-        AbilityManager.AbilityChange += HandleAbilityChange;
-        EnemyWaveManager.DifficultyChanged += HandleDifficultyChange;
-    }
-
-    private void OnDisable()
-    {
-        AbilityManager.AbilityChange -= HandleAbilityChange;
-        EnemyWaveManager.DifficultyChanged -= HandleDifficultyChange;
-    }
-
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
