@@ -39,7 +39,7 @@ public class EnnemyPlayer : MonoBehaviour
 
     [Header("Statisiques")]
     [SerializeField] private int _damage = 1;
-    [SerializeField] private float _attackTime = 2f;
+    [SerializeField] private float _attackTime = 1.5f;
     [SerializeField] private int _life = 2;
     [SerializeField] private int _points = 100;
     [SerializeField]private EnemyData _enemyData;
@@ -161,6 +161,7 @@ public class EnnemyPlayer : MonoBehaviour
 
     }
 
+
     private void OnTriggerExit2D(Collider2D collision)
     {
 
@@ -180,9 +181,11 @@ public class EnnemyPlayer : MonoBehaviour
     {
         while (_isTouchingPlayer == true)
         {
+            yield return new WaitForSeconds(_attackTime);
+
+            Debug.Log($"Ennemi attaque le joueur ! Dégâts : {_damage}");
             EnnemyIsAttacking?.Invoke(_damage);
 
-            yield return new WaitForSeconds(_attackTime);
         }
 
         _isAttacking = false;
