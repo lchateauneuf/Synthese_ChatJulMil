@@ -111,6 +111,7 @@ public class BossEnnemyPlayer : MonoBehaviour
         if (_isDead) return;
 
         if (_moveDir.x < -0.1f)
+            
         {
             _lastDirection = MovingWest;
         }
@@ -193,16 +194,41 @@ public class BossEnnemyPlayer : MonoBehaviour
 
         SetSpecialAttackBools(true);
 
-        if (_specialAttackPrefab != null && targetTransform != null)
+        if (_specialAttackPrefab != null)
         {
-            // Apparaît sous la cible (ou utilise _firePoint.position si tu préfères devant le boss)
-            GameObject spike = Instantiate(_specialAttackPrefab, _firePoint.position, Quaternion.Euler(0f, 0f, 0f));
-            SpecialAttackHitbox hitbox = spike.GetComponentInChildren<SpecialAttackHitbox>();
-            if (hitbox != null)
+            float radius = 1.8f;
+
+            
+            Vector3[] offsets = new Vector3[4];
+            offsets[0] = new Vector3(0f, radius, 0f);
+            offsets[1] = new Vector3(0f, -radius, 0f);
+            offsets[2] = new Vector3(radius, 0f, 0f);
+            offsets[3] = new Vector3(-radius, 0f, 0f);
+
+           
+            float[] anglesZ = new float[4];
+            anglesZ[0] = 0f;
+            anglesZ[1] = 180f;
+            anglesZ[2] = -90f;
+            anglesZ[3] = 90f;
+
+            int i = 0;
+            while (i < offsets.Length)
             {
-                hitbox.SetDamage(_specialAttackDamage);
+                Vector3 spawnPos = transform.position + offsets[i];
+                Quaternion spikeRotation = Quaternion.Euler(0f, 0f, anglesZ[i]);
+
+                GameObject spike = Instantiate(_specialAttackPrefab, spawnPos, spikeRotation);
+
+                SpecialAttackHitbox hitbox = spike.GetComponentInChildren<SpecialAttackHitbox>();
+                if (hitbox != null)
+                {
+                    hitbox.SetDamage(_specialAttackDamage);
+                }
+
+                Destroy(spike, _specialAttackDuration);
+                i++;
             }
-            Destroy(spike, _specialAttackDuration);
         }
 
         yield return new WaitForSeconds(0.5f);
