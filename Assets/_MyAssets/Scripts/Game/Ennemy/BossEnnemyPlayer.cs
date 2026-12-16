@@ -35,9 +35,6 @@ public class BossEnnemyPlayer : MonoBehaviour
     public static event System.Action<float> EnnemyIsAttacking;
 
 
-
-
-
     [Header("Déplacement")]
     [Tooltip("Vitesse de descente, en unités par seconde")]
     [SerializeField] private float _speed = 3f;
@@ -47,7 +44,7 @@ public class BossEnnemyPlayer : MonoBehaviour
 
     [Header("Statisiques")]
     [SerializeField] private int _damage = 5;
-    [SerializeField] private float _attackTime = 0.5f;
+    [SerializeField] private float _attackCooldown = 0.8f;
     [SerializeField] private float _attackRange = 1.5f;
     [SerializeField] private int _life = 10;
     [SerializeField] private int _points = 250;
@@ -57,11 +54,9 @@ public class BossEnnemyPlayer : MonoBehaviour
     [SerializeField] private float _specialAttackDamage = 10f;
     [SerializeField] private float _specialAttackRange = 6f;
     [SerializeField] private float _specialAttackCooldown = 5f;
-    [SerializeField] private float _nextSpecialAttackTime = 0f;
+    [SerializeField] private float _specialAttackDuration = 2f;
+    [SerializeField] GameObject _specialAttackPrefab;
     [SerializeField] private Transform _firePoint;
-
-    [Header("Projectil data")]
-    [SerializeField] private ProjectileData _data;
 
     [Header("Son")]
     [SerializeField] private AudioClip _deathSound;
@@ -87,12 +82,14 @@ public class BossEnnemyPlayer : MonoBehaviour
     private Vector2 _moveDir;
     private string _lastDirection = "MovingSouth";
 
-    private bool _isNearPlayer = false;
     private bool _isAttacking = false;
-    private bool _isTouchingPlayer = false;
+    private bool _isDead = false;
     private bool _isMoving;
 
-    private Coroutine _attackCoroutine;
+    private float _nextSpecialAttackTime;
+    private float _nextAttackTime;
+
+    private Coroutine _currentAttackCoroutine;
 
     private void Awake()
     {
@@ -100,12 +97,19 @@ public class BossEnnemyPlayer : MonoBehaviour
         _animator = GetComponentInChildren<Animator>();
         _collider = GetComponentInChildren<Collider2D>();
         _ennemy = GetComponentInChildren<Ennemy>();
+        _audioSource = GetComponentInChildren<AudioSource>();
 
-        _targetPlayer = FindAnyObjectByType<Player>().gameObject;
+        Player player = FindAnyObjectByType<Player>();
+        if (player != null)
+        {
+            _targetPlayer = player.gameObject;
+        }
     }
 
     private void Update()
     {
+        if (_isDead) return;
+
         if (_moveDir.x < -0.1f)
         {
             _lastDirection = MovingWest;
@@ -126,135 +130,127 @@ public class BossEnnemyPlayer : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector2 toPlayer = ((Vector2)_targetPlayer.transform.position - _rb.position).normalized;
-        _moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+        if (_isDead || _rb == null) return;
 
-        if (_targetPlayer == null)
+        GameObject currentTarget = GetCurrentTarget();
+
+        if (currentTarget == null)
         {
-            Vector2 toTower = (_targetTower.transform.position - transform.position).normalized;
-            _moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+            _moveDir = Vector2.zero;
+            _rb.linearVelocity = Vector2.zero;
+            UpdateAnimator(Vector2.zero, isMoving: false);
+            Debug.LogError("Aucune cible n'été trouver : GetCurrentTarget()");
+            return;
         }
 
-        _rb.linearVelocity = _moveDir * _speed;
-        _ennemy.UpdateMovementAnimator(_moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
-        float distanceToPlayer = Vector2.Distance(transform.position, _targetPlayer.transform.position);
-
-        if (distanceToPlayer >= _specialAttackRange)
-        {
-            StartCoroutine(AttackPlayer());
-        }
-
-    }
-
-
-    private void SpecialAttack()
-    {
-
-        float distanceToPlayer = Vector2.Distance(transform.position, _targetPlayer.transform.position);
-
-        if (_specialAttackRange <= distanceToPlayer)
+        if (_isAttacking)
         {
             _rb.linearVelocity = Vector2.zero;
-            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest,
-                MovingEast, MovingSouth, MovingNorth, _isMoving);
-            if (!_isNearPlayer)
-            {
-                // Animation
-                if (_lastDirection == MovingWest)
-                    _animator.SetBool(SpecialAttackWest, true);
-                else if (_lastDirection == MovingEast)
-                    _animator.SetBool(SpecialAttackEast, true);
-                else if (_lastDirection == MovingSouth)
-                    _animator.SetBool(SpecialAttackSouth, true);
-                else if (_lastDirection == MovingNorth)
-                    _animator.SetBool(SpecialAttackNorth, true);
-
-                // L'ennemi est proche du joueur et commence à attaquer
-                _isNearPlayer = true;
-                _rb.linearVelocity = Vector2.zero;
-                ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
-                thrownObject.SetReacheObject(_targetPlayer.transform);
-                thrownObject.SetDamage(_damage);
-                thrownObject.AddSpeed(_speed);
-                StartCoroutine(LifetimeProjectile(thrownObject));
-                _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
-
-            }
-
+            UpdateAnimator(Vector2.zero, isMoving: false);
+            return;
         }
 
+        float distanceToTarget = Vector2.Distance(_rb.position, currentTarget.transform.position);
+        Debug.Log("distanceToTarget: " + distanceToTarget + " | AttaqueRange : " + _attackRange +" | NextAttack : " + _nextAttackTime + " | Time : " + Time.time);
 
+
+        if (distanceToTarget <= _specialAttackRange && distanceToTarget > _attackRange && Time.time >= _nextSpecialAttackTime)
+        {
+            _currentAttackCoroutine = StartCoroutine(PerformSpecialAttack(currentTarget.transform));
+            return;
+        }
+
+        if (distanceToTarget <= _attackRange && Time.time >= _nextAttackTime)
+        {
+            _currentAttackCoroutine = StartCoroutine(PerformAttack());
+            return;
+        }
+        Vector2 DesiredDir = ((Vector2)currentTarget.transform.position - _rb.position).normalized;
+        _moveDir = _ennemy.GetAvoidanceDirection(DesiredDir, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+        _rb.linearVelocity = _moveDir * _speed;
+        UpdateAnimator(_moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f);
     }
 
-    private void Attack()
+    private GameObject GetCurrentTarget()
     {
-
-        if (_lastDirection == MovingNorth)
+        if (_targetPlayer != null && _targetPlayer.activeInHierarchy)
         {
-            _animator.SetBool(AttackingNorth, true);
+            return _targetPlayer;
         }
-        else if (_lastDirection == MovingSouth)
+        else if (_targetTower != null && _targetTower.activeInHierarchy)
         {
-            _animator.SetBool(AttackingSouth, true);
+            return _targetTower;
         }
-        else if (_lastDirection == MovingEast)
-        {
-            _animator.SetBool(AttackingEast, true);
-        }
-        else if (_lastDirection == MovingWest)
-        {
-            _animator.SetBool(AttackingWest, true);
-        }
-
-        float distanceToPlayer = Vector2.Distance(transform.position, _targetPlayer.transform.position);
-        _isAttacking = true;
-        _rb.linearVelocity = Vector2.zero;
-        _isTouchingPlayer = true;
-        _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
-
+        return null;
     }
+
+    private IEnumerator PerformSpecialAttack(Transform targetTransform)
+    {
+        _isAttacking = true;
+        _nextSpecialAttackTime = Time.time + _specialAttackCooldown;
+        _rb.linearVelocity = Vector2.zero;
+        UpdateAnimator(Vector2.zero, isMoving: false);
+
+        SetSpecialAttackBools(true);
+
+        if (_specialAttackPrefab != null && targetTransform != null)
+        {
+            // Apparaît sous la cible (ou utilise _firePoint.position si tu préfères devant le boss)
+            GameObject spike = Instantiate(_specialAttackPrefab, _firePoint.position, Quaternion.Euler(0f, 0f, 0f));
+            SpecialAttackHitbox hitbox = spike.GetComponentInChildren<SpecialAttackHitbox>();
+            if (hitbox != null)
+            {
+                hitbox.SetDamage(_specialAttackDamage);
+            }
+            Destroy(spike, _specialAttackDuration);
+        }
+
+        yield return new WaitForSeconds(0.5f);
+        SetSpecialAttackBools(false);
+        _isAttacking = false;
+        _currentAttackCoroutine = null;
+    }
+
+    private IEnumerator PerformAttack()
+    {
+        _isAttacking = true;
+        _nextAttackTime = Time.time + _attackCooldown;
+        _rb.linearVelocity = Vector2.zero;
+        UpdateAnimator(Vector2.zero, isMoving: false);
+
+        SetNormalAttackBools(true);
+        EnnemyIsAttacking?.Invoke(_damage);
+        yield return new WaitForSeconds(0.5f); // Attendre un court délai avant de permettre une nouvelle attaque
+        SetNormalAttackBools(false);
+        _isAttacking = false;
+        _currentAttackCoroutine = null;
+    }
+
+    private void UpdateAnimator(Vector2 dir, bool isMoving)
+    {
+        if (_ennemy != null)
+        {
+            _ennemy.UpdateMovementAnimator(dir, isMoving, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+        }
+    }
+
 
     public void TakeDamage(int damage)
     {
-        _life -= damage;
+        if (_isDead) return;
 
+        _life -= damage;
 
         if (_life <= 0)
         {
+            _isDead = true;
             StartCoroutine(HandleDeath());
         }
     }
 
-    private IEnumerator AttackPlayer()
+    public void SetTarget(Transform target)
     {
-        while (_isNearPlayer == true)
-        {
-            float remainingCooldown = Time.deltaTime;
-            if (remainingCooldown > 0f)
-            {
-                yield return new WaitForSeconds(_specialAttackCooldown);
-                if (!_isNearPlayer || _targetPlayer == null) break;
-            }
-            else if (remainingCooldown <= 0f)
-            {
-                SpecialAttack();
-                _nextSpecialAttackTime = Time.time + _specialAttackCooldown;
-                EnnemyIsAttacking?.Invoke(_specialAttackDamage);
-            }
-            else if (_attackTime > Time.time)
-            {
-                yield return new WaitForSeconds(_attackTime);
-                if (!_isNearPlayer || _targetPlayer == null) break;
-            }
-            else
-            {
-                Attack();
-                _attackTime = Time.time + _attackTime;
-                EnnemyIsAttacking?.Invoke(_damage);
-            }
-
-        }
-        yield return new WaitForSeconds(_specialAttackCooldown);
+        _targetPlayer = target.gameObject;
     }
 
     private IEnumerator LifetimeProjectile(ThrownObject thrownObject)
@@ -268,11 +264,8 @@ public class BossEnnemyPlayer : MonoBehaviour
 
     private IEnumerator HandleDeath()
     {
-        if (_attackCoroutine != null)
-        {
-            StopCoroutine(_attackCoroutine);
-            _attackCoroutine = null;
-        }
+        StopAllCoroutines();
+        _isAttacking = false;
 
         yield return new WaitForSeconds(0.4f);
 
@@ -294,4 +287,22 @@ public class BossEnnemyPlayer : MonoBehaviour
         Killed?.Invoke(_points);
     }
 
+    private void SetNormalAttackBools(bool value)
+    {
+        if (_animator == null) return;
+        _animator.SetBool(AttackingNorth, value && _lastDirection == MovingNorth);
+        _animator.SetBool(AttackingSouth, value && _lastDirection == MovingSouth);
+        _animator.SetBool(AttackingEast, value && _lastDirection == MovingEast);
+        _animator.SetBool(AttackingWest, value && _lastDirection == MovingWest);
+    }
+
+
+    private void SetSpecialAttackBools(bool value)
+    {
+        if (_animator == null) return;
+        _animator.SetBool(SpecialAttackNorth, value && _lastDirection == MovingNorth);
+        _animator.SetBool(SpecialAttackSouth, value && _lastDirection == MovingSouth);
+        _animator.SetBool(SpecialAttackEast, value && _lastDirection == MovingEast);
+        _animator.SetBool(SpecialAttackWest, value && _lastDirection == MovingWest);
+    }
 }

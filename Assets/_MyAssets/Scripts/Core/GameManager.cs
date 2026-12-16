@@ -188,6 +188,11 @@ public class GameManager : MonoBehaviour
             enemy.SetTarget(_currentPlayer.transform);
         }
 
+        foreach (BossEnnemyPlayer enemy in FindObjectsByType<BossEnnemyPlayer>(FindObjectsSortMode.None)) // Appliquer la cible du joueur à toutes les tours ennemies existantes
+        {
+            enemy.SetTarget(_currentPlayer.transform);
+        }
+
         // Jouer le son de spawn du joueur
         _audioSource.PlayOneShot(_playerSpawnSound);
 

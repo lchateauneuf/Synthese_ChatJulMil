@@ -377,6 +377,34 @@ public class Player : MonoBehaviour
                 _nextAttackTime = Time.time + _attackDelay;
             }
         }
+
+        if (collision.TryGetComponent<BossEnnemyPlayer>(out BossEnnemyPlayer bossEnnemyPlayer))
+        {
+            Vector2 enemyPosition = bossEnnemyPlayer.transform.position;
+            Vector2 playerPostion = transform.position;
+            _ennemyIsInFront = false;
+            if (_lastMoveDirection == Vector2.up)
+            {
+                _ennemyIsInFront = enemyPosition.y > playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.down)
+            {
+                _ennemyIsInFront = enemyPosition.y < playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.left)
+            {
+                _ennemyIsInFront = enemyPosition.x < playerPostion.x;
+            }
+            else if (_lastMoveDirection == Vector2.right)
+            {
+                _ennemyIsInFront = enemyPosition.x > playerPostion.x;
+            }
+            if (_ennemyIsInFront == true)
+            {
+                bossEnnemyPlayer.TakeDamage(_damage);
+                _nextAttackTime = Time.time + _attackDelay;
+            }
+        }
     }
 
     private void HandleAbilityChange(AbilityData p_ability)
