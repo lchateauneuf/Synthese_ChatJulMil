@@ -244,6 +244,7 @@ MonoBehaviour:
   _damage: 1
   _walkingParticle: {fileID: 2583175752484756123}
   _invincibilityShield: {fileID: 6132676369839171476, guid: 0b9bf90538b7630438f82b9018598c3d, type: 3}
+  _data: {fileID: 0}
 --- !u!58 &4405383701021574698
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -287,7 +288,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7345509999662580037}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbe82333eccac844faf9138a155fc096, type: 3}
   m_Name: 

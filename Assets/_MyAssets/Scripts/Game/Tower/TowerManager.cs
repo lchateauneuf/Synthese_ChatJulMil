@@ -81,7 +81,6 @@ public class TowerManager : MonoBehaviour
       
         _healtBar.value = _lives;
         LivesChanged?.Invoke(_lives);
-        Debug.Log(_lives);
 
         if (_lives > 0)
         {

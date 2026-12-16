@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
     private bool _isGameOver;
     private int _totalWave;
     private AudioSource _audioSource;
+    [SerializeField] private GameUI _gameUI;
 
     /// <summary>
     /// Instance unique du GameManager, accessible depuis n'importe quel script.
@@ -54,6 +55,7 @@ public class GameManager : MonoBehaviour
     /// Déclenché quand le pointage change, avec le nouveau pointage.
     /// </summary>
     public static event Action<int> ScoreChanged;
+    
 
 
   
@@ -74,6 +76,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         SpawnPlayer();
+        
     }
 
     private void OnEnable()
@@ -116,11 +119,10 @@ public class GameManager : MonoBehaviour
     {
         _isGameOver = true;
 
-        // Afficher le texte de fin de partie via le GameUI
-        GameUI gameUI = FindFirstObjectByType<GameUI>();
-        if (gameUI != null)
+        
+        if (_gameUI != null)
         {
-            gameUI.ShowGameOverText();
+            _gameUI.ShowGameOverText();
         }
 
         // Utiliser la méthode Record pour enregistrer le score final et la vague finale
@@ -207,6 +209,9 @@ public class GameManager : MonoBehaviour
 
         _isWaitingForRespawn = true;
 
+       
+        StartCoroutine(_gameUI.DeathCountdown());
+
         StartCoroutine(RespawnPlayerCoroutine());
 
     }
@@ -214,9 +219,9 @@ public class GameManager : MonoBehaviour
     private IEnumerator RespawnPlayerCoroutine()
     {
         
-        yield return new WaitForSeconds(_reviveTime);
-
         Destroy(_currentPlayer.gameObject);
+
+        yield return new WaitForSeconds(_reviveTime);
 
         SpawnPlayer();
 
