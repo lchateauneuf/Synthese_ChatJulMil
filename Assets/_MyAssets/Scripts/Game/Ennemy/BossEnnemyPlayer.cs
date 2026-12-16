@@ -9,10 +9,10 @@ public class BossEnnemyPlayer : MonoBehaviour
     private const string MovingSouth = "MovingSouth";
     private const string MovingNorth = "MovingNorth";
 
-    private const string AttackingWest = "AttackingWest";
-    private const string AttackingEast = "AttackingEast";
-    private const string AttackingSouth = "AttackingSouth";
-    private const string AttackingNorth = "AttackingNorth";
+    private const string AttackingWest = "AttackWest";
+    private const string AttackingEast = "AttackEast";
+    private const string AttackingSouth = "AttackSouth";
+    private const string AttackingNorth = "AttackNorth";
 
     private const string SpecialAttackNorth = "SpecialAttackNorth";
     private const string SpecialAttackSouth = "SpecialAttackSouth";
@@ -55,8 +55,12 @@ public class BossEnnemyPlayer : MonoBehaviour
     [SerializeField] private float _specialAttackRange = 6f;
     [SerializeField] private float _specialAttackCooldown = 5f;
     [SerializeField] private float _specialAttackDuration = 2f;
+    [SerializeField] private float _currentSpeed = 1f;
     [SerializeField] GameObject _specialAttackPrefab;
     [SerializeField] private Transform _firePoint;
+
+    [Header("Data")]
+    [SerializeField] private ProjectileData _projectilData;
 
     [Header("Son")]
     [SerializeField] private AudioClip _deathSound;
@@ -152,18 +156,22 @@ public class BossEnnemyPlayer : MonoBehaviour
         }
 
         float distanceToTarget = Vector2.Distance(_rb.position, currentTarget.transform.position);
-        Debug.Log("distanceToTarget: " + distanceToTarget + " | AttaqueRange : " + _attackRange +" | NextAttack : " + _nextAttackTime + " | Time : " + Time.time);
-
 
         if (distanceToTarget <= _specialAttackRange && distanceToTarget > _attackRange && Time.time >= _nextSpecialAttackTime)
         {
-            _currentAttackCoroutine = StartCoroutine(PerformSpecialAttack(currentTarget.transform));
+            if (_currentAttackCoroutine == null)
+            {
+                _currentAttackCoroutine = StartCoroutine(PerformSpecialAttack(currentTarget.transform));
+            }
             return;
         }
 
         if (distanceToTarget <= _attackRange && Time.time >= _nextAttackTime)
         {
-            _currentAttackCoroutine = StartCoroutine(PerformAttack());
+            if (_currentAttackCoroutine == null)
+            {
+                _currentAttackCoroutine = StartCoroutine(PerformAttack());
+            }
             return;
         }
         Vector2 DesiredDir = ((Vector2)currentTarget.transform.position - _rb.position).normalized;
@@ -194,42 +202,20 @@ public class BossEnnemyPlayer : MonoBehaviour
 
         SetSpecialAttackBools(true);
 
-        if (_specialAttackPrefab != null)
+        Quaternion spikeRotation = Quaternion.identity;
+
+        if (targetTransform != null)
         {
-            float radius = 1.8f;
-
-            
-            Vector3[] offsets = new Vector3[4];
-            offsets[0] = new Vector3(0f, radius, 0f);
-            offsets[1] = new Vector3(0f, -radius, 0f);
-            offsets[2] = new Vector3(radius, 0f, 0f);
-            offsets[3] = new Vector3(-radius, 0f, 0f);
-
-           
-            float[] anglesZ = new float[4];
-            anglesZ[0] = 0f;
-            anglesZ[1] = 180f;
-            anglesZ[2] = -90f;
-            anglesZ[3] = 90f;
-
-            int i = 0;
-            while (i < offsets.Length)
-            {
-                Vector3 spawnPos = transform.position + offsets[i];
-                Quaternion spikeRotation = Quaternion.Euler(0f, 0f, anglesZ[i]);
-
-                GameObject spike = Instantiate(_specialAttackPrefab, spawnPos, spikeRotation);
-
-                SpecialAttackHitbox hitbox = spike.GetComponentInChildren<SpecialAttackHitbox>();
-                if (hitbox != null)
-                {
-                    hitbox.SetDamage(_specialAttackDamage);
-                }
-
-                Destroy(spike, _specialAttackDuration);
-                i++;
-            }
+            Vector2 direction = (targetTransform.position - _firePoint.position).normalized;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg; // Calculer l'angle en degrés
+            spikeRotation = Quaternion.Euler(0f, 0f, angle);
         }
+
+        ThrownObject thrownObject = Instantiate(_projectilData.Projectile, _firePoint.position, spikeRotation);
+        thrownObject.SetReacheObject(_targetPlayer.transform);
+        thrownObject.SetDamage(_specialAttackDamage);
+        thrownObject.AddSpeed(_currentSpeed);
+        StartCoroutine(LifetimeProjectile(thrownObject));
 
         yield return new WaitForSeconds(0.5f);
         SetSpecialAttackBools(false);
@@ -279,14 +265,6 @@ public class BossEnnemyPlayer : MonoBehaviour
         _targetPlayer = target.gameObject;
     }
 
-    private IEnumerator LifetimeProjectile(ThrownObject thrownObject)
-    {
-        yield return new WaitForSeconds(3.5f);
-        if (thrownObject != null)
-        {
-            thrownObject.DestroyObject();
-        }
-    }
 
     private IEnumerator HandleDeath()
     {
@@ -311,6 +289,15 @@ public class BossEnnemyPlayer : MonoBehaviour
         yield return new WaitForSeconds(1.2f);
         Destroy(gameObject);
         Killed?.Invoke(_points);
+    }
+
+    private IEnumerator LifetimeProjectile(ThrownObject thrownObject)
+    {
+        yield return new WaitForSeconds(3.5f);
+        if (thrownObject != null)
+        {
+            thrownObject.DestroyObject();
+        }
     }
 
     private void SetNormalAttackBools(bool value)
