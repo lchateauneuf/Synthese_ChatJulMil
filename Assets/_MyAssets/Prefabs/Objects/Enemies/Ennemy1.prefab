@@ -242,7 +242,7 @@ MonoBehaviour:
   _damage: 1
   _attackTime: 2
   _life: 1
-  _points: 100
+  _points: 10
   _walkingParticle: {fileID: 8197416852981122741}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
   _bloodSplash:

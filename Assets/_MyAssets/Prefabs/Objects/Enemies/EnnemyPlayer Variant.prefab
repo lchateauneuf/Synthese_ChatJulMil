@@ -131,7 +131,7 @@ MonoBehaviour:
   _damage: 1
   _attackTime: 2
   _life: 1
-  _points: 100
+  _points: 10
   _enemyData: {fileID: 11400000, guid: 5db0c6ae70ab91e4aa1b9d5fcf4343d1, type: 2}
   _walkingParticle: {fileID: 6103966382771634738}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
@@ -148,7 +148,6 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
-  _target: {fileID: 0}
   _deathSound: {fileID: 8300000, guid: 9cba0a847ab1f7342a0a7c475d1333b5, type: 3}
 --- !u!82 &2100782200170425189
 AudioSource:

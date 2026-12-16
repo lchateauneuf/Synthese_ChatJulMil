@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
 using UnityEngine.SocialPlatforms.Impl;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -31,6 +32,8 @@ public class GameManager : MonoBehaviour
     [Tooltip("Son joué lors de la apparition du joueur")]
     [SerializeField] private AudioClip _playerSpawnSound;
 
+
+
     private EnemyWaveManager _enemyWaveManager;
     private Player _currentPlayer;
     private bool _isWaitingForRespawn;
@@ -39,6 +42,7 @@ public class GameManager : MonoBehaviour
     private int _totalWave;
     private AudioSource _audioSource;
     [SerializeField] private GameUI _gameUI;
+    
 
     /// <summary>
     /// Instance unique du GameManager, accessible depuis n'importe quel script.
@@ -54,7 +58,7 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Déclenché quand le pointage change, avec le nouveau pointage.
     /// </summary>
-    public static event Action<int> ScoreChanged;
+    //public static event Action<int> ScoreChanged;
     
 
 
@@ -83,6 +87,8 @@ public class GameManager : MonoBehaviour
     {
 
         EnnemyTower.Killed += HandleEnemyKilled;
+        EnnemyPlayer.Killed += HandleEnemyKilled;
+        ShootingEnnemy.Killed += HandleEnemyKilled;
         EnemyWaveManager.WaveCompleted += HandleWaveCompleted;
         TowerManager.Died += HandleTowerDied;
 
@@ -91,6 +97,8 @@ public class GameManager : MonoBehaviour
     private void OnDisable()
     {
         EnnemyTower.Killed -= HandleEnemyKilled;
+        EnnemyPlayer.Killed -= HandleEnemyKilled;
+        ShootingEnnemy.Killed -= HandleEnemyKilled;
         EnemyWaveManager.WaveCompleted -= HandleWaveCompleted;
         TowerManager.Died -= HandleTowerDied;
     }
@@ -112,7 +120,8 @@ public class GameManager : MonoBehaviour
         }
         
         _score += points;
-        ScoreChanged?.Invoke(_score);
+        //ScoreChanged?.Invoke(_score);
+        GameResults.Record(_score, _totalWave);
     }
 
     private void HandleTowerDied()
@@ -146,8 +155,10 @@ public class GameManager : MonoBehaviour
 
         _totalWave = waveNumber;
         _score += points;
-        ScoreChanged?.Invoke(_score);
+       
+        //ScoreChanged?.Invoke(_score);
 
+        GameResults.Record(_score, _totalWave);
         // Jouer le son de vague réussie
         _audioSource.PlayOneShot(_waveCompletedSound);
     }
@@ -228,6 +239,8 @@ public class GameManager : MonoBehaviour
         _isWaitingForRespawn = false;
 
     }
+
+   
 }
 
 

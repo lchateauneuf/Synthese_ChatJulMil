@@ -10,6 +10,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] GameObject _gameOverText;
     [SerializeField] GameObject _DeathPanel;
     [SerializeField] TMP_Text _countDownText;
+    [SerializeField] private TMP_Text _scoreText;
 
     private Coroutine _fadeOutCoroutine;
     private const float fadeDuration = 5.0f; // Durée par défaut, à ajuster selon le besoin
@@ -21,6 +22,11 @@ public class GameUI : MonoBehaviour
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
+    }
+
+    private void Update()
+    {
+        UpdatePoints();
     }
 
     /// <summary>
@@ -96,4 +102,10 @@ public class GameUI : MonoBehaviour
         _DeathPanel.gameObject.SetActive(false);
     }
 
+    private void UpdatePoints()
+    {
+        int score = GameResults.FinalScore;
+
+        _scoreText.text = $"{score} points";
+    }
 }
