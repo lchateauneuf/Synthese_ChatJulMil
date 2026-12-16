@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -23,14 +24,15 @@ public class Player : MonoBehaviour
     [Header("Mouvement du joueur")]
     [Tooltip("Vitesse de d�placement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
-    [SerializeField] private float _healthPoints = 10f;
+    
 
     [Header("Attaques")]
     [Tooltip("Vitesse d'attaque du joueur")]
     [SerializeField] private float _attackDelay = 1f;
     [SerializeField] private int _damage = 1;
+    [SerializeField] private Slider _healtBar;
+    [SerializeField] private float _healthPoints = 10f;
 
-    
 
     [Header("Effets visuels")]
     [Tooltip("Syst�me de particules pour l'effet de marche du joueur")]
@@ -94,6 +96,8 @@ public class Player : MonoBehaviour
         _gameInput = FindAnyObjectByType<GameInput>();
         _animator = GetComponentInChildren<Animator>();
 
+        _healtBar.maxValue = _healthPoints;
+        _healtBar.value = _healthPoints;
         //_deathAnimation = GetComponentInChildren<Animator>();
         //_spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
@@ -182,7 +186,7 @@ public class Player : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"OnTriggerEnter2D touch� par : {other.name}");
+        
 
         if (other.TryGetComponent<ThrownObject>(out ThrownObject thrownObject))
         {
@@ -213,6 +217,7 @@ public class Player : MonoBehaviour
         if (damage > 0)
         {
             _healthPoints -= damage;
+            _healtBar.value = _healthPoints;
             Debug.Log("la vie du joueur est descendue");
         }
         
