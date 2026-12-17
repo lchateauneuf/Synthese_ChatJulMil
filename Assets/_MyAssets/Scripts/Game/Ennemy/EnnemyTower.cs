@@ -70,6 +70,7 @@ public class EnnemyTower : MonoBehaviour
     private float _attackMultiplier;
     private float _currentAttackTime;
     private EnemySpeedManager _enemySpeedManager;
+    private bool _isDead;
 
 
     /// <summary>
@@ -191,12 +192,18 @@ public class EnnemyTower : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if(_isDead == true)
+        {
+            return;
+        }
+        
         _life -= damage;
 
         Debug.Log($"vous avez fait {damage} dégats");
 
         if (_life <= 0)
-        {  
+        {
+            _isDead = true;
             StartCoroutine(HandleDeath());
         }
     }

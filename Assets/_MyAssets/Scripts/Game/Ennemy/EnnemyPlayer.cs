@@ -78,6 +78,7 @@ public class EnnemyPlayer : MonoBehaviour
     private float _attackMultiplier;
     private float _currentAttackTime;
     private EnemySpeedManager _enemySpeedManager;
+    private bool _isDead;
 
     private void Awake()
     {
@@ -194,12 +195,18 @@ public class EnnemyPlayer : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if(_isDead == true)
+        {
+            return;
+        }
+        
         _life -= damage;
 
         Debug.Log($"Ennemi touché ! Dégâts : {damage} | Vie restante : {_life}");
 
         if (_life <= 0)
         {
+            _isDead = true;
             StartCoroutine(HandleDeath());
         }
     }

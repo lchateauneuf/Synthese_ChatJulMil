@@ -239,8 +239,10 @@ public class EnemyWaveManager : MonoBehaviour
 
     private IEnumerator ShowBossPanel(int p_index)
     {
+        Time.timeScale = 0f;
         _bossPanelList[p_index].SetActive(true);
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSecondsRealtime(4f);
         _bossPanelList[p_index].SetActive(false);
+        Time.timeScale = 1f;
     }
 }
