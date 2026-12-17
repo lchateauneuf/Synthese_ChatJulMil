@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -20,16 +21,23 @@ public class ThrownObject : MonoBehaviour
     [SerializeField] private bool _objectRotation = true;
     [Tooltip("Détruit l'objet quand il touche le joueur")]
     [SerializeField] private bool _destroyOnHit = true;
-    public bool DestroyOnHit => _destroyOnHit;
+    [SerializeField] private float _damage = 1f;
 
+    [Tooltip("Durée de vie maximale du projectile avant destruction automatique, en secondes")]
     [SerializeField] private float _lifeTime = 10f;
 
     private Rigidbody2D _rb;
     private float _limitY;
     private Vector2 _direction;
     private bool _hasThrown;
-    private float _damage;
-    public float Damage => _damage;
+    private bool _hasHitPlayer;
+
+
+    /// <summary>
+    /// Événement déclenché lorsque l'ennemi attaque le joueur. Le paramètre float représente les dégâts infligés par l'ennemi.
+    /// </summary>
+    public static event Action<float> EnnemyIsAttacking;
+
 
     private void Awake()
     {
@@ -119,5 +127,27 @@ public class ThrownObject : MonoBehaviour
     public void DestroyObject()
     {
         Destroy(gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (_hasHitPlayer)
+        {
+            return;
+        }
+
+        Player player = collision.gameObject.GetComponentInParent<Player>();
+        if(player != null)
+        {
+            // Empêche ce même projectile de toucher le joueur plusieurs fois
+            _hasHitPlayer = true;
+
+            EnnemyIsAttacking?.Invoke(_damage);
+            if (_destroyOnHit)
+            {
+                DestroyObject();
+            }
+
+        }
     }
 }

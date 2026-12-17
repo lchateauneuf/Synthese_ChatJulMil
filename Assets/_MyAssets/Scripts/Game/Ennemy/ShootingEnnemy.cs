@@ -50,7 +50,7 @@ public class ShootingEnnemy : MonoBehaviour
 
     [Header("Dégats")]
     [Tooltip("Dégâts infligés par chaque projectile tiré")]
-    [SerializeField] private float _damage = 1f;
+    [SerializeField] private float _damage = 4f;
     [Tooltip("Délai de base entre deux attaques, en secondes")]
     [SerializeField] private float _attackTime = 2f;
     [Tooltip("Points de vie initiaux de l'ennemi")]

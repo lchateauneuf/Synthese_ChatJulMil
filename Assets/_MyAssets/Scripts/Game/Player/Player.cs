@@ -79,6 +79,7 @@ public class Player : MonoBehaviour
     {
         EnnemyPlayer.EnnemyIsAttacking += HandleDamage;
         BossEnnemyPlayer.EnnemyIsAttacking += HandleDamage;
+        ThrownObject.EnnemyIsAttacking += HandleDamage;
         _gameInput.AttackPressed += HandleAttackPressed;
         _gameInput.AttackReleased += HandleAttackReleased;
         AbilityManager.AbilityChange += HandleAbilityChange;
@@ -88,6 +89,7 @@ public class Player : MonoBehaviour
     {
         EnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
         BossEnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
+        ThrownObject.EnnemyIsAttacking-= HandleDamage;
         _gameInput.AttackPressed -= HandleAttackPressed;
         _gameInput.AttackReleased -= HandleAttackReleased;
         AbilityManager.AbilityChange -= HandleAbilityChange;
@@ -201,16 +203,16 @@ public class Player : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
 
-        ThrownObject thrownObject = other.GetComponentInParent<ThrownObject>();
-        if (thrownObject != null && _hitByThrownObject == false)
-        {
-            _hitByThrownObject = true;
-            HandleDamage(thrownObject.Damage);
-            if (thrownObject.DestroyOnHit)
-            {
-                Destroy(thrownObject.gameObject);
-            }
-        }
+        //ThrownObject thrownObject = other.GetComponentInParent<ThrownObject>();
+        //if (thrownObject != null && _hitByThrownObject == false)
+        //{
+        //    _hitByThrownObject = true;
+        //    HandleDamage(thrownObject.Damage);
+        //    if (thrownObject.DestroyOnHit)
+        //    {
+        //        Destroy(thrownObject.gameObject);
+        //    }
+        //}
     }
 
     /// <summary>

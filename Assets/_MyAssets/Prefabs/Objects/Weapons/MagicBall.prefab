@@ -160,6 +160,10 @@ MonoBehaviour:
   _isFollowing: 1
   _reacheObject: {fileID: 8709396578949132825, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
   _rotationOffset: 0
+  _objectRotation: 1
+  _destroyOnHit: 1
+  _damage: 5
+  _lifeTime: 10
 --- !u!58 &7247185797979946930
 CircleCollider2D:
   m_ObjectHideFlags: 0
