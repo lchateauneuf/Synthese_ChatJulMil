@@ -26,29 +26,46 @@ public class EnnemyTower : MonoBehaviour
 
 
     [Header("Dégats")]
+    [Tooltip("Dégâts infligés à la tour à chaque attaque")]
     [SerializeField] private int _damage = 1;
+    [Tooltip("Délai de base entre deux attaques, en secondes")]
     [SerializeField] private float _attackTime = 2f;
+    [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
+    [Tooltip("Points accordés lorsque l'ennemi est éliminé")]
     [SerializeField] private int _points = 100;
 
+    [Header("Effets visuels")]
+    [Tooltip("Particules jouées pendant le déplacement")]
     [SerializeField] private ParticleSystem _walkingParticle;
+    [Tooltip("Effet de particules déclenché à la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
+    [Tooltip("Variations d'éclaboussures générées au sol à la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
+    [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private UnityEngine.Transform _bloodContainer;
+    [Tooltip("Animation de mort instanciée à la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
+    [Header("Évitement d'obstacles")]
+    [Tooltip("Distance de détection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
+    [Tooltip("Rayon utilisé pour tester la présence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
+    [Tooltip("Couches physiques considérées comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
 
     [Header("Données")]
+    [Tooltip("Données de configuration associées à l'ennemi")]
     [SerializeField] private EnemyData _enemyData;
 
     [Header("Cible")]
+    [Tooltip("Objet de la tour ciblée par l'ennemi")]
     [SerializeField] private GameObject _target;
 
     [Header("Sons")]
+    [Tooltip("Son joué lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
 
     
@@ -117,7 +134,7 @@ public class EnnemyTower : MonoBehaviour
             return;
         }
 
-
+        // Calcule la direction vers la tour en contournant les obstacles
         Vector2 toTower = ((Vector2)_target.transform.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
@@ -146,6 +163,8 @@ public class EnnemyTower : MonoBehaviour
             {
                 _animator.SetBool(AttackingNorth, true);
             }
+
+            // Arrête l'ennemi sur la tour et lance la boucle d'attaque
             _asReachedTarget = true;
             _isAttacking = true;
             _rb.linearVelocity = Vector2.zero;
@@ -189,7 +208,10 @@ public class EnnemyTower : MonoBehaviour
         _isAttacking = false;
     }
 
-
+    /// <summary>
+    /// Applique des dégâts à l'ennemi et déclenche sa mort si ses points de vie atteignent zéro.
+    /// </summary>
+    /// <param name="damage">Quantité de dégâts reçus.</param>
     public void TakeDamage(int damage)
     {
         if(_isDead == true)

@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using Unity.Cinemachine;
 
 public class TowerManager : MonoBehaviour
 {
@@ -22,13 +23,16 @@ public class TowerManager : MonoBehaviour
 
     private int _lives;
     private int _smokeIndex;
-
+    private CinemachineImpulseSource _impulseSource;
 
     /// <summary>
     /// Déclenché quand le nombre de vies change, avec les vies restantes.
     /// </summary>
     public static event Action<int> LivesChanged;
 
+    /// <summary>
+    /// Déclancher quand la tour est détruite
+    /// </summary>
     public static event Action Died;
 
     private void OnEnable()
@@ -44,10 +48,12 @@ public class TowerManager : MonoBehaviour
     private void Awake()
     {
         _lives = _startingLives;
+        // Divise les vies en quatre paliers pour activer progressivement la fumée
         _smokeIndex = _startingLives/4;
 
         _healtBar.maxValue = _startingLives;
         _healtBar.value = _lives;
+        _impulseSource = GetComponentInChildren<CinemachineImpulseSource>();
     }
 
     private void Start()
@@ -56,6 +62,10 @@ public class TowerManager : MonoBehaviour
         LivesChanged?.Invoke(_lives);
     }
 
+    /// <summary>
+    /// Applique des dégâts à la tour, met à jour l'interface et la fumée, puis gère sa destruction si ses vies tombent à zéro.
+    /// </summary>
+    /// <param name="p_damage">Quantité de dégâts infligés à la tour.</param>
     public void TakeDamage(int p_damage)
     {
         // Déjà détruit : un deuxième coup dans le même pas ne compte pas
@@ -65,8 +75,8 @@ public class TowerManager : MonoBehaviour
         }
 
         _lives -= p_damage;
-        
-        if(_lives == 3 *_smokeIndex)
+        // Active les couches de fumée selon les seuils de vie restants
+        if (_lives == 3 *_smokeIndex)
         {
             _smokeParticle[0].SetActive(true);
         }
@@ -80,6 +90,7 @@ public class TowerManager : MonoBehaviour
         }
       
         _healtBar.value = _lives;
+        _impulseSource.GenerateImpulse(); // Fait vibrer la caméra quand elle prend des dégats
         LivesChanged?.Invoke(_lives);
 
         if (_lives > 0)
@@ -93,6 +104,7 @@ public class TowerManager : MonoBehaviour
         
     }
 
+    //Si la vie change dans les habilité choisi la tour change son nombre de vie restant
     private void HandleAbilityChange(AbilityData p_ability)
     {
         if (p_ability.Type == AbilityType.TowerRegen)
@@ -107,6 +119,7 @@ public class TowerManager : MonoBehaviour
         }
     }
 
+    // Coroutine qui fait jouer l'animation de l'augmentation de vie de la tour
     private IEnumerator HealBurstAnim()
     {
         GameObject healBurstInstance = Instantiate(_healBurst, transform.position, Quaternion.identity);

@@ -7,7 +7,7 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
-    // les constante de animator � ajouter
+    // les constante de animator à ajouter
     private const string MovingWest = "MovingWest";
     private const string MovingEast = "MovingEast";
     private const string MovingSouth = "MovingSouth";
@@ -30,6 +30,7 @@ public class Player : MonoBehaviour
     [Header("Attaques")]
     [Tooltip("Vitesse d'attaque du joueur")]
     [SerializeField] private float _attackDelay = 1f;
+    [Tooltip("Nombre de dégats que le joueur fait")]
     [SerializeField] private int _damage = 1;
     [SerializeField] private Slider _healtBar;
     [SerializeField] private float _healthPoints = 10f;
@@ -102,11 +103,11 @@ public class Player : MonoBehaviour
         _gameInput = FindAnyObjectByType<GameInput>();
         _animator = GetComponentInChildren<Animator>();
 
-        _healtBar.maxValue = _healthPoints;
-        _healtBar.value = _healthPoints;
-        //_deathAnimation = GetComponentInChildren<Animator>();
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
+        // Initialise la barre de vie et mémorise la couleur d'origine du sprite
+        _healtBar.maxValue = _healthPoints;
+        _healtBar.value = _healthPoints;
         _baseColor = _spriteRenderer.color;
 
     }
@@ -129,6 +130,7 @@ public class Player : MonoBehaviour
         bool south = false;
         bool north = false;
 
+        // Détermine la direction dominante à partir du vecteur d'entrée
         if (_moveInput.x < -0.1f)
         {
             west = true;
@@ -232,7 +234,6 @@ public class Player : MonoBehaviour
             _healthPoints -= damage;
             _healtBar.value = _healthPoints;
             StartCoroutine(DamageEffect());
-            Debug.Log("la vie du joueur est descendue");
         }
         
         if (_healthPoints <= 0)
@@ -251,6 +252,7 @@ public class Player : MonoBehaviour
 
     private void UpdateAttackDirection()
     {
+        // Active uniquement le booléen d'attaque correspondant à la dernière direction
         if (_lastDirection == MovingWest)
         {
             _animator.SetBool(AttackingWest, true);
@@ -287,11 +289,10 @@ public class Player : MonoBehaviour
         {
             return;
         }
-
         _isDead = true;
-        Debug.Log("Le joueur est mort");
-        
-        _moveSpeed = 0f; // R�duit la vitesse de mouvement du joueur � z�ro
+
+        // Coupe tout déplacement restant dès que la mort est déclenchée
+        _moveSpeed = 0f; // Réduit la vitesse de mouvement du joueur � z�ro
         _moveInput = Vector2.zero;
 
         _walkingParticle.Stop();
@@ -317,7 +318,7 @@ public class Player : MonoBehaviour
             return;
         }
 
-
+        // Vérifie si l'ennemi se trouve devant le joueur selon sa dernière direction
         if (collision.TryGetComponent<EnnemyPlayer>(out EnnemyPlayer ennemyPlayer))
         {
 

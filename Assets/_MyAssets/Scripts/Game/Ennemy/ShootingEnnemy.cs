@@ -39,22 +39,35 @@ public class ShootingEnnemy : MonoBehaviour
     [SerializeField] private ProjectileData _data;
     
     [Header("Déplacement")]
+    [Tooltip("Vitesse de déplacement de base, en unités par seconde")]
     [SerializeField] private float _speed = 3f;
+    [Tooltip("Distance de détection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
+    [Tooltip("Rayon utilisé pour tester la présence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
+    [Tooltip("Couches physiques considérées comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
     [Header("Dégats")]
+    [Tooltip("Dégâts infligés par chaque projectile tiré")]
     [SerializeField] private float _damage = 1f;
+    [Tooltip("Délai de base entre deux attaques, en secondes")]
     [SerializeField] private float _attackTime = 2f;
+    [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
+    [Tooltip("Points accordés lorsque l'ennemi est éliminé")]
     [SerializeField] private int _points = 100;
+    [Tooltip("Distance maximale à laquelle l'ennemi s'arrête pour tirer")]
     [SerializeField] private float _attackRange = 6f;
 
     [Header("Particules")]
+    [Tooltip("Particules jouées pendant le déplacement")]
     [SerializeField] private ParticleSystem _walkingParticle;
+    [Tooltip("Effet de particules déclenché à la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
+    [Tooltip("Variations d'éclaboussures générées au sol à la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
+    [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private Transform _bloodContainer;
 
     [Header("Tir")]
@@ -74,6 +87,7 @@ public class ShootingEnnemy : MonoBehaviour
     [SerializeField] private GameObject _enemyDeathAnim;
 
     [Header("Sons")]
+    [Tooltip("Son joué lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
 
 
@@ -116,6 +130,7 @@ public class ShootingEnnemy : MonoBehaviour
 
     private void Start()
     {
+        // Récupère la cible joueur via le GameManager si aucune cible n'a été assignée
         if (_reacheTarget == null)
         {
             GameManager gameManager = FindAnyObjectByType<GameManager>();
@@ -156,6 +171,7 @@ public class ShootingEnnemy : MonoBehaviour
             return;
         }
 
+        // Avance vers la cible en évitant les obstacles jusqu'à entrer dans la portée de tir
         Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         _moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
         _rb.linearVelocity = _moveDir * _currentSpeed;
@@ -258,7 +274,6 @@ public class ShootingEnnemy : MonoBehaviour
     /// Méthode pour infliger des dégâts à l'ennemi. Si la vie de l'ennemi tombe à zéro ou en dessous, il déclenche la coroutine HandleDeath pour gérer la mort de l'ennemi.
     /// </summary>
     /// <param name="damage"></param>
-
     public void TakeDamage(int damage)
     {
         _life -= damage;
@@ -312,7 +327,7 @@ public class ShootingEnnemy : MonoBehaviour
         if (_attackAnimator == null) 
             return;
 
-        // Animation
+        // Ajuste l'ordre d'affichage de l'arc selon l'orientation verticale
         if (_lastDirection == MovingWest)
         {
             _attackAnimator.SetTrigger(AttackingWest);

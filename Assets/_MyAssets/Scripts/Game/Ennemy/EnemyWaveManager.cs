@@ -37,10 +37,15 @@ public class EnemyWaveManager : MonoBehaviour
     [SerializeField] private GameUI _gameUI;
 
     [Header("Points et difficulté")]
+    [Tooltip("Points accordés à la complétion d'une vague")]
     [SerializeField] private int _pointPerWave = 500;
+    [Tooltip("Pourcentage d'augmentation de difficulté appliqué après chaque vague")]
     [SerializeField] private float _difficultyPourcentageAugmentation;
 
+    [Header("Ennemis et Boss")]
+    [Tooltip("Liste des données d'ennemis et de boss disponibles")]
     [SerializeField] private List<EnemyData> _enemyDataList;
+    [Tooltip("Panneaux UI d'annonce affichés lors de l'arrivée d'un boss")]
     [SerializeField] private GameObject[] _bossPanelList;
     
 
@@ -49,9 +54,17 @@ public class EnemyWaveManager : MonoBehaviour
     private bool _isSpawning = true;
     private int _bossNumber = 0;
 
-
+    /// <summary>
+    /// Déclenché lorsqu'une vague est complétée, avec les points accordés et le numéro de la vague.
+    /// </summary>
     public static event Action<int, int> WaveCompleted;
+
+    /// <summary>
+    /// Déclenché lorsqu'une vague se termine pour appliquer l'augmentation de difficulté.
+    /// </summary>
     public static event Action<float> DifficultyChanged;
+
+
     private void OnEnable()
     {
         EnnemyTower.Killed += EnnemyDeath;
@@ -99,10 +112,10 @@ public class EnemyWaveManager : MonoBehaviour
             Player player = FindAnyObjectByType<Player>();
             if (player != null)
             {
-                Debug.Log($"[WaveManager] Avant OnWaveStarted -> Player={player.gameObject.name} (ID={player.GetInstanceID()})");
                 player.OnWaveStarted(); // On signale au joueur que la vague a commencé
             }
 
+            // Fait apparaître les vagues d'ennemis réguliers sur chaque point de spawn
             for (int i = 0; i < _EnnemyPerSpawnPoint; i++)
             {
                 for (int j = 0; j < _spawnPoints.Length ; j++)
@@ -119,11 +132,13 @@ public class EnemyWaveManager : MonoBehaviour
                 yield return new WaitForSeconds(delay);
             }
 
+            // Attend que tous les ennemis réguliers de la vague soient éliminés
             while (_ennemyAlive > 0)
             {
                 yield return null;
             }
 
+            // Vérifie si un boss est prévu pour cette vague
             EnemyData bossData = FindBossData();
 
             if (bossData != null)
@@ -166,10 +181,15 @@ public class EnemyWaveManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Décrémente le compteur d'ennemis vivants lorsqu'un ennemi est éliminé.
+    /// </summary>
+    /// <param name="p_points">Points accordés par l'ennemi éliminé.</param>
     public void EnnemyDeath(int p_points)
     {
         _ennemyAlive--;
     }
+
 
     private void HandleTowerDied()
     {
@@ -182,6 +202,7 @@ public class EnemyWaveManager : MonoBehaviour
         List<EnemyData> dataChoices = new List<EnemyData>();
         int totalChances = 0;
 
+        // Filtre les ennemis réguliers éligibles pour la vague actuelle
         foreach (EnemyData enemyData in _enemyDataList)
         {
             if(_waveNumber < enemyData.MinimumWave)
@@ -239,6 +260,7 @@ public class EnemyWaveManager : MonoBehaviour
 
     private IEnumerator ShowBossPanel(int p_index)
     {
+        // Met le jeu en pause pendant l'annonce du boss en temps réel
         Time.timeScale = 0f;
         _bossPanelList[p_index].SetActive(true);
         yield return new WaitForSecondsRealtime(4f);

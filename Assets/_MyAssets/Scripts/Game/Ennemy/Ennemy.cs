@@ -1,6 +1,8 @@
 using UnityEngine;
 
-
+/// <summary>
+/// Classe de référence pour qu'est-ce que chaque ennemies ont dans leur scripts
+/// </summary>
 public class Ennemy : MonoBehaviour
 {
 

@@ -40,26 +40,41 @@ public class EnnemyPlayer : MonoBehaviour
 
 
     [Header("Statisiques")]
+    [Tooltip("Dégâts infligés au joueur à chaque attaque")]
     [SerializeField] private int _damage = 1;
+    [Tooltip("Délai de base entre deux attaques, en secondes")]
     [SerializeField] private float _attackTime = 1.5f;
+    [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
+    [Tooltip("Points accordés lorsque l'ennemi est éliminé")]
     [SerializeField] private int _points = 100;
+    [Tooltip("Données de configuration associées à l'ennemi")]
     [SerializeField]private EnemyData _enemyData;
 
+    [Header("Effets visuels")]
+    [Tooltip("Particules jouées pendant le déplacement")]
     [SerializeField] private ParticleSystem _walkingParticle;
+    [Tooltip("Effet de particules déclenché à la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
+    [Tooltip("Variations d'éclaboussures générées au sol à la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
+    [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private UnityEngine.Transform _bloodContainer;
+    [Tooltip("Animation de mort instanciée à la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
 
-
+    [Header("Évitement d'obstacles")]
+    [Tooltip("Distance de détection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
+    [Tooltip("Rayon utilisé pour tester la présence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
+    [Tooltip("Couches physiques considérées comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
 
     [Header("Son")]
+    [Tooltip("Son joué lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
 
     private Transform _reacheTarget;
@@ -87,10 +102,10 @@ public class EnnemyPlayer : MonoBehaviour
         _collider = GetComponent<Collider2D>();
         _audioSource = GetComponent<AudioSource>();
         _enemySpeedManager = FindAnyObjectByType<EnemySpeedManager>();
-        
 
+
+        // Cible le joueur par défaut s'il est présent dans la scène
         Player player = FindAnyObjectByType<Player>();
-
         if (player != null)
         {
             _reacheTarget = player.transform;
@@ -118,6 +133,7 @@ public class EnnemyPlayer : MonoBehaviour
             return;
         }
 
+        // Calcule la direction vers la cible en évitant les obstacles détectés
         Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
@@ -151,6 +167,7 @@ public class EnnemyPlayer : MonoBehaviour
                 _animator.SetBool(AttackingNorth, true);
             }
 
+            // Immobilise l'ennemi le temps de la boucle d'attaque au contact
             _isAttacking = true;
             _rb.linearVelocity = Vector2.zero;
             _isTouchingPlayer = true;
@@ -192,7 +209,10 @@ public class EnnemyPlayer : MonoBehaviour
         _isAttacking = false;
     }
 
-
+    /// <summary>
+    /// Applique des dégâts à l'ennemi et déclenche sa mort si ses points de vie atteignent zéro.
+    /// </summary>
+    /// <param name="damage">Quantité de dégâts reçus.</param>
     public void TakeDamage(int damage)
     {
         if(_isDead == true)

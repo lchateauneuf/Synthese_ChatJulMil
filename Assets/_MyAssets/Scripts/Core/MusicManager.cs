@@ -29,12 +29,15 @@ public class MusicManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        // Nettoie et libère les ressources de l'Input System à la destruction
         _globalInputActions.Global.Disable();
         _globalInputActions.Dispose();
     }
 
+    // mute les son dans le jeu
     private void HandleMutePerformed(InputAction.CallbackContext context)
     {
+
         _audioSource.mute = !_audioSource.mute;
     }
 }

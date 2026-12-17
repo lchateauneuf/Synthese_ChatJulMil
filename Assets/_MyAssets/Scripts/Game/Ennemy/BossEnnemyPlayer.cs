@@ -41,38 +41,62 @@ public class BossEnnemyPlayer : MonoBehaviour
     [SerializeField] private GameObject _targetTower;
 
     [Header("Statistiques")]
+    [Tooltip("Dégâts infligés par l'attaque normale")]
     [SerializeField] private int _damage = 5;
+    [Tooltip("Délai minimum entre deux attaques normales, en secondes")]
     [SerializeField] private float _attackCooldown = 0.8f;
+    [Tooltip("Distance maximale pour déclencher l'attaque normale")]
     [SerializeField] private float _attackRange = 1.5f;
+    [Tooltip("Points de vie initiaux du boss")]
     [SerializeField] private int _life = 10;
+    [Tooltip("Points accordés à la mort du boss")]
     [SerializeField] private int _points = 250;
+    [Tooltip("Données de configuration de l'ennemi")]
     [SerializeField] private EnemyData _enemyData;
 
     [Header("Attaque spéciale")]
+    [Tooltip("Dégâts infligés par le projectile de l'attaque spéciale")]
     [SerializeField] private float _specialAttackDamage = 10f;
+    [Tooltip("Distance maximale pour déclencher l'attaque spéciale")]
     [SerializeField] private float _specialAttackRange = 6f;
+    [Tooltip("Délai minimum entre deux attaques spéciales, en secondes")]
     [SerializeField] private float _specialAttackCooldown = 5f;
+    [Tooltip("Durée de l'attaque spéciale, en secondes")]
     [SerializeField] private float _specialAttackDuration = 2f;
+    [Tooltip("Vitesse ajoutée au projectile de l'attaque spéciale")]
     [SerializeField] private float _currentSpeed = 1f;
+    [Tooltip("Prefab associé à l'attaque spéciale")]
     [SerializeField] GameObject _specialAttackPrefab;
+    [Tooltip("Point d'apparition du projectile")]
     [SerializeField] private Transform _firePoint;
 
     [Header("Data")]
+    [Tooltip("Données du projectile tiré lors de l'attaque spéciale")]
     [SerializeField] private ProjectileData _projectilData;
 
     [Header("Son")]
+    [Tooltip("Son joué lors de la mort du boss")]
     [SerializeField] private AudioClip _deathSound;
 
+    [Header("Effets visuels")]
+    [Tooltip("Particules jouées pendant le déplacement")]
     [SerializeField] private ParticleSystem _walkingParticle;
+    [Tooltip("Effet de particules déclenché à la mort du boss")]
     [SerializeField] private GameObject _enemyDeathParticle;
+    [Tooltip("Variations d'éclaboussures générées au sol à la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
-    [SerializeField] private UnityEngine.Transform _bloodContainer;
+    [Tooltip("Conteneur parent pour les effets au sol")]
+    [SerializeField] private Transform _bloodContainer;
+    [Tooltip("Animation de mort instanciée à la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
 
-
+    [Header("Évitement d'obstacles")]
+    [Tooltip("Distance de détection des obstacles devant le boss")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
+    [Tooltip("Rayon utilisé pour tester la présence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
+    [Tooltip("Couches physiques considérées comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
     private GameObject _targetPlayer;
@@ -102,6 +126,7 @@ public class BossEnnemyPlayer : MonoBehaviour
         _ennemy = GetComponentInChildren<Ennemy>();
         _audioSource = GetComponentInChildren<AudioSource>();
 
+        // Récupère automatiquement le joueur dans la scène s'il est présent
         Player player = FindAnyObjectByType<Player>();
         if (player != null)
         {
@@ -113,6 +138,7 @@ public class BossEnnemyPlayer : MonoBehaviour
     {
         if (_isDead) return;
 
+        // Met à jour la direction cardinale mémorisée selon le vecteur de déplacement
         if (_moveDir.x < -0.1f)
             
         {
@@ -143,7 +169,6 @@ public class BossEnnemyPlayer : MonoBehaviour
             _moveDir = Vector2.zero;
             _rb.linearVelocity = Vector2.zero;
             UpdateAnimator(Vector2.zero, isMoving: false);
-            Debug.LogError("Aucune cible n'été trouver : GetCurrentTarget()");
             return;
         }
 
@@ -156,6 +181,7 @@ public class BossEnnemyPlayer : MonoBehaviour
 
         float distanceToTarget = Vector2.Distance(_rb.position, currentTarget.transform.position);
 
+        // Privilégie l'attaque spéciale à moyenne distance lorsque le cooldown est prêt
         if (distanceToTarget <= _specialAttackRange && distanceToTarget > _attackRange && Time.time >= _nextSpecialAttackTime)
         {
             if (_currentAttackCoroutine == null)
@@ -188,6 +214,7 @@ public class BossEnnemyPlayer : MonoBehaviour
 
     private GameObject GetCurrentTarget()
     {
+        // Priorise le joueur actif avant de se rabattre sur la tour
         if (_targetPlayer != null && _targetPlayer.activeInHierarchy)
         {
             return _targetPlayer;
@@ -252,7 +279,10 @@ public class BossEnnemyPlayer : MonoBehaviour
         }
     }
 
-
+    /// <summary>
+    /// Réduit les points de vie du boss et déclenche sa séquence de mort si sa vie tombe à zéro.
+    /// </summary>
+    /// <param name="damage">Quantité de dégâts reçus.</param>
     public void TakeDamage(int damage)
     {
         if (_isDead) return;
@@ -266,6 +296,10 @@ public class BossEnnemyPlayer : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Définit manuellement le transform de la cible joueur à suivre.
+    /// </summary>
+    /// <param name="target">Transform de la cible à assigner.</param>
     public void SetTarget(Transform target)
     {
         _targetPlayer = target.gameObject;
@@ -274,6 +308,7 @@ public class BossEnnemyPlayer : MonoBehaviour
 
     private IEnumerator HandleDeath()
     {
+        // Fige le Rigidbody immédiatement pour éviter toute dérive physique pendant la mort
         if (_rb != null)
         {
             _rb.constraints = RigidbodyConstraints2D.FreezeAll;

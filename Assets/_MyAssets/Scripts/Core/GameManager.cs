@@ -15,13 +15,18 @@ public class GameManager : MonoBehaviour
 
 
     [Header("Réapparition du joueur")]
+    [Tooltip("Prefab du player")]
     [SerializeField] private GameObject _playerPrefab;
+    [Tooltip("La position que le player apparait")]
     [SerializeField] private Vector2 _spawnPosition = new Vector2(0, -2);
+    [Tooltip("Temps avant que le player apparait")]
     [SerializeField] private float _reviveTime = 3f;
 
+    [Tooltip("Main camera de la scène")]
     [SerializeField] private CinemachineCamera _camera;
 
     [Header("Gestion des capacités")]
+    [Tooltip("Script de l'AbilityManager.cs")]
     [SerializeField] private AbilityManager _abilityManager;
 
     [Header("Sons")]
@@ -53,15 +58,6 @@ public class GameManager : MonoBehaviour
     /// Transform du joueur actuel, accessible depuis n'importe quel script.
     /// </summary>
     public Transform PlayerTransform => _currentPlayer.transform;
-
-
-    /// <summary>
-    /// Déclenché quand le pointage change, avec le nouveau pointage.
-    /// </summary>
-    //public static event Action<int> ScoreChanged;
-    
-
-
   
     private void Awake()
     {
@@ -77,6 +73,7 @@ public class GameManager : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
     }
 
+    // Fait apparaitre le player
     private void Start()
     {
         SpawnPlayer();
@@ -111,6 +108,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    //Méthode pour mettre a jour le nombre d'ennemies tuer
     private void HandleEnemyKilled(int points)
     {
         // Après la mort du joueur, les lasers encore en vol ne comptent plus
@@ -120,12 +118,13 @@ public class GameManager : MonoBehaviour
         }
         
         _score += points;
-        //ScoreChanged?.Invoke(_score);
         GameResults.Record(_score, _totalWave);
     }
 
+    //Méthode pour gerer si la tour se fait détruire
     private void HandleTowerDied()
     {
+        // si la tour est détruite la partie fini
         _isGameOver = true;
 
         
@@ -145,6 +144,8 @@ public class GameManager : MonoBehaviour
         StartCoroutine(LoadEndSceneRoutine());
     }
 
+
+    // ajoute des points a la fin d'une vague
     private void HandleWaveCompleted(int points, int waveNumber)
     {
         if (_isGameOver)
@@ -163,6 +164,8 @@ public class GameManager : MonoBehaviour
         _audioSource.PlayOneShot(_waveCompletedSound);
     }
 
+
+    // Coroutine pour changer de scène
     private IEnumerator LoadEndSceneRoutine()
     {
 
@@ -171,6 +174,7 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
+    // méthode pour faire apparaitre le player avec tous ses habiletés et prend la position du joueur pour la renvoyer au ennemies
     private void SpawnPlayer()
     {
         // Instancier le joueur à la position de spawn
@@ -211,6 +215,8 @@ public class GameManager : MonoBehaviour
 
     }
 
+
+    //Méthode pour gerer la mort du joueur
     private void HandlePlayerDeath(Player player)
     {
         if (_isWaitingForRespawn == true)
@@ -221,12 +227,13 @@ public class GameManager : MonoBehaviour
         _isWaitingForRespawn = true;
 
        
-        StartCoroutine(_gameUI.DeathCountdown());
+        StartCoroutine(_gameUI.DeathCountdown()); // commence la coroutine qui fait un décompte de la mort du joueur
 
-        StartCoroutine(RespawnPlayerCoroutine());
+        StartCoroutine(RespawnPlayerCoroutine()); // fait réaparaitre le joueur
 
     }
 
+    // coroutine pour faire réaparaitre le player
     private IEnumerator RespawnPlayerCoroutine()
     {
         

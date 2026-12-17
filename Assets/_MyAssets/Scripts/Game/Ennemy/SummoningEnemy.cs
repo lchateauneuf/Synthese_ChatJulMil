@@ -23,24 +23,36 @@ public class SummoningEnemy : MonoBehaviour
     //-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("Dégats")]
+    [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
+    [Tooltip("Points accordés lorsque l'ennemi est éliminé")]
     [SerializeField] private int _points = 100;
+    [Tooltip("Couleur appliquée brièvement lorsque l'ennemi subit des dégâts")]
     [SerializeField] private Color _damageColor = Color.red;
+    [Tooltip("Durée du clignotement de dégâts, en secondes")]
     [SerializeField] private float _damageTime = 0.1f;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("Effet")]
+    [Tooltip("Particules jouées pendant le déplacement")]
     [SerializeField] private ParticleSystem _walkingParticle;
+    [Tooltip("Effet de particules déclenché à la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
+    [Tooltip("Variations d'éclaboussures générées au sol à la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
+    [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private UnityEngine.Transform _bloodContainer;
+    [Tooltip("Animation de mort instanciée à la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+    [Header("Évitement d'obstacles")]
+    [Tooltip("Distance de détection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
+    [Tooltip("Rayon utilisé pour tester la présence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
+    [Tooltip("Couches physiques considérées comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -63,11 +75,13 @@ public class SummoningEnemy : MonoBehaviour
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("Données")]
+    [Tooltip("Données de configuration associées à l'ennemi")]
     [SerializeField] private EnemyData _enemyData;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("Cible")]
+    [Tooltip("Objet cible vers lequel l'ennemi se dirige")]
     [SerializeField] private GameObject _target;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -142,6 +156,7 @@ public class SummoningEnemy : MonoBehaviour
             return;
         }
 
+        // Lance une invocation dès que le délai configuré est atteint
         if (Time.time >= _nextSummonTime)
         {
             StartCoroutine(SummonEnnemy());
@@ -177,7 +192,7 @@ public class SummoningEnemy : MonoBehaviour
             return;
         }
 
-        
+        // Avance vers la cible en évitant les obstacles sur le chemin
         Vector2 toTower = ((Vector2)_target.transform.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
@@ -212,6 +227,10 @@ public class SummoningEnemy : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Applique des dégâts à l'ennemi, déclenche l'effet visuel et lance sa mort si sa vie atteint zéro.
+    /// </summary>
+    /// <param name="damage">Quantité de dégâts reçus.</param>
     public void TakeDamage(int damage)
     {
         _life -= damage;
@@ -289,6 +308,7 @@ public class SummoningEnemy : MonoBehaviour
             EnemySummoned?.Invoke(1);
         }
 
+        // Augmente le nombre d'ennemis pour la prochaine invocation
         _currentNumberEnnemy += _numberEnemyIncreaseSummoned;
 
         yield return new WaitForSeconds(_summonDuration);
@@ -309,10 +329,4 @@ public class SummoningEnemy : MonoBehaviour
         _spriteRenderer.color = _baseColor;
     }
 }
-
-
-
-
-
-
 

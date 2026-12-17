@@ -8,18 +8,26 @@ public class AbilityManager : MonoBehaviour
     [Header("Amélioration disponible")]
     [Tooltip("Liste des scriptable object proposé au joueur")]
     [SerializeField] private AbilityData[] _abilities;
-
+    
+    [Header("Menu d'habilités")]
+    [Tooltip("List d'habilités")]
     [SerializeField] private AbilityUI[] _AbilityUIList;
+    [Tooltip("Paneaux des habilité")]
     [SerializeField] private GameObject _abilityPanel;
+    [Tooltip("Première habilité séléctionner")]
     [SerializeField] private GameObject _firstSelectedObject;
-
-    [SerializeField] private Transform _player;
+    [Tooltip("Prefab de l'habilité")]
     [SerializeField] private GameObject _abilityEffectPrefab;
+
+    [Tooltip("Transform du player")]
+    [SerializeField] private Transform _player;
 
     [Header("Sons")]
     [SerializeField] private AudioClip _upgradeSound;
 
     private AudioSource _audioSource;
+
+    // Liste des abilité
     private List<AbilityData> _abilityChoices = new List<AbilityData>();
     private readonly List<AbilityData> _acquiredAbilities = new List<AbilityData>();
 
@@ -31,11 +39,17 @@ public class AbilityManager : MonoBehaviour
     /// </summary>
     public static event Action<AbilityData> AbilityChange;
 
-    public void Awake()
+
+
+    private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
     }
 
+
+    /// <summary>
+    /// Méthode pour séléctionner l'habilité
+    /// </summary>
     public void AbilitySelection()
     {
         _abilityChoices.Clear();
@@ -51,6 +65,10 @@ public class AbilityManager : MonoBehaviour
         
     }
 
+
+    /// <summary>
+    /// Méthode pour montrer la séléction des habilités
+    /// </summary>
     public void ShowAbilityPanel()
     {
         AbilitySelection();
@@ -59,6 +77,10 @@ public class AbilityManager : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Méthode pour selctionner l'habilité
+    /// </summary>
+    /// <param name="p_cardIndex">Habilité en question</param>
     public void SelectedAbility(int p_cardIndex)
     {
         
@@ -77,11 +99,18 @@ public class AbilityManager : MonoBehaviour
         Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player); // Instancie l'effet visuel d'amélioration à la position du joueur
     }
 
+    /// <summary>
+    /// Méthode pour désactiver le paneaux des habilité
+    /// </summary>
     public void HideAbilityPanel()
     {
         _abilityPanel.SetActive(false);
     }
 
+    /// <summary>
+    /// méthode pour mettre a jour les parametre du joueur
+    /// </summary>
+    /// <param name="p_player">Transform du player</param>
     public void SetPlayer(Transform p_player)
     {
         _player = p_player;
