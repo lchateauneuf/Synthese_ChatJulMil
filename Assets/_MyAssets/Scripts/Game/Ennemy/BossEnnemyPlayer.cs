@@ -61,8 +61,6 @@ public class BossEnnemyPlayer : MonoBehaviour
     [SerializeField] private float _specialAttackRange = 6f;
     [Tooltip("Délai minimum entre deux attaques spéciales, en secondes")]
     [SerializeField] private float _specialAttackCooldown = 5f;
-    [Tooltip("Durée de l'attaque spéciale, en secondes")]
-    [SerializeField] private float _specialAttackDuration = 2f;
     [Tooltip("Vitesse ajoutée au projectile de l'attaque spéciale")]
     [SerializeField] private float _currentSpeed = 1f;
     [Tooltip("Prefab associé à l'attaque spéciale")]

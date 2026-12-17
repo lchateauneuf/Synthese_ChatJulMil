@@ -23,10 +23,7 @@ public class ShootingEnnemy : MonoBehaviour
     private const string IsDead = "IsDead";
 
 
-    /// <summary>
-    /// Événement déclenché lorsque l'ennemi attaque le joueur. Le paramètre float représente les dégâts infligés par l'ennemi.
-    /// </summary>
-    public static event Action<float> EnnemyIsAttacking;
+   
 
     /// <summary>
     /// Déclenché quand un laser du joueur détruit un ennemi, avec ses points.

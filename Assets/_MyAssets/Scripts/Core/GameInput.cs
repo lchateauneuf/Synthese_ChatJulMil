@@ -23,10 +23,7 @@ public class GameInput : MonoBehaviour
     /// </summary>
     public event Action AttackReleased;
 
-    /// <summary>
-    /// Déclanche lorsque le joueur appuie sur le bouton de mute. Cet événement peut être utilisé pour déclencher des actions liées au mute dans d'autres scripts.
-    /// </summary>
-    public event Action MutePressed;
+    
 
     private PlayerInputActions _playerInputActions;
     
