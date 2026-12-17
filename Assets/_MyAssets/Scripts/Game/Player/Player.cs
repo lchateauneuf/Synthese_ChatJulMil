@@ -3,6 +3,7 @@ using System;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine.UI;
+using System.Collections;
 
 public class Player : MonoBehaviour
 {
@@ -39,6 +40,8 @@ public class Player : MonoBehaviour
     [SerializeField] private ParticleSystem _walkingParticle;
     [Tooltip("Animation du bouclier d'invincibilité")]
     [SerializeField] private GameObject _invincibilityShield;
+    [SerializeField] private Color _damageColor = Color.red;
+    [SerializeField] private float _damageTime = 0.1f;
 
     [Header("Data")]
     [SerializeField] private ProjectileData _data;
@@ -46,9 +49,11 @@ public class Player : MonoBehaviour
     private Rigidbody2D _rb;
     private GameInput _gameInput;
     private Animator _animator;
+    private Color _baseColor;
 
 
-    //private SpriteRenderer _spriteRenderer;
+
+    private SpriteRenderer _spriteRenderer;
     private Vector2 _moveInput;
 
     private float _nextAttackTime;
@@ -99,7 +104,9 @@ public class Player : MonoBehaviour
         _healtBar.maxValue = _healthPoints;
         _healtBar.value = _healthPoints;
         //_deathAnimation = GetComponentInChildren<Animator>();
-        //_spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        _baseColor = _spriteRenderer.color;
 
     }
 
@@ -167,6 +174,10 @@ public class Player : MonoBehaviour
         _animator.SetBool(MovingSouth, south);
         _animator.SetBool(MovingNorth, north);
 
+        if (_isAttackHeld)
+        {
+            UpdateAttackDirection();
+        }
     }
 
     private void FixedUpdate()
@@ -218,6 +229,7 @@ public class Player : MonoBehaviour
         {
             _healthPoints -= damage;
             _healtBar.value = _healthPoints;
+            StartCoroutine(DamageEffect());
             Debug.Log("la vie du joueur est descendue");
         }
         
@@ -230,24 +242,41 @@ public class Player : MonoBehaviour
     private void HandleAttackPressed()
     {
         _isAttackHeld = true;
-    
+
+        UpdateAttackDirection();
+
+    }
+
+    private void UpdateAttackDirection()
+    {
         if (_lastDirection == MovingWest)
         {
             _animator.SetBool(AttackingWest, true);
+            _animator.SetBool(AttackingEast, false);
+            _animator.SetBool(AttackingSouth, false);
+            _animator.SetBool(AttackingNorth, false);
         }
         else if (_lastDirection == MovingEast)
         {
+            _animator.SetBool(AttackingWest, false);
             _animator.SetBool(AttackingEast, true);
+            _animator.SetBool(AttackingSouth, false);
+            _animator.SetBool(AttackingNorth, false);
         }
         else if (_lastDirection == MovingSouth)
         {
+            _animator.SetBool(AttackingWest, false);
+            _animator.SetBool(AttackingEast, false);
             _animator.SetBool(AttackingSouth, true);
+            _animator.SetBool(AttackingNorth, false);
         }
         else if (_lastDirection == MovingNorth)
         {
+            _animator.SetBool(AttackingWest, false);
+            _animator.SetBool(AttackingEast, false);
+            _animator.SetBool(AttackingSouth, false);
             _animator.SetBool(AttackingNorth, true);
         }
-
     }
 
     private void PlayerDied()
@@ -495,5 +524,12 @@ public class Player : MonoBehaviour
         HandleAbilityChange(p_ability);
     }
 
+    private IEnumerator DamageEffect()
+    {
+        _spriteRenderer.color = _damageColor;
 
+        yield return new WaitForSeconds(_damageTime);
+
+        _spriteRenderer.color = _baseColor;
+    }
 }
