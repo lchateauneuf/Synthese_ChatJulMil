@@ -51,6 +51,8 @@ public class EnnemyTower : MonoBehaviour
     [Header("Sons")]
     [SerializeField] private AudioClip _deathSound;
 
+    
+
     private Ennemy _ennemy;
     private Rigidbody2D _rb;
     private Animator _animator;

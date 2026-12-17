@@ -55,6 +55,8 @@ public class EnemyWaveManager : MonoBehaviour
         EnnemyTower.Killed += EnnemyDeath;
         EnnemyPlayer.Killed += EnnemyDeath;
         ShootingEnnemy.Killed += EnnemyDeath;
+        SummoningEnemy.Killed += EnnemyDeath;
+        SummoningEnemy.EnemySummoned += HandleEnemySummoned;
         TowerManager.Died += HandleTowerDied;
     }
     private void OnDisable()
@@ -62,6 +64,8 @@ public class EnemyWaveManager : MonoBehaviour
         EnnemyTower.Killed -= EnnemyDeath;
         EnnemyPlayer.Killed -= EnnemyDeath;
         ShootingEnnemy.Killed -= EnnemyDeath;
+        SummoningEnemy.Killed -= EnnemyDeath;
+        SummoningEnemy.EnemySummoned -= HandleEnemySummoned;
         TowerManager.Died -= HandleTowerDied;
     }
 
@@ -106,12 +110,6 @@ public class EnemyWaveManager : MonoBehaviour
 
                         _spawnPoints[j].SpawnEnemy(enemy);
                         _ennemyAlive++;
-                    //}
-                    //else 
-                    //{
-                    //    _spawnPoints[j].SpawnEnemyPlayer();
-                    //    _ennemyAlive++;
-                    //}
 
                 } 
 
@@ -122,6 +120,21 @@ public class EnemyWaveManager : MonoBehaviour
             while (_ennemyAlive > 0)
             {
                 yield return null;
+            }
+
+            EnemyData bossData = FindBossData();
+
+            if (bossData != null)
+            {
+                int randomSpawnPoint = UnityEngine.Random.Range(0, _spawnPoints.Length);
+
+                _spawnPoints[randomSpawnPoint].SpawnEnemy(bossData);
+                _ennemyAlive++;
+
+                while (_ennemyAlive > 0)
+                {
+                    yield return null;
+                }
             }
 
             // La vague est terminée, on peut déclencher l'événement WaveCompleted
@@ -169,6 +182,10 @@ public class EnemyWaveManager : MonoBehaviour
             {
                 continue;
             }
+            else if (enemyData.IsBoss == true)
+            {
+                continue;
+            }
 
             dataChoices.Add(enemyData);
             totalChances += enemyData.SpawnChance;
@@ -187,6 +204,26 @@ public class EnemyWaveManager : MonoBehaviour
         }
 
         return null;
+    }
+
+    private EnemyData FindBossData()
+    {
+        foreach(EnemyData enemyData in _enemyDataList)
+        {
+            if(enemyData.IsBoss == true && enemyData.MinimumWave == _waveNumber)
+            {
+                return enemyData;
+            }
+            
+        }
+
+        return null;
+    }
+
+
+    private void HandleEnemySummoned(int p_number)
+    {
+        _ennemyAlive += p_number;
     }
 
     private void UpdateEnemyNumberText()

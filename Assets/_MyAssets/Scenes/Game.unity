@@ -58378,7 +58378,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: _enemyDataList.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: '_spawnPoints.Array.data[0]'
@@ -58411,7 +58411,7 @@ PrefabInstance:
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: '_enemyDataList.Array.data[4]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 97865ec2213aefa48ad55ebb577a2b74, type: 2}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: _difficultyPourcentageAugmentation
       value: 0.15

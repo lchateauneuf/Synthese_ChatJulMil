@@ -110,6 +110,10 @@ public class SummoningEnemy : MonoBehaviour
     /// Déclenché quand le joueur détruit un ennemi, avec ses points.
     /// </summary>
     public static event Action<int> Killed;
+    /// <summary>
+    /// déclencé quand un ennemy est instantié
+    /// </summary>
+    public static event Action<int> EnemySummoned;
 
     private void Awake()
     {
@@ -267,6 +271,8 @@ public class SummoningEnemy : MonoBehaviour
             Vector2 position = new Vector2(gameObject.transform.position.x + Xposition, gameObject.transform.position.y + Yposition);
 
             Instantiate(_summonedEnemyPrefab, position, Quaternion.identity, _enemyContainer);
+
+            EnemySummoned?.Invoke(1);
         }
 
         _currentNumberEnnemy += _numberEnemyIncreaseSummoned;

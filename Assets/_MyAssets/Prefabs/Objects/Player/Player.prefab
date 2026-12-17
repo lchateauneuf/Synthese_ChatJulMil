@@ -617,12 +617,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _moveSpeed: 5
-  _attackDelay: 1
+  _attackDelay: 0.5
   _damage: 1
   _healtBar: {fileID: 8458610357854380170}
   _healthPoints: 20
   _walkingParticle: {fileID: 2583175752484756123}
   _invincibilityShield: {fileID: 6132676369839171476, guid: 0b9bf90538b7630438f82b9018598c3d, type: 3}
+  _damageColor: {r: 1, g: 0, b: 0, a: 1}
+  _damageTime: 0.1
   _data: {fileID: 0}
 --- !u!58 &4405383701021574698
 CircleCollider2D:
