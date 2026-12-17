@@ -180,6 +180,11 @@ public class EnemyWaveManager : MonoBehaviour
             _waveNumberUI.text = $"Vague {_waveNumber}";
             _gameUI.ShowWaveText(_waveNumberUI);
 
+            if (_waveNumber >= 3)
+            {
+                _rainParticle.SetActive(true);
+            }
+
             // La vague est terminée, on peut appeler la méthode OnWaveEnded() du joueur
             if (player != null)
             {

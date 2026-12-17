@@ -16153,7 +16153,7 @@ PrefabInstance:
       objectReference: {fileID: 9059458049581074601, guid: c7836b7481e2ebc4080fd000c1ffdc74, type: 3}
     - target: {fileID: 6076323978996784791, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
       propertyPath: _startingLives
-      value: 1000000000
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 7855662777385723380, guid: b16c89006def06f42949e2b9a9a9929d, type: 3}
       propertyPath: m_Name
