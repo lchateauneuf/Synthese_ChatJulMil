@@ -5153,7 +5153,7 @@ MonoBehaviour:
   _damage: 0.1
   _attackTime: 2
   _life: 1
-  _points: 10
+  _points: 15
   _attackRange: 10
   _walkingParticle: {fileID: 7597838358009940742}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}

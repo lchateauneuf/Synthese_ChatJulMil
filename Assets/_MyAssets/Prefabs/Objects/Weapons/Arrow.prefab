@@ -30,8 +30,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.109392, y: 1.7032387, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1128483256229716827, guid: 532f29c1c6bbb674d8e8c89c8db6a889, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -136,6 +136,9 @@ MonoBehaviour:
   _speed: 3
   _isFollowing: 0
   _reacheObject: {fileID: 8709396578949132825, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
+  _rotationOffset: 90
+  _objectRotation: 1
+  _lifeTime: 10
 --- !u!70 &-3023159761912831183
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

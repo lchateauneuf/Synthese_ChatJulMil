@@ -19,7 +19,7 @@ public class ThrownObject : MonoBehaviour
     [Tooltip("Si vrai, l'objet tourne pour suivre sa direction de déplacement")]
     [SerializeField] private bool _objectRotation = true;
 
-
+    [SerializeField] private float _lifeTime = 10f;
 
 
     private Rigidbody2D _rb;
@@ -35,6 +35,10 @@ public class ThrownObject : MonoBehaviour
         _limitY = Camera.main != null ? Camera.main.orthographicSize + OffScreenMargin : 10f;
     }
 
+    private void Start()
+    {
+        Destroy(gameObject, _lifeTime);
+    }
     /// <summary>
     /// Méthode pour définir l'objet que le projectile doit atteindre. Cela peut être utilisé pour ajuster la cible du projectile en fonction du contexte du jeu.
     /// </summary>

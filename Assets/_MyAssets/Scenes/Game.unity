@@ -58365,6 +58365,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 734575874}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
+      propertyPath: _EnnemyPerSpawnPoint
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
+      propertyPath: _numberIncreasePerWave
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: _spawnPoints.Array.size
       value: 4
       objectReference: {fileID: 0}
@@ -58406,7 +58414,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1986228005707819707, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: _difficultyPourcentageAugmentation
-      value: 0.25
+      value: 0.15
       objectReference: {fileID: 0}
     - target: {fileID: 2440690322352886500, guid: 8e772e11096f8e04aa5b571e8b78a946, type: 3}
       propertyPath: m_LocalPosition.x

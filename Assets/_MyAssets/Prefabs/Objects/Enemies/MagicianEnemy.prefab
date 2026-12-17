@@ -5036,7 +5036,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   _damage: 0.1
-  _attackTime: 2
+  _attackTime: 4
   _life: 1
   _points: 10
   _attackRange: 10

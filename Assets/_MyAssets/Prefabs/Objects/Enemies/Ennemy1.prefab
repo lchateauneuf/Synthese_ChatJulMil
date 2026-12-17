@@ -240,7 +240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ennemy
   _speed: 3
   _damage: 1
-  _attackTime: 2
+  _attackTime: 3
   _life: 1
   _points: 10
   _walkingParticle: {fileID: 8197416852981122741}
