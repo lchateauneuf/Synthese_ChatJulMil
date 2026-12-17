@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 4369481826668794241}
   - component: {fileID: 3496655223693067018}
   - component: {fileID: 6158704943718517861}
-  - component: {fileID: 3013413520634204305}
   - component: {fileID: 1099839766896063513}
-  - component: {fileID: 1777506744419182364}
-  m_Layer: 0
+  - component: {fileID: 5987834245788419344}
+  m_Layer: 7
   m_Name: SpecialAttackBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,8 +144,27 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!60 &3013413520634204305
-PolygonCollider2D:
+--- !u!114 &1099839766896063513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2689881964703762679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8b78ceb3c2fba24a9f11b2ec5d22742, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThrownObject
+  _speed: 3.5
+  _isFollowing: 0
+  _reacheObject: {fileID: 8709396578949132825, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
+  _rotationOffset: 90
+  _objectRotation: 0
+  _destroyOnHit: 0
+  _lifeTime: 10
+--- !u!61 &5987834245788419344
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -175,11 +193,11 @@ PolygonCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.012875676, y: -0.028510496}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -189,55 +207,5 @@ PolygonCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.27450788, y: -0.07344268}
-      - {x: 0.22069663, y: 0.024139328}
-      - {x: 0.20381132, y: 0.19172132}
-      - {x: 0.099999994, y: 0.35}
-      - {x: 0.06, y: 0.35}
-      - {x: -0.12381127, y: 0.32520452}
-      - {x: -0.2103686, y: 0.16864724}
-      - {x: -0.22999999, y: 0.04}
-      - {x: -0.2717619, y: -0.03860671}
-      - {x: -0.27036858, y: -0.12586066}
-      - {x: -0.29139328, y: -0.12930337}
-      - {x: -0.31, y: -0.22999999}
-      - {x: -0.31, y: -0.39999998}
-      - {x: -0.12, y: -0.39999998}
-      - {x: 0.29, y: -0.38}
-      - {x: 0.29999998, y: -0.35999998}
-      - {x: 0.29999998, y: -0.32}
-      - {x: 0.28, y: -0.19999999}
-  m_UseDelaunayMesh: 1
---- !u!114 &1099839766896063513
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2689881964703762679}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8b78ceb3c2fba24a9f11b2ec5d22742, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThrownObject
-  _speed: 3.5
-  _isFollowing: 0
-  _reacheObject: {fileID: 8709396578949132825, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
-  _rotationOffset: 90
-  _objectRotation: 0
---- !u!114 &1777506744419182364
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2689881964703762679}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30b3f69ef95d27d4cb6c2e891a29fba8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackHitbox
-  _fallBackDamage: 10
-  _hitOncePerSpawn: 1
+  m_Size: {x: 0.439274, y: 0.74297905}
+  m_EdgeRadius: 0
