@@ -23,6 +23,10 @@ public class GameInput : MonoBehaviour
     /// </summary>
     public event Action AttackReleased;
 
+    /// <summary>
+    /// Déclanche lorsque le joueur appuie sur le bouton de mute. Cet événement peut être utilisé pour déclencher des actions liées au mute dans d'autres scripts.
+    /// </summary>
+    public event Action MutePressed;
 
     private PlayerInputActions _playerInputActions;
     
@@ -36,15 +40,15 @@ public class GameInput : MonoBehaviour
     {
         _playerInputActions.Player.Attack.performed += HandleFirePerformed;
         _playerInputActions.Player.Attack.canceled += HandleFireCanceled;
-        //_playerInputActions.Player.Mute.performed += HandleMutePerformed;
+        _playerInputActions.Player.Mute.performed += HandleMutePerformed;
     }
 
     private void OnDisable()
     {
         _playerInputActions.Player.Attack.performed -= HandleFirePerformed;
         _playerInputActions.Player.Attack.canceled -= HandleFireCanceled;
-        //_playerInputActions.Player.Mute.performed -= HandleMutePerformed;
-    }
+        _playerInputActions.Player.Mute.performed -= HandleMutePerformed;
+    }   
 
 
     private void OnDestroy()
@@ -75,8 +79,8 @@ public class GameInput : MonoBehaviour
         AttackReleased?.Invoke();
     }
 
-    //private void HandleMutePerformed(InputAction.CallbackContext context)
-    //{
-    //    MutePressed?.Invoke();
-    //}
+    private void HandleMutePerformed(InputAction.CallbackContext context)
+    {
+        MutePressed?.Invoke();
+    }
 }

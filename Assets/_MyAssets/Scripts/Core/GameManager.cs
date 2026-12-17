@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioClip _playerSpawnSound;
 
 
-
+    private GameInput _gameInput;
     private EnemyWaveManager _enemyWaveManager;
     private Player _currentPlayer;
     private bool _isWaitingForRespawn;
