@@ -44,11 +44,11 @@ public class EndMenuUI : MonoBehaviour
     [Tooltip("Son joué lors d'un clic sur un bouton")]
     [SerializeField] private AudioClip _clic;
 
-    private AudioSource _audioSource;
+    private AudioSource _audioSource; //AudioSource
 
     private void Awake()
     {
-        _audioSource = GetComponent<AudioSource>();
+        _audioSource = GetComponent<AudioSource>(); //On va chercher l'audioSource
     }
 
     private void Start()
@@ -58,12 +58,12 @@ public class EndMenuUI : MonoBehaviour
 
         _scoreText.text = $"Vague {wave}\nScore {score}";
 
-        if (score > 0 && HighScoreStore.Qualifies(score))
+        if (score > 0 && HighScoreStore.Qualifies(score)) // Si le joueur fais partie des highscores on ouvre le panneau d'entrée des noms
         {
             ShowPanel(_nameEntryPanel, _nameEntryFirstSelected);
             StartCoroutine(NameEntryTimeoutRoutine());
         }
-        else
+        else // Sinon on affiche directement les résultats
         {
             ShowResults();
         }
@@ -146,28 +146,31 @@ public class EndMenuUI : MonoBehaviour
         }
     }
 
+    //Affichage des différents panneaux
     private void ShowPanel(GameObject panel, GameObject firstSelected)
     {
         if (_resultsPanel.activeSelf == false) 
         {
-            _audioSource.PlayOneShot(_clic);
+            _audioSource.PlayOneShot(_clic); // Si le panneau n'est pas actif on fait joueur le son de clic quand il s'ouvre
         }
         _resultsPanel.SetActive(panel == _resultsPanel);
         _nameEntryPanel.SetActive(panel == _nameEntryPanel);
         _resetPanel.SetActive(panel == _resetPanel);
-        EventSystem.current.SetSelectedGameObject(firstSelected);
+        EventSystem.current.SetSelectedGameObject(firstSelected); // First Selected
     }
 
+    // Coroutine du chnagement de scène
     private IEnumerator ClicAndLoadScene(int sceneIndex)
     {
-        _audioSource.PlayOneShot(_clic);
+        _audioSource.PlayOneShot(_clic); // On fait jouer le son de clic avec de changer la scène
         yield return new WaitForSeconds(0.3f);
-        SceneManager.LoadScene(sceneIndex);
+        SceneManager.LoadScene(sceneIndex); // On change la scène
     }
 
+    // Coroutine appellée quand le joueur quitte le jeu
     private IEnumerator ClicAndQuitGame()
     {
-        _audioSource.PlayOneShot(_clic);
+        _audioSource.PlayOneShot(_clic); // On fait jouer le son de clic avant de quitter
         yield return new WaitForSeconds(0.3f);
 
         // Quitte le jeu ou arrête le mode Play dans l'éditeur

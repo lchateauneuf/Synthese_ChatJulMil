@@ -5,11 +5,16 @@ using System;
 
 public class GameUI : MonoBehaviour
 {
-
+    [Header("Paramètres")]
+    [Tooltip("Son de la nouvelle vague")]
     [SerializeField] AudioClip _newWaveSound;
+    [Tooltip("Texte de game over")]
     [SerializeField] GameObject _gameOverText;
+    [Tooltip("Panneau de mort")]
     [SerializeField] GameObject _DeathPanel;
+    [Tooltip("Texte de décompte avant l'apparition")]
     [SerializeField] TMP_Text _countDownText;
+    [Tooltip("Texte du score")]
     [SerializeField] private TMP_Text _scoreText;
 
     private Coroutine _fadeOutCoroutine;
@@ -21,12 +26,12 @@ public class GameUI : MonoBehaviour
 
     private void Awake()
     {
-        _audioSource = GetComponent<AudioSource>();
+        _audioSource = GetComponent<AudioSource>(); // On va chercher l'audioSource
     }
 
     private void Update()
     {
-        UpdatePoints();
+        UpdatePoints(); // On update les points à chaque frame
     }
 
     /// <summary>
@@ -35,19 +40,20 @@ public class GameUI : MonoBehaviour
     /// <param name="p_waveText">Le texte TMP à afficher et à faire disparaître progressivement.</param>
     public void ShowWaveText(TMP_Text p_waveText)
     {
-        if (p_waveText == null)
+        if (p_waveText == null) // Sécurité
         {
-            Debug.LogError("Le wave text est null.");
             return;
         }
 
         // Jouer le son de nouvelle vague
         _audioSource.PlayOneShot(_newWaveSound);
 
+        // On affiche le texte
         Color color = p_waveText.color;
         color.a = 1f;
         p_waveText.color = color;
 
+        //On fait jouer la dégradation du texte
         if (_fadeOutCoroutine != null)
         {
             StopCoroutine(_fadeOutCoroutine);
@@ -70,7 +76,7 @@ public class GameUI : MonoBehaviour
     {
         float elapsedTime = 0f;
         Color color = p_waveText.color;
-        while (elapsedTime < fadeDuration)
+        while (elapsedTime < fadeDuration) // Le texte disparait au fur et à mesure de la durée
         {
             elapsedTime += Time.deltaTime;
             color.a = Mathf.Lerp(1f, 0f, elapsedTime / fadeDuration);
@@ -78,6 +84,7 @@ public class GameUI : MonoBehaviour
             yield return null;
         }
 
+        //Le texte disparait
         color.a = 0f;
         p_waveText.color = color;
         _fadeOutCoroutine = null;
@@ -85,9 +92,9 @@ public class GameUI : MonoBehaviour
 
     public IEnumerator DeathCountdown()
     {
-        _DeathPanel.gameObject.SetActive(true);
+        _DeathPanel.gameObject.SetActive(true); //Panneau de mort affiché
         
-
+        // Countdown avant la réapparition du joueur
         for (int i = _countDownStartTime; i > 0; i--)
         {
             _countDownText.text = $"{i.ToString()} sec";
@@ -99,13 +106,13 @@ public class GameUI : MonoBehaviour
 
        yield return new WaitForSeconds(0.2f);
 
-        _DeathPanel.gameObject.SetActive(false);
+        _DeathPanel.gameObject.SetActive(false); // On désactive le panneau
     }
 
     private void UpdatePoints()
     {
-        int score = GameResults.FinalScore;
+        int score = GameResults.FinalScore; // Update le score total
 
-        _scoreText.text = $"{score} points";
+        _scoreText.text = $"{score} points"; // Affiche le score
     }
 }
