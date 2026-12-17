@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class AbilityManager : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class AbilityManager : MonoBehaviour
 
     [SerializeField] private AbilityUI[] _AbilityUIList;
     [SerializeField] private GameObject _abilityPanel;
+    [SerializeField] private GameObject _firstSelectedObject;
 
     [SerializeField] private Transform _player;
     [SerializeField] private GameObject _abilityEffectPrefab;
@@ -53,6 +55,8 @@ public class AbilityManager : MonoBehaviour
     {
         AbilitySelection();
         _abilityPanel.SetActive(true); // Affiche le panneau d'amélioration
+        EventSystem.current.SetSelectedGameObject(_firstSelectedObject);
+
     }
 
     public void SelectedAbility(int p_cardIndex)

@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: _attackTime
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1555749103258356441, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
+      propertyPath: _deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a3f5312842e37a7458185a327b92757f, type: 3}
     - target: {fileID: 4242727337866435608, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
       propertyPath: m_Sprite
       value: 

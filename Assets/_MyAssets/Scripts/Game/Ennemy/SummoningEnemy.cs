@@ -73,7 +73,10 @@ public class SummoningEnemy : MonoBehaviour
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("Sons")]
+    [Tooltip("Son joué lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
+    [Tooltip("Son joué lors de l'attaque de l'ennemi")]
+    [SerializeField] private AudioClip _attackSound;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -215,8 +218,13 @@ public class SummoningEnemy : MonoBehaviour
 
         StartCoroutine(DamageEffect());
 
+        if (_isDead == true)
+        {
+            return;
+        }
         if (_life <= 0)
         {
+            _isDead = true;
             StartCoroutine(HandleDeath());
         }
     }
@@ -239,7 +247,7 @@ public class SummoningEnemy : MonoBehaviour
 
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
-        yield return new WaitForSeconds(1.2f);
+        yield return new WaitForSeconds(1.5f);
         Destroy(gameObject);
         Killed?.Invoke(_points);
     }
@@ -263,6 +271,9 @@ public class SummoningEnemy : MonoBehaviour
         _animator.SetBool(IsAttacking, true);
         yield return new WaitForSeconds(1f);
 
+        // Jouer le son d'attaque et instancier l'ennemi invoqué
+        _audioSource.PlayOneShot(_attackSound);
+
         for (int i = 0; i < _currentNumberEnnemy; i++)
         {
             float Xposition = UnityEngine.Random.Range(-_summonZone, _summonZone);
@@ -270,6 +281,9 @@ public class SummoningEnemy : MonoBehaviour
 
             Vector2 position = new Vector2(gameObject.transform.position.x + Xposition, gameObject.transform.position.y + Yposition);
 
+            
+
+            // Instancier l'ennemi invoqué à la position calculée
             Instantiate(_summonedEnemyPrefab, position, Quaternion.identity, _enemyContainer);
 
             EnemySummoned?.Invoke(1);
