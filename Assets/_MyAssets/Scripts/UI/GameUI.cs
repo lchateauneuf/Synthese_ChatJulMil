@@ -8,14 +8,18 @@ public class GameUI : MonoBehaviour
     [Header("Paramètres")]
     [Tooltip("Son de la nouvelle vague")]
     [SerializeField] AudioClip _newWaveSound;
-    [Tooltip("Texte de game over")]
-    [SerializeField] GameObject _gameOverText;
     [Tooltip("Panneau de mort")]
     [SerializeField] GameObject _DeathPanel;
-    [Tooltip("Texte de décompte avant l'apparition")]
+
+    [Header("Textes")]
+    [Tooltip("Texte de d�compte avant l'apparition")]
     [SerializeField] TMP_Text _countDownText;
     [Tooltip("Texte du score")]
     [SerializeField] private TMP_Text _scoreText;
+    [Tooltip("Texte du temps de jeu")]
+    [SerializeField] private TMP_Text _timeText;
+    [Tooltip("Texte de game over")]
+    [SerializeField] GameObject _gameOverText;
 
     private Coroutine _fadeOutCoroutine;
     private const float fadeDuration = 5.0f; // Durée par défaut, à ajuster selon le besoin
@@ -31,7 +35,14 @@ public class GameUI : MonoBehaviour
 
     private void Update()
     {
-        UpdatePoints(); // On update les points à chaque frame
+        UpdatePoints(); // On update les points � chaque frame
+
+        // Le temps change � chaque image : on le relit � chaque image
+        float elapsed = Time.timeSinceLevelLoad;
+        int minutes = (int)(elapsed / 60f);
+        int seconds = (int)(elapsed % 60f);
+        _timeText.text = $"{minutes:00}:{seconds:00}";
+
     }
 
     /// <summary>

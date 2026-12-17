@@ -15,5 +15,5 @@ MonoBehaviour:
   _enemyName: TowerEnemy
   _enemyPrefab: {fileID: 8758169084041936560, guid: fc99444162e125d43ad8872bf4f9b904, type: 3}
   _minimumWave: 1
-  _spawnChance: 50
+  _spawnChance: 85
   _isBoss: 0

@@ -5035,7 +5035,7 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
-  _damage: 0.1
+  _damage: 2
   _attackTime: 4
   _life: 1
   _points: 10

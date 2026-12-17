@@ -15,5 +15,5 @@ MonoBehaviour:
   _enemyName: ChassingEnemy
   _enemyPrefab: {fileID: 6700778205249976887, guid: 2649d643c9b63eb4e94100860b28abaa, type: 3}
   _minimumWave: 2
-  _spawnChance: 30
+  _spawnChance: 25
   _isBoss: 0
