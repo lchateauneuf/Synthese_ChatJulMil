@@ -184,7 +184,7 @@ MonoBehaviour:
   _obstacleRadius: 0.35
   _obstacleMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 512
   _summonedEnemyPrefab: {fileID: 4131780453615787903, guid: 0e833962a866ec942bbc646ab5d74c17, type: 3}
   _numberEnemySummoned: 2
   _numberEnemyIncreaseSummoned: 1
