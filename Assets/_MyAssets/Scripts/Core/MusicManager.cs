@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System;
 using UnityEngine.InputSystem;
 
@@ -29,7 +29,7 @@ public class MusicManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Nettoie et libère les ressources de l'Input System à la destruction
+        // Nettoie et libÃ¨re les ressources de l'Input System Ã  la destruction
         _globalInputActions.Global.Disable();
         _globalInputActions.Dispose();
     }

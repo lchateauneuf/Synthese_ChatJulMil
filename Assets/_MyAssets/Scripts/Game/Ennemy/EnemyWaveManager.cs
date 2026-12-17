@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using UnityEngine;
 using TMPro;
@@ -21,13 +21,13 @@ public class EnemyWaveManager : MonoBehaviour
     [SerializeField] private float _betweenWaveDelay = 10f;
     [Tooltip("Temps avant l'apparition du premier ennemi")]
     [SerializeField] private float _firstEnemyDelay = 3f;
-    [Tooltip("Délai minimal entre deux ennemis, en secondes")]
+    [Tooltip("DÃ©lai minimal entre deux ennemis, en secondes")]
     [SerializeField] private float _minEnemyDelay = 4f;
-    [Tooltip("Délai maximal entre deux ennemis, en secondes")]
+    [Tooltip("DÃ©lai maximal entre deux ennemis, en secondes")]
     [SerializeField] private float _maxEnemyDelay = 7f;
 
     [Header("UI et Scripts")]
-    [Tooltip("Texte qui affiche le numéro de la vague")]
+    [Tooltip("Texte qui affiche le numÃ©ro de la vague")]
     [SerializeField] private TMP_Text _waveNumberUI;
     [Tooltip("Texte qui affiche le nombre d'ennemi restant")]
     [SerializeField] private TMP_Text _enemyTextUI;
@@ -35,19 +35,19 @@ public class EnemyWaveManager : MonoBehaviour
     [SerializeField] private AbilityManager _abilityManager;
     [Tooltip("assignation du script GameUI")]
     [SerializeField] private GameUI _gameUI;
-    [Tooltip("assignation du système de particule e pluie")]
+    [Tooltip("assignation du systÃ¨me de particule e pluie")]
     [SerializeField] private GameObject _rainParticle;
 
-    [Header("Points et difficulté")]
-    [Tooltip("Points accordés à la complétion d'une vague")]
+    [Header("Points et difficultÃ©")]
+    [Tooltip("Points accordÃ©s Ã  la complÃ©tion d'une vague")]
     [SerializeField] private int _pointPerWave = 500;
-    [Tooltip("Pourcentage d'augmentation de difficulté appliqué après chaque vague")]
+    [Tooltip("Pourcentage d'augmentation de difficultÃ© appliquÃ© aprÃ¨s chaque vague")]
     [SerializeField] private float _difficultyPourcentageAugmentation;
 
     [Header("Ennemis et Boss")]
-    [Tooltip("Liste des données d'ennemis et de boss disponibles")]
+    [Tooltip("Liste des donnÃ©es d'ennemis et de boss disponibles")]
     [SerializeField] private List<EnemyData> _enemyDataList;
-    [Tooltip("Panneaux UI d'annonce affichés lors de l'arrivée d'un boss")]
+    [Tooltip("Panneaux UI d'annonce affichÃ©s lors de l'arrivÃ©e d'un boss")]
     [SerializeField] private GameObject _bossPanelList;
     
 
@@ -57,12 +57,12 @@ public class EnemyWaveManager : MonoBehaviour
     private int _bossNumber = 0;
 
     /// <summary>
-    /// Déclenché lorsqu'une vague est complétée, avec les points accordés et le numéro de la vague.
+    /// DÃ©clenchÃ© lorsqu'une vague est complÃ©tÃ©e, avec les points accordÃ©s et le numÃ©ro de la vague.
     /// </summary>
     public static event Action<int, int> WaveCompleted;
 
     /// <summary>
-    /// Déclenché lorsqu'une vague se termine pour appliquer l'augmentation de difficulté.
+    /// DÃ©clenchÃ© lorsqu'une vague se termine pour appliquer l'augmentation de difficultÃ©.
     /// </summary>
     public static event Action<float> DifficultyChanged;
 
@@ -117,14 +117,14 @@ public class EnemyWaveManager : MonoBehaviour
 
         while (_isSpawning == true)
         {
-            // On récupère le joueur pour lui signaler le début et la fin de la vague (pour l'habilité d'invincibilité)
+            // On rÃ©cupÃ¨re le joueur pour lui signaler le dÃ©but et la fin de la vague (pour l'habilitÃ© d'invincibilitÃ©)
             Player player = FindAnyObjectByType<Player>();
             if (player != null)
             {
-                player.OnWaveStarted(); // On signale au joueur que la vague a commencé
+                player.OnWaveStarted(); // On signale au joueur que la vague a commencÃ©
             }
 
-            // Fait apparaître les vagues d'ennemis réguliers sur chaque point de spawn
+            // Fait apparaÃ®tre les vagues d'ennemis rÃ©guliers sur chaque point de spawn
             for (int i = 0; i < _EnnemyPerSpawnPoint; i++)
             {
                 for (int j = 0; j < _spawnPoints.Length ; j++)
@@ -142,7 +142,7 @@ public class EnemyWaveManager : MonoBehaviour
             }
 
 
-            // Vérifie si un boss est prévu pour cette vague
+            // VÃ©rifie si un boss est prÃ©vu pour cette vague
             EnemyData bossData = FindBossData();
 
             if (bossData != null)
@@ -162,13 +162,13 @@ public class EnemyWaveManager : MonoBehaviour
                 }
             }
 
-            // Attend que tous les ennemis réguliers de la vague soient éliminés
+            // Attend que tous les ennemis rÃ©guliers de la vague soient Ã©liminÃ©s
             while (_ennemyAlive > 0)
             {
                 yield return null;
             }
 
-            // La vague est terminée, on peut déclencher l'événement WaveCompleted
+            // La vague est terminÃ©e, on peut dÃ©clencher l'Ã©vÃ©nement WaveCompleted
             WaveCompleted?.Invoke(_pointPerWave, _waveNumber);
             _abilityManager.ShowAbilityPanel();
             yield return new WaitForSeconds(10);
@@ -185,7 +185,7 @@ public class EnemyWaveManager : MonoBehaviour
                 _rainParticle.SetActive(true);
             }
 
-            // La vague est terminée, on peut appeler la méthode OnWaveEnded() du joueur
+            // La vague est terminÃ©e, on peut appeler la mÃ©thode OnWaveEnded() du joueur
             if (player != null)
             {
                 player.OnWaveEnded();
@@ -197,9 +197,9 @@ public class EnemyWaveManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Décrémente le compteur d'ennemis vivants lorsqu'un ennemi est éliminé.
+    /// DÃ©crÃ©mente le compteur d'ennemis vivants lorsqu'un ennemi est Ã©liminÃ©.
     /// </summary>
-    /// <param name="p_points">Points accordés par l'ennemi éliminé.</param>
+    /// <param name="p_points">Points accordÃ©s par l'ennemi Ã©liminÃ©.</param>
     public void EnnemyDeath(int p_points)
     {
         _ennemyAlive--;
@@ -208,7 +208,7 @@ public class EnemyWaveManager : MonoBehaviour
 
     private void HandleTowerDied()
     {
-        // La boucle de la coroutine s'arrête à son prochain tour
+        // La boucle de la coroutine s'arrÃªte Ã  son prochain tour
         _isSpawning = false;
     }
 
@@ -217,7 +217,7 @@ public class EnemyWaveManager : MonoBehaviour
         List<EnemyData> dataChoices = new List<EnemyData>();
         int totalChances = 0;
 
-        // Filtre les ennemis réguliers éligibles pour la vague actuelle
+        // Filtre les ennemis rÃ©guliers Ã©ligibles pour la vague actuelle
         foreach (EnemyData enemyData in _enemyDataList)
         {
             if(_waveNumber < enemyData.MinimumWave)

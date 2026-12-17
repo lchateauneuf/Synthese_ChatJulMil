@@ -1,22 +1,22 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class AbilityManager : MonoBehaviour
 {
-    [Header("Amélioration disponible")]
-    [Tooltip("Liste des scriptable object proposé au joueur")]
+    [Header("AmÃ©lioration disponible")]
+    [Tooltip("Liste des scriptable object proposÃ© au joueur")]
     [SerializeField] private AbilityData[] _abilities;
     
-    [Header("Menu d'habilités")]
-    [Tooltip("List d'habilités")]
+    [Header("Menu d'habilitÃ©s")]
+    [Tooltip("List d'habilitÃ©s")]
     [SerializeField] private AbilityUI[] _AbilityUIList;
-    [Tooltip("Paneaux des habilité")]
+    [Tooltip("Paneaux des habilitÃ©")]
     [SerializeField] private GameObject _abilityPanel;
-    [Tooltip("Première habilité séléctionner")]
+    [Tooltip("PremiÃ¨re habilitÃ© sÃ©lÃ©ctionner")]
     [SerializeField] private GameObject _firstSelectedObject;
-    [Tooltip("Prefab de l'habilité")]
+    [Tooltip("Prefab de l'habilitÃ©")]
     [SerializeField] private GameObject _abilityEffectPrefab;
 
     [Tooltip("Transform du player")]
@@ -27,15 +27,15 @@ public class AbilityManager : MonoBehaviour
 
     private AudioSource _audioSource;
 
-    // Liste des abilité
+    // Liste des abilitÃ©
     private List<AbilityData> _abilityChoices = new List<AbilityData>();
     private readonly List<AbilityData> _acquiredAbilities = new List<AbilityData>();
 
-    //Liste en lecture seule des capacités acquises par le joueur, accessible depuis d'autres scripts.
+    //Liste en lecture seule des capacitÃ©s acquises par le joueur, accessible depuis d'autres scripts.
     public IReadOnlyList<AbilityData> AcquiredAbilities => _acquiredAbilities;
 
     /// <summary>
-    /// Événement déclenché lorsqu'une capacité est sélectionnée, avec la capacité choisie en paramètre.
+    /// Ã‰vÃ©nement dÃ©clenchÃ© lorsqu'une capacitÃ© est sÃ©lectionnÃ©e, avec la capacitÃ© choisie en paramÃ¨tre.
     /// </summary>
     public static event Action<AbilityData> AbilityChange;
 
@@ -48,7 +48,7 @@ public class AbilityManager : MonoBehaviour
 
 
     /// <summary>
-    /// Méthode pour séléctionner l'habilité
+    /// MÃ©thode pour sÃ©lÃ©ctionner l'habilitÃ©
     /// </summary>
     public void AbilitySelection()
     {
@@ -67,40 +67,40 @@ public class AbilityManager : MonoBehaviour
 
 
     /// <summary>
-    /// Méthode pour montrer la séléction des habilités
+    /// MÃ©thode pour montrer la sÃ©lÃ©ction des habilitÃ©s
     /// </summary>
     public void ShowAbilityPanel()
     {
         AbilitySelection();
-        _abilityPanel.SetActive(true); // Affiche le panneau d'amélioration
+        _abilityPanel.SetActive(true); // Affiche le panneau d'amÃ©lioration
         EventSystem.current.SetSelectedGameObject(_firstSelectedObject);
 
     }
 
     /// <summary>
-    /// Méthode pour selctionner l'habilité
+    /// MÃ©thode pour selctionner l'habilitÃ©
     /// </summary>
-    /// <param name="p_cardIndex">Habilité en question</param>
+    /// <param name="p_cardIndex">HabilitÃ© en question</param>
     public void SelectedAbility(int p_cardIndex)
     {
         
-        AbilityData selectedAbility = _abilityChoices[p_cardIndex]; // Récupère la capacité sélectionnée à partir de la liste des choix
+        AbilityData selectedAbility = _abilityChoices[p_cardIndex]; // RÃ©cupÃ¨re la capacitÃ© sÃ©lectionnÃ©e Ã  partir de la liste des choix
 
-        _acquiredAbilities.Add(selectedAbility); // Ajoute la capacité sélectionnée à la liste des capacités acquises
+        _acquiredAbilities.Add(selectedAbility); // Ajoute la capacitÃ© sÃ©lectionnÃ©e Ã  la liste des capacitÃ©s acquises
 
-        // Déclenche l'événement AbilityChange pour notifier les autres scripts de la sélection de la capacité
+        // DÃ©clenche l'Ã©vÃ©nement AbilityChange pour notifier les autres scripts de la sÃ©lection de la capacitÃ©
         AbilityChange?.Invoke(selectedAbility);
 
-        // Effet sonore d'amélioration
+        // Effet sonore d'amÃ©lioration
         _audioSource.PlayOneShot(_upgradeSound);
 
-        _abilityPanel.SetActive(false); // Masque le panneau d'amélioration après la sélection
+        _abilityPanel.SetActive(false); // Masque le panneau d'amÃ©lioration aprÃ¨s la sÃ©lection
 
-        Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player); // Instancie l'effet visuel d'amélioration à la position du joueur
+        Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player); // Instancie l'effet visuel d'amÃ©lioration Ã  la position du joueur
     }
 
     /// <summary>
-    /// Méthode pour désactiver le paneaux des habilité
+    /// MÃ©thode pour dÃ©sactiver le paneaux des habilitÃ©
     /// </summary>
     public void HideAbilityPanel()
     {
@@ -108,7 +108,7 @@ public class AbilityManager : MonoBehaviour
     }
 
     /// <summary>
-    /// méthode pour mettre a jour les parametre du joueur
+    /// mÃ©thode pour mettre a jour les parametre du joueur
     /// </summary>
     /// <param name="p_player">Transform du player</param>
     public void SetPlayer(Transform p_player)

@@ -1,12 +1,12 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Script GameInput gère les entrées du joueur et déclenche des événements correspondants. Il est exécuté avant tous les autres scripts pour garantir que les entrées sont traitées en premier.
+/// Script GameInput gÃ¨re les entrÃ©es du joueur et dÃ©clenche des Ã©vÃ©nements correspondants. Il est exÃ©cutÃ© avant tous les autres scripts pour garantir que les entrÃ©es sont traitÃ©es en premier.
 /// </summary>
 
-//Le script GameInput s'éxécute avant tous les autres scripts pour s'assurer que les entrées sont traitées en premier.
+//Le script GameInput s'Ã©xÃ©cute avant tous les autres scripts pour s'assurer que les entrÃ©es sont traitÃ©es en premier.
 [DefaultExecutionOrder(-100)]
 public class GameInput : MonoBehaviour
 {
@@ -14,12 +14,12 @@ public class GameInput : MonoBehaviour
     // Events
 
     /// <summary>
-    /// Déclanche lorsque le joueur appuie sur le bouton d'attaque. Cet événement peut être utilisé pour déclencher des actions liées à l'attaque dans d'autres scripts.
+    /// DÃ©clanche lorsque le joueur appuie sur le bouton d'attaque. Cet Ã©vÃ©nement peut Ãªtre utilisÃ© pour dÃ©clencher des actions liÃ©es Ã  l'attaque dans d'autres scripts.
     /// </summary>
     public event Action AttackPressed;
 
     /// <summary>
-    /// Déclanche lorsque le joueur relâche le bouton d'attaque. Cet événement peut être utilisé pour arrêter des actions liées à l'attaque dans d'autres scripts.
+    /// DÃ©clanche lorsque le joueur relÃ¢che le bouton d'attaque. Cet Ã©vÃ©nement peut Ãªtre utilisÃ© pour arrÃªter des actions liÃ©es Ã  l'attaque dans d'autres scripts.
     /// </summary>
     public event Action AttackReleased;
 
@@ -53,22 +53,22 @@ public class GameInput : MonoBehaviour
     }
 
     /// <summary>
-    /// Normalise le vecteur d'entrée du joueur pour obtenir une direction unitaire. 
-    /// Cela permet de s'assurer que la magnitude du vecteur est toujours égale à 1, ce qui est utile pour les calculs de mouvement et de direction.
+    /// Normalise le vecteur d'entrÃ©e du joueur pour obtenir une direction unitaire. 
+    /// Cela permet de s'assurer que la magnitude du vecteur est toujours Ã©gale Ã  1, ce qui est utile pour les calculs de mouvement et de direction.
     /// </summary>
-    /// <returns>Un vecteur 2D normalisé représentant la direction du mouvement du joueur.</returns>
+    /// <returns>Un vecteur 2D normalisÃ© reprÃ©sentant la direction du mouvement du joueur.</returns>
     public Vector2 GetVectorNormalized()
     {
         Vector2 inputVector = _playerInputActions.Player.Move.ReadValue<Vector2>();
         return inputVector.normalized;
     }
 
-    private void HandleFirePerformed(InputAction.CallbackContext context) // CallbackContext est un paramètre qui contient des informations sur l'action d'entrée, comme l'état de l'action et les valeurs associées.
+    private void HandleFirePerformed(InputAction.CallbackContext context) // CallbackContext est un paramÃ¨tre qui contient des informations sur l'action d'entrÃ©e, comme l'Ã©tat de l'action et les valeurs associÃ©es.
     {
         AttackPressed?.Invoke();
     }
 
-    // canceled : le bouton est relâché
+    // canceled : le bouton est relÃ¢chÃ©
     private void HandleFireCanceled(InputAction.CallbackContext context)
     {
         AttackReleased?.Invoke();

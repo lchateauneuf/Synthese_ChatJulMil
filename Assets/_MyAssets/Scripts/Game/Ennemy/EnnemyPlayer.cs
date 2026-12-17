@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEditor.Toolbars;
@@ -22,59 +22,59 @@ public class EnnemyPlayer : MonoBehaviour
 
 
     /// <summary>
-    /// DÈclenchÈ quand un laser du joueur dÈtruit un ennemi, avec ses points.
+    /// D√©clench√© quand un laser du joueur d√©truit un ennemi, avec ses points.
     /// </summary>
     public static event Action<int> Killed;
 
     /// <summary>
-    /// …vÈnement dÈclenchÈ lorsque l'ennemi attaque le joueur. Le paramËtre float reprÈsente les dÈg‚ts infligÈs par l'ennemi.
+    /// √âv√©nement d√©clench√© lorsque l'ennemi attaque le joueur. Le param√®tre float repr√©sente les d√©g√¢ts inflig√©s par l'ennemi.
     /// </summary>
     public static event Action<float> EnnemyIsAttacking;
     
 
 
-    [Header("DÈplacement")]
-    [Tooltip("Vitesse de descente, en unitÈs par seconde")]
+    [Header("D√©placement")]
+    [Tooltip("Vitesse de descente, en unit√©s par seconde")]
     [SerializeField] private float _speed = 3f;
 
 
 
     [Header("Statisiques")]
-    [Tooltip("DÈg‚ts infligÈs au joueur ‡ chaque attaque")]
+    [Tooltip("D√©g√¢ts inflig√©s au joueur √† chaque attaque")]
     [SerializeField] private int _damage = 1;
-    [Tooltip("DÈlai de base entre deux attaques, en secondes")]
+    [Tooltip("D√©lai de base entre deux attaques, en secondes")]
     [SerializeField] private float _attackTime = 1.5f;
     [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
-    [Tooltip("Points accordÈs lorsque l'ennemi est ÈliminÈ")]
+    [Tooltip("Points accord√©s lorsque l'ennemi est √©limin√©")]
     [SerializeField] private int _points = 100;
-    [Tooltip("DonnÈes de configuration associÈes ‡ l'ennemi")]
+    [Tooltip("Donn√©es de configuration associ√©es √† l'ennemi")]
     [SerializeField]private EnemyData _enemyData;
 
     [Header("Effets visuels")]
-    [Tooltip("Particules jouÈes pendant le dÈplacement")]
+    [Tooltip("Particules jou√©es pendant le d√©placement")]
     [SerializeField] private ParticleSystem _walkingParticle;
-    [Tooltip("Effet de particules dÈclenchÈ ‡ la mort de l'ennemi")]
+    [Tooltip("Effet de particules d√©clench√© √† la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
-    [Tooltip("Variations d'Èclaboussures gÈnÈrÈes au sol ‡ la mort")]
+    [Tooltip("Variations d'√©claboussures g√©n√©r√©es au sol √† la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
     [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private UnityEngine.Transform _bloodContainer;
-    [Tooltip("Animation de mort instanciÈe ‡ la destruction")]
+    [Tooltip("Animation de mort instanci√©e √† la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
 
-    [Header("…vitement d'obstacles")]
-    [Tooltip("Distance de dÈtection des obstacles devant l'ennemi")]
+    [Header("√âvitement d'obstacles")]
+    [Tooltip("Distance de d√©tection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
-    [Tooltip("Rayon utilisÈ pour tester la prÈsence d'un obstacle")]
+    [Tooltip("Rayon utilis√© pour tester la pr√©sence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
-    [Tooltip("Couches physiques considÈrÈes comme des obstacles")]
+    [Tooltip("Couches physiques consid√©r√©es comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
 
     [Header("Son")]
-    [Tooltip("Son jouÈ lors de la mort de l'ennemi")]
+    [Tooltip("Son jou√© lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
 
     private Transform _reacheTarget;
@@ -104,7 +104,7 @@ public class EnnemyPlayer : MonoBehaviour
         _enemySpeedManager = FindAnyObjectByType<EnemySpeedManager>();
 
 
-        // Cible le joueur par dÈfaut s'il est prÈsent dans la scËne
+        // Cible le joueur par d√©faut s'il est pr√©sent dans la sc√®ne
         Player player = FindAnyObjectByType<Player>();
         if (player != null)
         {
@@ -133,7 +133,7 @@ public class EnnemyPlayer : MonoBehaviour
             return;
         }
 
-        // Calcule la direction vers la cible en Èvitant les obstacles dÈtectÈs
+        // Calcule la direction vers la cible en √©vitant les obstacles d√©tect√©s
         Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
@@ -201,7 +201,7 @@ public class EnnemyPlayer : MonoBehaviour
         {
             yield return new WaitForSeconds(_currentAttackTime);
 
-            Debug.Log($"Ennemi attaque le joueur ! DÈg‚ts : {_damage}");
+            Debug.Log($"Ennemi attaque le joueur ! D√©g√¢ts : {_damage}");
             EnnemyIsAttacking?.Invoke(_damage);
 
         }
@@ -210,9 +210,9 @@ public class EnnemyPlayer : MonoBehaviour
     }
 
     /// <summary>
-    /// Applique des dÈg‚ts ‡ l'ennemi et dÈclenche sa mort si ses points de vie atteignent zÈro.
+    /// Applique des d√©g√¢ts √† l'ennemi et d√©clenche sa mort si ses points de vie atteignent z√©ro.
     /// </summary>
-    /// <param name="damage">QuantitÈ de dÈg‚ts reÁus.</param>
+    /// <param name="damage">Quantit√© de d√©g√¢ts re√ßus.</param>
     public void TakeDamage(int damage)
     {
         if(_isDead == true)
@@ -222,7 +222,7 @@ public class EnnemyPlayer : MonoBehaviour
         
         _life -= damage;
 
-        Debug.Log($"Ennemi touchÈ ! DÈg‚ts : {damage} | Vie restante : {_life}");
+        Debug.Log($"Ennemi touch√© ! D√©g√¢ts : {damage} | Vie restante : {_life}");
 
         if (_life <= 0)
         {
@@ -257,9 +257,9 @@ public class EnnemyPlayer : MonoBehaviour
     }
 
     /// <summary>
-    /// MÈthode pour dÈfinir la cible de l'ennemi. Cette mÈthode est utilisÈe pour assigner le joueur ou un autre objet comme cible de l'ennemi.
+    /// M√©thode pour d√©finir la cible de l'ennemi. Cette m√©thode est utilis√©e pour assigner le joueur ou un autre objet comme cible de l'ennemi.
     /// </summary>
-    /// <param name="target">La cible ‡ assigner ‡ l'ennemi.</param>
+    /// <param name="target">La cible √† assigner √† l'ennemi.</param>
     public void SetTarget(Transform target)
     {
         _reacheTarget = target;
@@ -271,10 +271,10 @@ public class EnnemyPlayer : MonoBehaviour
         _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
         _attackMultiplier = _enemySpeedManager.AttackMultiplier;
 
-        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficultÈ
+        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficult√©
         _currentAttackTime = _attackTime * _attackMultiplier;
 
-        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficultÈ et du multiplicateur d'aptitude
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficult√© et du multiplicateur d'aptitude
         _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
 
     }

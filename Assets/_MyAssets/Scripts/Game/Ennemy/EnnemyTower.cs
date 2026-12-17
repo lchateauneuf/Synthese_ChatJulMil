@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Collections;
 using UnityEngine;
 using static UnityEngine.RuleTile.TilingRuleOutput;
@@ -19,53 +19,53 @@ public class EnnemyTower : MonoBehaviour
     private const string IsDead = "IsDead";
 
 
-    [Header("DÈplacement")]
-    [Tooltip("Vitesse de descente, en unitÈs par seconde")]
+    [Header("D√©placement")]
+    [Tooltip("Vitesse de descente, en unit√©s par seconde")]
     [SerializeField] private float _speed = 3f;
 
 
 
-    [Header("DÈgats")]
-    [Tooltip("DÈg‚ts infligÈs ‡ la tour ‡ chaque attaque")]
+    [Header("D√©gats")]
+    [Tooltip("D√©g√¢ts inflig√©s √† la tour √† chaque attaque")]
     [SerializeField] private int _damage = 1;
-    [Tooltip("DÈlai de base entre deux attaques, en secondes")]
+    [Tooltip("D√©lai de base entre deux attaques, en secondes")]
     [SerializeField] private float _attackTime = 2f;
     [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
-    [Tooltip("Points accordÈs lorsque l'ennemi est ÈliminÈ")]
+    [Tooltip("Points accord√©s lorsque l'ennemi est √©limin√©")]
     [SerializeField] private int _points = 100;
 
     [Header("Effets visuels")]
-    [Tooltip("Particules jouÈes pendant le dÈplacement")]
+    [Tooltip("Particules jou√©es pendant le d√©placement")]
     [SerializeField] private ParticleSystem _walkingParticle;
-    [Tooltip("Effet de particules dÈclenchÈ ‡ la mort de l'ennemi")]
+    [Tooltip("Effet de particules d√©clench√© √† la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
-    [Tooltip("Variations d'Èclaboussures gÈnÈrÈes au sol ‡ la mort")]
+    [Tooltip("Variations d'√©claboussures g√©n√©r√©es au sol √† la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
     [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private UnityEngine.Transform _bloodContainer;
-    [Tooltip("Animation de mort instanciÈe ‡ la destruction")]
+    [Tooltip("Animation de mort instanci√©e √† la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
-    [Header("…vitement d'obstacles")]
-    [Tooltip("Distance de dÈtection des obstacles devant l'ennemi")]
+    [Header("√âvitement d'obstacles")]
+    [Tooltip("Distance de d√©tection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
-    [Tooltip("Rayon utilisÈ pour tester la prÈsence d'un obstacle")]
+    [Tooltip("Rayon utilis√© pour tester la pr√©sence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
-    [Tooltip("Couches physiques considÈrÈes comme des obstacles")]
+    [Tooltip("Couches physiques consid√©r√©es comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
 
-    [Header("DonnÈes")]
-    [Tooltip("DonnÈes de configuration associÈes ‡ l'ennemi")]
+    [Header("Donn√©es")]
+    [Tooltip("Donn√©es de configuration associ√©es √† l'ennemi")]
     [SerializeField] private EnemyData _enemyData;
 
     [Header("Cible")]
-    [Tooltip("Objet de la tour ciblÈe par l'ennemi")]
+    [Tooltip("Objet de la tour cibl√©e par l'ennemi")]
     [SerializeField] private GameObject _target;
 
     [Header("Sons")]
-    [Tooltip("Son jouÈ lors de la mort de l'ennemi")]
+    [Tooltip("Son jou√© lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
 
     
@@ -91,7 +91,7 @@ public class EnnemyTower : MonoBehaviour
 
 
     /// <summary>
-    /// DÈclenchÈ quand un laser du joueur dÈtruit un ennemi, avec ses points.
+    /// D√©clench√© quand un laser du joueur d√©truit un ennemi, avec ses points.
     /// </summary>
     public static event Action<int> Killed;
 
@@ -164,7 +164,7 @@ public class EnnemyTower : MonoBehaviour
                 _animator.SetBool(AttackingNorth, true);
             }
 
-            // ArrÍte l'ennemi sur la tour et lance la boucle d'attaque
+            // Arr√™te l'ennemi sur la tour et lance la boucle d'attaque
             _asReachedTarget = true;
             _isAttacking = true;
             _rb.linearVelocity = Vector2.zero;
@@ -209,9 +209,9 @@ public class EnnemyTower : MonoBehaviour
     }
 
     /// <summary>
-    /// Applique des dÈg‚ts ‡ l'ennemi et dÈclenche sa mort si ses points de vie atteignent zÈro.
+    /// Applique des d√©g√¢ts √† l'ennemi et d√©clenche sa mort si ses points de vie atteignent z√©ro.
     /// </summary>
-    /// <param name="damage">QuantitÈ de dÈg‚ts reÁus.</param>
+    /// <param name="damage">Quantit√© de d√©g√¢ts re√ßus.</param>
     public void TakeDamage(int damage)
     {
         if(_isDead == true)
@@ -221,7 +221,7 @@ public class EnnemyTower : MonoBehaviour
         
         _life -= damage;
 
-        Debug.Log($"vous avez fait {damage} dÈgats");
+        Debug.Log($"vous avez fait {damage} d√©gats");
 
         if (_life <= 0)
         {
@@ -259,10 +259,10 @@ public class EnnemyTower : MonoBehaviour
         _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
         _attackMultiplier = _enemySpeedManager.AttackMultiplier;
 
-        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficultÈ
+        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficult√©
         _currentAttackTime = _attackTime * _attackMultiplier;
 
-        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficultÈ et du multiplicateur d'aptitude
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficult√© et du multiplicateur d'aptitude
         _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
 
     }

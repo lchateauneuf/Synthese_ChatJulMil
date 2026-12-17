@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,11 +10,11 @@ public class GameManager : MonoBehaviour
 {
     
     [Header("Fin de partie")]
-    [Tooltip("Délai avant l'écran de fin, après la mort du joueur, en secondes")]
+    [Tooltip("DÃ©lai avant l'Ã©cran de fin, aprÃ¨s la mort du joueur, en secondes")]
     [SerializeField] private float _endDelay = 2f;
 
 
-    [Header("Réapparition du joueur")]
+    [Header("RÃ©apparition du joueur")]
     [Tooltip("Prefab du player")]
     [SerializeField] private GameObject _playerPrefab;
     [Tooltip("La position que le player apparait")]
@@ -22,19 +22,19 @@ public class GameManager : MonoBehaviour
     [Tooltip("Temps avant que le player apparait")]
     [SerializeField] private float _reviveTime = 3f;
 
-    [Tooltip("Main camera de la scène")]
+    [Tooltip("Main camera de la scÃ¨ne")]
     [SerializeField] private CinemachineCamera _camera;
 
-    [Header("Gestion des capacités")]
+    [Header("Gestion des capacitÃ©s")]
     [Tooltip("Script de l'AbilityManager.cs")]
     [SerializeField] private AbilityManager _abilityManager;
 
     [Header("Sons")]
-    [Tooltip("Son joué à la fin de la partie")]
+    [Tooltip("Son jouÃ© Ã  la fin de la partie")]
     [SerializeField] private AudioClip _gameOverSound;
-    [Tooltip("Vague réussie")]
+    [Tooltip("Vague rÃ©ussie")]
     [SerializeField] private AudioClip _waveCompletedSound;
-    [Tooltip("Son joué lors de la apparition du joueur")]
+    [Tooltip("Son jouÃ© lors de la apparition du joueur")]
     [SerializeField] private AudioClip _playerSpawnSound;
 
 
@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
   
     private void Awake()
     {
-        // Un gestionnaire par partie : il n'a pas à survivre à sa scène
+        // Un gestionnaire par partie : il n'a pas Ã  survivre Ã  sa scÃ¨ne
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -108,10 +108,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    //Méthode pour mettre a jour le nombre d'ennemies tuer
+    //MÃ©thode pour mettre a jour le nombre d'ennemies tuer
     private void HandleEnemyKilled(int points)
     {
-        // Après la mort du joueur, les lasers encore en vol ne comptent plus
+        // AprÃ¨s la mort du joueur, les lasers encore en vol ne comptent plus
         if (_isGameOver)
         {
             return;
@@ -121,10 +121,10 @@ public class GameManager : MonoBehaviour
         GameResults.Record(_score, _totalWave);
     }
 
-    //Méthode pour gerer si la tour se fait détruire
+    //MÃ©thode pour gerer si la tour se fait dÃ©truire
     private void HandleTowerDied()
     {
-        // si la tour est détruite la partie fini
+        // si la tour est dÃ©truite la partie fini
         _isGameOver = true;
 
         
@@ -133,13 +133,13 @@ public class GameManager : MonoBehaviour
             _gameUI.ShowGameOverText();
         }
 
-        // Utiliser la méthode Record pour enregistrer le score final et la vague finale
+        // Utiliser la mÃ©thode Record pour enregistrer le score final et la vague finale
         GameResults.Record(_score, _totalWave);
 
         // Jouer le son de fin de partie
         _audioSource.PlayOneShot(_gameOverSound);
 
-        // Une classe statique survit au changement de scène
+        // Une classe statique survit au changement de scÃ¨ne
         //GameResults.Record(_score);
         StartCoroutine(LoadEndSceneRoutine());
     }
@@ -160,12 +160,12 @@ public class GameManager : MonoBehaviour
         //ScoreChanged?.Invoke(_score);
 
         GameResults.Record(_score, _totalWave);
-        // Jouer le son de vague réussie
+        // Jouer le son de vague rÃ©ussie
         _audioSource.PlayOneShot(_waveCompletedSound);
     }
 
 
-    // Coroutine pour changer de scène
+    // Coroutine pour changer de scÃ¨ne
     private IEnumerator LoadEndSceneRoutine()
     {
 
@@ -174,38 +174,38 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
-    // méthode pour faire apparaitre le player avec tous ses habiletés et prend la position du joueur pour la renvoyer au ennemies
+    // mÃ©thode pour faire apparaitre le player avec tous ses habiletÃ©s et prend la position du joueur pour la renvoyer au ennemies
     private void SpawnPlayer()
     {
-        // Instancier le joueur à la position de spawn
+        // Instancier le joueur Ã  la position de spawn
         GameObject playerObject = Instantiate(_playerPrefab, _spawnPosition, Quaternion.identity);
         _currentPlayer = playerObject.GetComponent<Player>();
 
-        // S'abonner à l'événement de mort du joueur
+        // S'abonner Ã  l'Ã©vÃ©nement de mort du joueur
         _currentPlayer.PlayerDiedAction += HandlePlayerDeath;
 
-        // Mettre à jour la caméra pour suivre le joueur
+        // Mettre Ã  jour la camÃ©ra pour suivre le joueur
         _camera.Follow = _currentPlayer.transform;
 
-        // Mettre à jour le gestionnaire de capacités pour le joueur actuel
+        // Mettre Ã  jour le gestionnaire de capacitÃ©s pour le joueur actuel
         _abilityManager.SetPlayer(_currentPlayer.transform);
 
-        foreach (AbilityData ability in _abilityManager.AcquiredAbilities) // Appliquer les capacités acquises au joueur
+        foreach (AbilityData ability in _abilityManager.AcquiredAbilities) // Appliquer les capacitÃ©s acquises au joueur
         {
             _currentPlayer.ApplyAbility(ability);
         }
 
-        foreach (ShootingEnnemy enemy in FindObjectsByType<ShootingEnnemy>(FindObjectsSortMode.None)) // Appliquer la cible du joueur à tous les ennemis existants
+        foreach (ShootingEnnemy enemy in FindObjectsByType<ShootingEnnemy>(FindObjectsSortMode.None)) // Appliquer la cible du joueur Ã  tous les ennemis existants
         {
             enemy.SetTarget(_currentPlayer.transform);
         }
 
-        foreach (EnnemyPlayer enemy in FindObjectsByType<EnnemyPlayer>(FindObjectsSortMode.None)) // Appliquer la cible du joueur à tous les ennemis existants
+        foreach (EnnemyPlayer enemy in FindObjectsByType<EnnemyPlayer>(FindObjectsSortMode.None)) // Appliquer la cible du joueur Ã  tous les ennemis existants
         {
             enemy.SetTarget(_currentPlayer.transform);
         }
 
-        foreach (BossEnnemyPlayer enemy in FindObjectsByType<BossEnnemyPlayer>(FindObjectsSortMode.None)) // Appliquer la cible du joueur à toutes les tours ennemies existantes
+        foreach (BossEnnemyPlayer enemy in FindObjectsByType<BossEnnemyPlayer>(FindObjectsSortMode.None)) // Appliquer la cible du joueur Ã  toutes les tours ennemies existantes
         {
             enemy.SetTarget(_currentPlayer.transform);
         }
@@ -216,7 +216,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    //Méthode pour gerer la mort du joueur
+    //MÃ©thode pour gerer la mort du joueur
     private void HandlePlayerDeath(Player player)
     {
         if (_isWaitingForRespawn == true)
@@ -227,13 +227,13 @@ public class GameManager : MonoBehaviour
         _isWaitingForRespawn = true;
 
        
-        StartCoroutine(_gameUI.DeathCountdown()); // commence la coroutine qui fait un décompte de la mort du joueur
+        StartCoroutine(_gameUI.DeathCountdown()); // commence la coroutine qui fait un dÃ©compte de la mort du joueur
 
-        StartCoroutine(RespawnPlayerCoroutine()); // fait réaparaitre le joueur
+        StartCoroutine(RespawnPlayerCoroutine()); // fait rÃ©aparaitre le joueur
 
     }
 
-    // coroutine pour faire réaparaitre le player
+    // coroutine pour faire rÃ©aparaitre le player
     private IEnumerator RespawnPlayerCoroutine()
     {
         

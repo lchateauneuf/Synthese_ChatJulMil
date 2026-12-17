@@ -1,5 +1,5 @@
+﻿using TMPro;
 using UnityEngine;
-using TMPro;
 using UnityEngine.UI;
 
 
@@ -31,7 +31,7 @@ public class HighScoreRowUI : MonoBehaviour
     /// <summary>
     /// Remplit la ligne.
     /// </summary>
-    /// <param name="rank">Rang, � partir de 1.</param>
+    /// <param name="rank">Rang, à partir de 1.</param>
     /// <param name="playerName">Nom du joueur.</param>
     /// <param name="score">Pointage.</param>
     /// <param name="wave">Vague.</param>
@@ -58,7 +58,7 @@ public class HighScoreRowUI : MonoBehaviour
             _background.sprite = _otherPlaceBackground;
         }
         _nameText.text = playerName;
-        _scoreText.text = score.ToString();
-        _waveText.text = wave.ToString();
+        _scoreText.text = $"{score} points";
+        _waveText.text = $"{wave}e vagues";
     }
 }

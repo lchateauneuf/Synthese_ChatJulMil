@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using UnityEngine;
 
@@ -16,66 +16,66 @@ public class SummoningEnemy : MonoBehaviour
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    [Header("Déplacement")]
-    [Tooltip("Vitesse de descente, en unités par seconde")]
+    [Header("DÃ©placement")]
+    [Tooltip("Vitesse de descente, en unitÃ©s par seconde")]
     [SerializeField] private float _speed = 3f;
 
     //-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    [Header("Dégats")]
+    [Header("DÃ©gats")]
     [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
-    [Tooltip("Points accordés lorsque l'ennemi est éliminé")]
+    [Tooltip("Points accordÃ©s lorsque l'ennemi est Ã©liminÃ©")]
     [SerializeField] private int _points = 100;
-    [Tooltip("Couleur appliquée brièvement lorsque l'ennemi subit des dégâts")]
+    [Tooltip("Couleur appliquÃ©e briÃ¨vement lorsque l'ennemi subit des dÃ©gÃ¢ts")]
     [SerializeField] private Color _damageColor = Color.red;
-    [Tooltip("Durée du clignotement de dégâts, en secondes")]
+    [Tooltip("DurÃ©e du clignotement de dÃ©gÃ¢ts, en secondes")]
     [SerializeField] private float _damageTime = 0.1f;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("Effet")]
-    [Tooltip("Particules jouées pendant le déplacement")]
+    [Tooltip("Particules jouÃ©es pendant le dÃ©placement")]
     [SerializeField] private ParticleSystem _walkingParticle;
-    [Tooltip("Effet de particules déclenché à la mort de l'ennemi")]
+    [Tooltip("Effet de particules dÃ©clenchÃ© Ã  la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
-    [Tooltip("Variations d'éclaboussures générées au sol à la mort")]
+    [Tooltip("Variations d'Ã©claboussures gÃ©nÃ©rÃ©es au sol Ã  la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
     [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private UnityEngine.Transform _bloodContainer;
-    [Tooltip("Animation de mort instanciée à la destruction")]
+    [Tooltip("Animation de mort instanciÃ©e Ã  la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
-    [Header("Évitement d'obstacles")]
-    [Tooltip("Distance de détection des obstacles devant l'ennemi")]
+    [Header("Ã‰vitement d'obstacles")]
+    [Tooltip("Distance de dÃ©tection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
-    [Tooltip("Rayon utilisé pour tester la présence d'un obstacle")]
+    [Tooltip("Rayon utilisÃ© pour tester la prÃ©sence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
-    [Tooltip("Couches physiques considérées comme des obstacles")]
+    [Tooltip("Couches physiques considÃ©rÃ©es comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("apparition")]
-    [Tooltip("ennemy se faisant instantié")]
+    [Tooltip("ennemy se faisant instantiÃ©")]
     [SerializeField] private GameObject _summonedEnemyPrefab;
-    [Tooltip("nombre d'ennemi instantié")]
+    [Tooltip("nombre d'ennemi instantiÃ©")]
     [SerializeField] private int _numberEnemySummoned = 2;
-    [Tooltip("nombre d'ennemi instantié suplémentaire")]
+    [Tooltip("nombre d'ennemi instantiÃ© suplÃ©mentaire")]
     [SerializeField] private int _numberEnemyIncreaseSummoned = 1;
     [Tooltip("Temps entre chaque apparition")]
     [SerializeField] private float _summonTime = 3f;
     [Tooltip("zone ou les ennemi peuve apparaitre")]
     [SerializeField] private float _summonZone = 1.5f;
     [SerializeField] private Transform _enemyContainer;
-    [Tooltip("temps arrête pour invoquer")]
+    [Tooltip("temps arrÃªte pour invoquer")]
     [SerializeField] private float _summonDuration = 1f;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    [Header("Données")]
-    [Tooltip("Données de configuration associées à l'ennemi")]
+    [Header("DonnÃ©es")]
+    [Tooltip("DonnÃ©es de configuration associÃ©es Ã  l'ennemi")]
     [SerializeField] private EnemyData _enemyData;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -87,9 +87,9 @@ public class SummoningEnemy : MonoBehaviour
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     [Header("Sons")]
-    [Tooltip("Son joué lors de la mort de l'ennemi")]
+    [Tooltip("Son jouÃ© lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
-    [Tooltip("Son joué lors de l'attaque de l'ennemi")]
+    [Tooltip("Son jouÃ© lors de l'attaque de l'ennemi")]
     [SerializeField] private AudioClip _attackSound;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -124,17 +124,17 @@ public class SummoningEnemy : MonoBehaviour
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Déclenché quand le joueur détruit un ennemi, avec ses points.
+    /// DÃ©clenchÃ© quand le joueur dÃ©truit un ennemi, avec ses points.
     /// </summary>
     public static event Action<int> Killed;
     /// <summary>
-    /// déclencé quand un ennemy est instantié
+    /// dÃ©clencÃ© quand un ennemy est instantiÃ©
     /// </summary>
     public static event Action<int> EnemySummoned;
 
     private void Awake()
     {
-        //référence au différent component nécessaire
+        //rÃ©fÃ©rence au diffÃ©rent component nÃ©cessaire
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
         _collider = GetComponent<Collider2D>();
@@ -144,10 +144,10 @@ public class SummoningEnemy : MonoBehaviour
         _ennemy = GetComponentInChildren<Ennemy>();
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        // définie la vitesse de l'ennemi
+        // dÃ©finie la vitesse de l'ennemi
         RecalculatedSpeed();
 
-        //définition de variable
+        //dÃ©finition de variable
         _nextSummonTime = Time.time + _summonTime;
         _currentNumberEnnemy = _numberEnemySummoned;
         _baseColor = _spriteRenderer.color;
@@ -160,7 +160,7 @@ public class SummoningEnemy : MonoBehaviour
             return;
         }
 
-        // Lance une invocation dès que le délai configuré est atteint
+        // Lance une invocation dÃ¨s que le dÃ©lai configurÃ© est atteint
         if (Time.time >= _nextSummonTime)
         {
             StartCoroutine(SummonEnnemy());
@@ -170,7 +170,7 @@ public class SummoningEnemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // remet la vitesse a 0 et update l'animation en fonction des booléen
+        // remet la vitesse a 0 et update l'animation en fonction des boolÃ©en
 
         if (_isDead == true || _isSummoning == true)
         {
@@ -198,11 +198,11 @@ public class SummoningEnemy : MonoBehaviour
             return;
         }
 
-        // Avance vers la cible en évitant les obstacles sur le chemin
+        // Avance vers la cible en Ã©vitant les obstacles sur le chemin
         Vector2 toTower = ((Vector2)_target.transform.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
-        //déplace l'ennemi
+        //dÃ©place l'ennemi
         _rb.linearVelocity = moveDir * _currentSpeed;
         _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
@@ -211,7 +211,7 @@ public class SummoningEnemy : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
 
-        // regarde si l'ennemi entre en colision avec le joueur ou la tour et l'arrête
+        // regarde si l'ennemi entre en colision avec le joueur ou la tour et l'arrÃªte
         if (collision.TryGetComponent<TowerManager>(out TowerManager tower))
         {
             _asReachedTarget = true;
@@ -224,7 +224,7 @@ public class SummoningEnemy : MonoBehaviour
         }
     }
 
-    // regarde si l'ennemi qui le colider de la tour ou du player et redéfini les boléen a false
+    // regarde si l'ennemi qui le colider de la tour ou du player et redÃ©fini les bolÃ©en a false
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject == _target)
@@ -238,14 +238,14 @@ public class SummoningEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// Applique des dégâts à l'ennemi, déclenche l'effet visuel et lance sa mort si sa vie atteint zéro.
+    /// Applique des dÃ©gÃ¢ts Ã  l'ennemi, dÃ©clenche l'effet visuel et lance sa mort si sa vie atteint zÃ©ro.
     /// </summary>
-    /// <param name="damage">Quantité de dégâts reçus.</param>
+    /// <param name="damage">QuantitÃ© de dÃ©gÃ¢ts reÃ§us.</param>
     public void TakeDamage(int damage)
     {
-        _life -= damage; // réduit la vie de l'ennemi
+        _life -= damage; // rÃ©duit la vie de l'ennemi
 
-        StartCoroutine(DamageEffect()); // applique un effet de dégat
+        StartCoroutine(DamageEffect()); // applique un effet de dÃ©gat
 
         if (_isDead == true)        // s'il est mort on retourne
         {
@@ -263,8 +263,8 @@ public class SummoningEnemy : MonoBehaviour
     {
         yield return new WaitForSeconds(0.4f);
 
-        int number = UnityEngine.Random.Range(0, _bloodSplash.Length);  //donne un echifre aléatoire entre 1 et la longueure de la liste
-        float randomRotation = UnityEngine.Random.Range(0f, 360f);      // donne une rotation aléatoire
+        int number = UnityEngine.Random.Range(0, _bloodSplash.Length);  //donne un echifre alÃ©atoire entre 1 et la longueure de la liste
+        float randomRotation = UnityEngine.Random.Range(0f, 360f);      // donne une rotation alÃ©atoire
         Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);     // le transforme en angle
         
         //instantiation des effets de mort
@@ -276,24 +276,24 @@ public class SummoningEnemy : MonoBehaviour
         _animator.SetBool(IsDead, true);
         _audioSource.PlayOneShot(_deathSound);
 
-        // désactive le mouvement et le collider
+        // dÃ©sactive le mouvement et le collider
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
 
-        // détruit l'objet et le défini comme mort
+        // dÃ©truit l'objet et le dÃ©fini comme mort
         yield return new WaitForSeconds(1.5f);
         Destroy(gameObject);
         Killed?.Invoke(_points);
     }
 
-    // permet de changer la vitesse en fonction des changement de difficulté
+    // permet de changer la vitesse en fonction des changement de difficultÃ©
     private void RecalculatedSpeed()
     {
         _difficultyMultiplier = _enemySpeedManager.DifficultyMultiplier;
         _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
         
 
-        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficulté et du multiplicateur d'aptitude
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficultÃ© et du multiplicateur d'aptitude
         _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
 
     }
@@ -308,24 +308,24 @@ public class SummoningEnemy : MonoBehaviour
         _animator.SetBool(IsAttacking, true);
         yield return new WaitForSeconds(1f);
 
-        // Jouer le son d'attaque et instancier l'ennemi invoqué
+        // Jouer le son d'attaque et instancier l'ennemi invoquÃ©
         _audioSource.PlayOneShot(_attackSound);
 
         for (int i = 0; i < _currentNumberEnnemy; i++)
         {
-            // calcule une position aléatoire ou instanté les ennemi
+            // calcule une position alÃ©atoire ou instantÃ© les ennemi
             float Xposition = UnityEngine.Random.Range(-_summonZone, _summonZone);
             float Yposition = UnityEngine.Random.Range(-_summonZone, _summonZone);
 
-            // définie la position exact
+            // dÃ©finie la position exact
             Vector2 position = new Vector2(gameObject.transform.position.x + Xposition, gameObject.transform.position.y + Yposition);
 
             
 
-            // Instancier l'ennemi invoqué à la position calculée
+            // Instancier l'ennemi invoquÃ© Ã  la position calculÃ©e
             Instantiate(_summonedEnemyPrefab, position, Quaternion.identity, _enemyContainer);
 
-            // dit qu'un ennemy a été ajouter à la scène
+            // dit qu'un ennemy a Ã©tÃ© ajouter Ã  la scÃ¨ne
             EnemySummoned?.Invoke(1);
         }
 

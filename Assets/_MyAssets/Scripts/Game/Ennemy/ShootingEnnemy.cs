@@ -1,4 +1,4 @@
-using NUnit.Framework.Internal;
+Ôªøusing NUnit.Framework.Internal;
 using System;
 using System.Collections;
 using Unity.VisualScripting;
@@ -26,49 +26,49 @@ public class ShootingEnnemy : MonoBehaviour
    
 
     /// <summary>
-    /// DÈclenchÈ quand un laser du joueur dÈtruit un ennemi, avec ses points.
+    /// D√©clench√© quand un laser du joueur d√©truit un ennemi, avec ses points.
     /// </summary>
     public static event Action<int> Killed;
 
 
-    [Header("DonnÈes")]
-    [Tooltip("CaractÈristiques de ce type d'ennemi")]
+    [Header("Donn√©es")]
+    [Tooltip("Caract√©ristiques de ce type d'ennemi")]
     [SerializeField] private ProjectileData _data;
     
-    [Header("DÈplacement")]
-    [Tooltip("Vitesse de dÈplacement de base, en unitÈs par seconde")]
+    [Header("D√©placement")]
+    [Tooltip("Vitesse de d√©placement de base, en unit√©s par seconde")]
     [SerializeField] private float _speed = 3f;
-    [Tooltip("Distance de dÈtection des obstacles devant l'ennemi")]
+    [Tooltip("Distance de d√©tection des obstacles devant l'ennemi")]
     [SerializeField] private float _obstacleCheckDistance = 1.1f;
-    [Tooltip("Rayon utilisÈ pour tester la prÈsence d'un obstacle")]
+    [Tooltip("Rayon utilis√© pour tester la pr√©sence d'un obstacle")]
     [SerializeField] private float _obstacleRadius = 0.35f;
-    [Tooltip("Couches physiques considÈrÈes comme des obstacles")]
+    [Tooltip("Couches physiques consid√©r√©es comme des obstacles")]
     [SerializeField] private LayerMask _obstacleMask;
 
-    [Header("DÈgats")]
-    [Tooltip("DÈg‚ts infligÈs par chaque projectile tirÈ")]
+    [Header("D√©gats")]
+    [Tooltip("D√©g√¢ts inflig√©s par chaque projectile tir√©")]
     [SerializeField] private float _damage = 4f;
-    [Tooltip("DÈlai de base entre deux attaques, en secondes")]
+    [Tooltip("D√©lai de base entre deux attaques, en secondes")]
     [SerializeField] private float _attackTime = 2f;
     [Tooltip("Points de vie initiaux de l'ennemi")]
     [SerializeField] private int _life = 2;
-    [Tooltip("Points accordÈs lorsque l'ennemi est ÈliminÈ")]
+    [Tooltip("Points accord√©s lorsque l'ennemi est √©limin√©")]
     [SerializeField] private int _points = 100;
-    [Tooltip("Distance maximale ‡ laquelle l'ennemi s'arrÍte pour tirer")]
+    [Tooltip("Distance maximale √† laquelle l'ennemi s'arr√™te pour tirer")]
     [SerializeField] private float _attackRange = 6f;
 
     [Header("Particules")]
-    [Tooltip("Particules jouÈes pendant le dÈplacement")]
+    [Tooltip("Particules jou√©es pendant le d√©placement")]
     [SerializeField] private ParticleSystem _walkingParticle;
-    [Tooltip("Effet de particules dÈclenchÈ ‡ la mort de l'ennemi")]
+    [Tooltip("Effet de particules d√©clench√© √† la mort de l'ennemi")]
     [SerializeField] private GameObject _enemyDeathParticle;
-    [Tooltip("Variations d'Èclaboussures gÈnÈrÈes au sol ‡ la mort")]
+    [Tooltip("Variations d'√©claboussures g√©n√©r√©es au sol √† la mort")]
     [SerializeField] private GameObject[] _bloodSplash;
     [Tooltip("Conteneur parent pour les effets au sol")]
     [SerializeField] private Transform _bloodContainer;
 
     [Header("Tir")]
-    [Tooltip("Point de dÈpart des lasers ennemis")]
+    [Tooltip("Point de d√©part des lasers ennemis")]
     [SerializeField] private Transform _firePoint;
 
 
@@ -84,7 +84,7 @@ public class ShootingEnnemy : MonoBehaviour
     [SerializeField] private GameObject _enemyDeathAnim;
 
     [Header("Sons")]
-    [Tooltip("Son jouÈ lors de la mort de l'ennemi")]
+    [Tooltip("Son jou√© lors de la mort de l'ennemi")]
     [SerializeField] private AudioClip _deathSound;
 
 
@@ -127,7 +127,7 @@ public class ShootingEnnemy : MonoBehaviour
 
     private void Start()
     {
-        // RÈcupËre la cible joueur via le GameManager si aucune cible n'a ÈtÈ assignÈe
+        // R√©cup√®re la cible joueur via le GameManager si aucune cible n'a √©t√© assign√©e
         if (_reacheTarget == null)
         {
             GameManager gameManager = FindAnyObjectByType<GameManager>();
@@ -168,14 +168,14 @@ public class ShootingEnnemy : MonoBehaviour
             return;
         }
 
-        // Avance vers la cible en Èvitant les obstacles jusqu'‡ entrer dans la portÈe de tir
+        // Avance vers la cible en √©vitant les obstacles jusqu'√† entrer dans la port√©e de tir
         Vector2 toPlayer = ((Vector2)_reacheTarget.position - _rb.position).normalized;
         _moveDir = _ennemy.GetAvoidanceDirection(toPlayer, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
         _rb.linearVelocity = _moveDir * _currentSpeed;
 
         _ennemy.UpdateMovementAnimator(_moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
-        //Attaque de l'ennemi si le joueur est ‡ proximitÈ
+        //Attaque de l'ennemi si le joueur est √† proximit√©
         float distanceToPlayer = Vector2.Distance(_rb.position, _reacheTarget.position);
 
         if (distanceToPlayer <= _attackRange)
@@ -185,7 +185,7 @@ public class ShootingEnnemy : MonoBehaviour
 
             if (!_isNearPlayer)
             {
-                // L'ennemi est proche du joueur et commence ‡ attaquer
+                // L'ennemi est proche du joueur et commence √† attaquer
                 _isNearPlayer = true;
                 _rb.linearVelocity = Vector2.zero;
                 _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
@@ -225,14 +225,14 @@ public class ShootingEnnemy : MonoBehaviour
     {
         while (_isNearPlayer == true)
         {
-            // Attend le cooldown si on vient de re-rentrer trop tÙt
+            // Attend le cooldown si on vient de re-rentrer trop t√¥t
             float remainingCooldown = _nextFireTime - Time.time;
             if (remainingCooldown > 0f)
             {
                 yield return new WaitForSeconds(remainingCooldown);
             }
 
-            // VÈrifie si le joueur est toujours ‡ proximitÈ avant d'attaquer
+            // V√©rifie si le joueur est toujours √† proximit√© avant d'attaquer
             if (!_isNearPlayer)
             {
                 break;
@@ -240,12 +240,12 @@ public class ShootingEnnemy : MonoBehaviour
 
             _nextFireTime = Time.time + _attackTime;
 
-            // DÈclenche l'ÈvÈnement d'attaque avec les dÈg‚ts infligÈs
+            // D√©clenche l'√©v√©nement d'attaque avec les d√©g√¢ts inflig√©s
             AttackAnimation();
 
-            yield return new WaitForSeconds(0.5f); // Attendre un court instant pour que l'animation se dÈclenche avant de tirer
+            yield return new WaitForSeconds(0.5f); // Attendre un court instant pour que l'animation se d√©clenche avant de tirer
 
-            // DÈclenche l'ÈvÈnement d'attaque avec les dÈg‚ts infligÈs
+            // D√©clenche l'√©v√©nement d'attaque avec les d√©g√¢ts inflig√©s
             ThrownObject thrownObject = Instantiate(_data.Projectile, _firePoint.position, Quaternion.identity);
             thrownObject.SetReacheObject(_reacheTarget);
             thrownObject.SetDamage(_damage);
@@ -268,7 +268,7 @@ public class ShootingEnnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// MÈthode pour infliger des dÈg‚ts ‡ l'ennemi. Si la vie de l'ennemi tombe ‡ zÈro ou en dessous, il dÈclenche la coroutine HandleDeath pour gÈrer la mort de l'ennemi.
+    /// M√©thode pour infliger des d√©g√¢ts √† l'ennemi. Si la vie de l'ennemi tombe √† z√©ro ou en dessous, il d√©clenche la coroutine HandleDeath pour g√©rer la mort de l'ennemi.
     /// </summary>
     /// <param name="damage"></param>
     public void TakeDamage(int damage)
@@ -283,9 +283,9 @@ public class ShootingEnnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// MÈthode pour dÈfinir la cible de l'ennemi. Cette mÈthode est utilisÈe pour assigner le joueur ou un autre objet comme cible de l'ennemi.
+    /// M√©thode pour d√©finir la cible de l'ennemi. Cette m√©thode est utilis√©e pour assigner le joueur ou un autre objet comme cible de l'ennemi.
     /// </summary>
-    /// <param name="target">La cible ‡ assigner ‡ l'ennemi.</param>
+    /// <param name="target">La cible √† assigner √† l'ennemi.</param>
     public void SetTarget(Transform target)
     {
         _reacheTarget = target;
@@ -379,10 +379,10 @@ public class ShootingEnnemy : MonoBehaviour
         _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
         _attackMultiplier = _enemySpeedManager.AttackMultiplier;
 
-        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficultÈ
+        // Recalculer le temps d'attaque actuel en fonction du temps d'attaque de base et du multiplicateur de difficult√©
         _currentAttackTime = _attackTime * _attackMultiplier;
 
-        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficultÈ et du multiplicateur d'aptitude
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficult√© et du multiplicateur d'aptitude
         _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
 
     }

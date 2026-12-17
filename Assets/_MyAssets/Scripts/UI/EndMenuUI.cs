@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,12 +6,12 @@ using UnityEngine.SceneManagement;
 
 public class EndMenuUI : MonoBehaviour
 {
-    // Index des scènes dans la Scene List
+    // Index des scÃ¨nes dans la Scene List
     private const int MainMenuSceneIndex = 0;
     private const int GameSceneIndex = 1;
 
     [Header("Panneaux")]
-    [Tooltip("Panneau des résultats, avec le tableau des meilleurs pointages")]
+    [Tooltip("Panneau des rÃ©sultats, avec le tableau des meilleurs pointages")]
     [SerializeField] private GameObject _resultsPanel;
     [Tooltip("Panneau de saisie du nom, pour un nouveau meilleur pointage")]
     [SerializeField] private GameObject _nameEntryPanel;
@@ -25,23 +25,23 @@ public class EndMenuUI : MonoBehaviour
     [SerializeField] private HighScoreTableUI _highScoreTable;
 
     [Header("Saisie du nom")]
-    [Tooltip("Délai, en secondes, avant que la saisie du nom se ferme d'elle-même")]
+    [Tooltip("DÃ©lai, en secondes, avant que la saisie du nom se ferme d'elle-mÃªme")]
     [SerializeField] private float _nameEntryTimeout = 60f;
 
     [Header("Navigation")]
-    [Tooltip("Bouton sélectionné à l'affichage des résultats")]
+    [Tooltip("Bouton sÃ©lectionnÃ© Ã  l'affichage des rÃ©sultats")]
     [SerializeField] private GameObject _resultsFirstSelected;
-    [Tooltip("Bouton sélectionné à l'affichage de la saisie du nom")]
+    [Tooltip("Bouton sÃ©lectionnÃ© Ã  l'affichage de la saisie du nom")]
     [SerializeField] private GameObject _nameEntryFirstSelected;
-    [Tooltip("Bouton sélectionné à l'affichage de la saisie du mot de passe")]
+    [Tooltip("Bouton sÃ©lectionnÃ© Ã  l'affichage de la saisie du mot de passe")]
     [SerializeField] private GameObject _resetFirstSelected;
 
-    [Header("Réinitialisation")]
+    [Header("RÃ©initialisation")]
     [Tooltip("Mot de passe qui efface les meilleurs vagues, en majuscules")]
     [SerializeField] private string _resetPassword = "CHAJUMIL";
 
     [Header("Sons")]
-    [Tooltip("Son joué lors d'un clic sur un bouton")]
+    [Tooltip("Son jouÃ© lors d'un clic sur un bouton")]
     [SerializeField] private AudioClip _clic;
 
     private AudioSource _audioSource; //AudioSource
@@ -58,19 +58,19 @@ public class EndMenuUI : MonoBehaviour
 
         _scoreText.text = $"Vague {wave}\nScore {score}";
 
-        if (score > 0 && HighScoreStore.Qualifies(score)) // Si le joueur fais partie des highscores on ouvre le panneau d'entrée des noms
+        if (score > 0 && HighScoreStore.Qualifies(score)) // Si le joueur fais partie des highscores on ouvre le panneau d'entrÃ©e des noms
         {
             ShowPanel(_nameEntryPanel, _nameEntryFirstSelected);
             StartCoroutine(NameEntryTimeoutRoutine());
         }
-        else // Sinon on affiche directement les résultats
+        else // Sinon on affiche directement les rÃ©sultats
         {
             ShowResults();
         }
     }
 
     /// <summary>
-    /// Enregistre le pointage de la partie sous le nom saisi, puis affiche les résultats.
+    /// Enregistre le pointage de la partie sous le nom saisi, puis affiche les rÃ©sultats.
     /// </summary>
     /// <param name="playerName">Nom saisi par le joueur.</param>
     public void SaveHighScore(string playerName)
@@ -80,7 +80,7 @@ public class EndMenuUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Affiche le panneau de saisie du mot de passe de réinitialisation.
+    /// Affiche le panneau de saisie du mot de passe de rÃ©initialisation.
     /// </summary>
     public void ShowResetPanel()
     {
@@ -89,7 +89,7 @@ public class EndMenuUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Efface les meilleurs pointages si le mot de passe est le bon, puis affiche les résultats.
+    /// Efface les meilleurs pointages si le mot de passe est le bon, puis affiche les rÃ©sultats.
     /// </summary>
     /// <param name="password">Mot de passe saisi.</param>
     public void TryResetHighScores(string password)
@@ -128,7 +128,7 @@ public class EndMenuUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Ferme le jeu, ou arrête le mode Play dans l'éditeur.
+    /// Ferme le jeu, ou arrÃªte le mode Play dans l'Ã©diteur.
     /// </summary>
     public void QuitGame()
     {
@@ -139,14 +139,14 @@ public class EndMenuUI : MonoBehaviour
     {
         yield return new WaitForSeconds(_nameEntryTimeout);
 
-        // Sur une borne, un joueur peut partir sans écrire son nom : la borne revient aux résultats
+        // Sur une borne, un joueur peut partir sans Ã©crire son nom : la borne revient aux rÃ©sultats
         if (_nameEntryPanel.activeSelf)
         {
             ShowResults();
         }
     }
 
-    //Affichage des différents panneaux
+    //Affichage des diffÃ©rents panneaux
     private void ShowPanel(GameObject panel, GameObject firstSelected)
     {
         if (_resultsPanel.activeSelf == false) 
@@ -159,21 +159,21 @@ public class EndMenuUI : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(firstSelected); // First Selected
     }
 
-    // Coroutine du chnagement de scène
+    // Coroutine du chnagement de scÃ¨ne
     private IEnumerator ClicAndLoadScene(int sceneIndex)
     {
-        _audioSource.PlayOneShot(_clic); // On fait jouer le son de clic avec de changer la scène
+        _audioSource.PlayOneShot(_clic); // On fait jouer le son de clic avec de changer la scÃ¨ne
         yield return new WaitForSeconds(0.3f);
-        SceneManager.LoadScene(sceneIndex); // On change la scène
+        SceneManager.LoadScene(sceneIndex); // On change la scÃ¨ne
     }
 
-    // Coroutine appellée quand le joueur quitte le jeu
+    // Coroutine appellÃ©e quand le joueur quitte le jeu
     private IEnumerator ClicAndQuitGame()
     {
         _audioSource.PlayOneShot(_clic); // On fait jouer le son de clic avant de quitter
         yield return new WaitForSeconds(0.3f);
 
-        // Quitte le jeu ou arrête le mode Play dans l'éditeur
+        // Quitte le jeu ou arrÃªte le mode Play dans l'Ã©diteur
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

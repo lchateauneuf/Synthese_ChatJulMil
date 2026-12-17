@@ -1,21 +1,21 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// Classe de référence pour qu'est-ce que chaque ennemies ont dans leur scripts
+/// Classe de rÃ©fÃ©rence pour qu'est-ce que chaque ennemies ont dans leur scripts
 /// </summary>
 public class Ennemy : MonoBehaviour
 {
 
 
     /// <summary>
-    /// Méthode pour obtenir une direction d'évitement des obstacles. Si la direction souhaitée est libre, elle est renvoyée telle quelle. Sinon, la méthode tente de trouver une direction alternative en testant plusieurs angles autour de la direction souhaitée.
+    /// MÃ©thode pour obtenir une direction d'Ã©vitement des obstacles. Si la direction souhaitÃ©e est libre, elle est renvoyÃ©e telle quelle. Sinon, la mÃ©thode tente de trouver une direction alternative en testant plusieurs angles autour de la direction souhaitÃ©e.
     /// </summary>
-    /// <param name="p_desiredDir">La direction souhaitée.</param>
+    /// <param name="p_desiredDir">La direction souhaitÃ©e.</param>
     /// <param name="_rb">Le Rigidbody2D de l'ennemi.</param>
-    /// <param name="_obstacleRadius">Le rayon utilisé pour vérifier les obstacles.</param>
-    /// <param name="_obstacleCheckDistance">La distance maximale pour vérifier les obstacles.</param>
+    /// <param name="_obstacleRadius">Le rayon utilisÃ© pour vÃ©rifier les obstacles.</param>
+    /// <param name="_obstacleCheckDistance">La distance maximale pour vÃ©rifier les obstacles.</param>
     /// <param name="_obstacleMask">Le LayerMask des obstacles.</param>
-    /// <returns>La direction ajustée pour éviter les obstacles.</returns>
+    /// <returns>La direction ajustÃ©e pour Ã©viter les obstacles.</returns>
 
     public Vector2 GetAvoidanceDirection(Vector2 p_desiredDir, Rigidbody2D _rb, float _obstacleRadius, float _obstacleCheckDistance, LayerMask _obstacleMask)
     {
@@ -42,18 +42,18 @@ public class Ennemy : MonoBehaviour
 
 
     /// <summary>
-    /// Méthode pour mettre à jour l'animation de mouvement de l'ennemi en fonction de la direction de déplacement et de l'état de mouvement. Elle ajuste également les particules de marche en fonction du mouvement.
+    /// MÃ©thode pour mettre Ã  jour l'animation de mouvement de l'ennemi en fonction de la direction de dÃ©placement et de l'Ã©tat de mouvement. Elle ajuste Ã©galement les particules de marche en fonction du mouvement.
     /// </summary>
-    /// <param name="moveDir">La direction de déplacement de l'ennemi.</param>
-    /// <param name="isMoving">Indique si l'ennemi est en train de se déplacer.</param>
+    /// <param name="moveDir">La direction de dÃ©placement de l'ennemi.</param>
+    /// <param name="isMoving">Indique si l'ennemi est en train de se dÃ©placer.</param>
     /// <param name="_animator">L'Animator de l'ennemi.</param>
-    /// <param name="_walkingParticle">Le système de particules de marche de l'ennemi.</param>
-    /// <param name="_lastDirection">La dernière direction de déplacement de l'ennemi.</param>
-    /// <param name="MovingWest">Le nom de l'animation pour se déplacer vers l'ouest.</param>
-    /// <param name="MovingEast">Le nom de l'animation pour se déplacer vers l'est.</param>
-    /// <param name="MovingSouth">Le nom de l'animation pour se déplacer vers le sud.</param>
-    /// <param name="MovingNorth">Le nom de l'animation pour se déplacer vers le nord.</param>
-    /// <param name="_isMoving">Indique si l'ennemi est en train de se déplacer.</param>
+    /// <param name="_walkingParticle">Le systÃ¨me de particules de marche de l'ennemi.</param>
+    /// <param name="_lastDirection">La derniÃ¨re direction de dÃ©placement de l'ennemi.</param>
+    /// <param name="MovingWest">Le nom de l'animation pour se dÃ©placer vers l'ouest.</param>
+    /// <param name="MovingEast">Le nom de l'animation pour se dÃ©placer vers l'est.</param>
+    /// <param name="MovingSouth">Le nom de l'animation pour se dÃ©placer vers le sud.</param>
+    /// <param name="MovingNorth">Le nom de l'animation pour se dÃ©placer vers le nord.</param>
+    /// <param name="_isMoving">Indique si l'ennemi est en train de se dÃ©placer.</param>
     public void UpdateMovementAnimator(Vector2 moveDir, bool isMoving, Animator _animator, ParticleSystem _walkingParticle, string _lastDirection,
         string MovingWest, string MovingEast, string MovingSouth, string MovingNorth, bool _isMoving)
     {

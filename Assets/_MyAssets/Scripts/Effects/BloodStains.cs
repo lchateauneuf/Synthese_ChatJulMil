@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class BloodStains : MonoBehaviour
 {
@@ -7,12 +7,12 @@ public class BloodStains : MonoBehaviour
     [Tooltip("temps pour que la tache disparaisse")]
     [SerializeField] private float _disparitionTime = 2f;
 
-    private SpriteRenderer _spriteRenderer;    // référence au sprite renderer
-    private float _timer;                       // contient le temps en temps réelle
+    private SpriteRenderer _spriteRenderer;    // rÃ©fÃ©rence au sprite renderer
+    private float _timer;                       // contient le temps en temps rÃ©elle
 
     private void Awake()
     {
-        _spriteRenderer = GetComponent<SpriteRenderer>();   //obtient de la référence au sprite renderer
+        _spriteRenderer = GetComponent<SpriteRenderer>();   //obtient de la rÃ©fÃ©rence au sprite renderer
     }
 
     private void Update()
@@ -26,11 +26,11 @@ public class BloodStains : MonoBehaviour
 
         float fadeProgression = (_timer - _timeBeforeDisparition) / _disparitionTime;   // donne une valeur entre 0 et 1 ou 1 est opaque et 0 transparent en fonction du temps
 
-        Color color = _spriteRenderer.color;    // récupère la couleur du sprite renderer
-        color.a = Mathf.Lerp(1f,0f,fadeProgression);    //réduit progressivement l'opacité en fonction de la progression
-        _spriteRenderer.color = color;  //apllique la nouvelle transparence à l'objet
+        Color color = _spriteRenderer.color;    // rÃ©cupÃ¨re la couleur du sprite renderer
+        color.a = Mathf.Lerp(1f,0f,fadeProgression);    //rÃ©duit progressivement l'opacitÃ© en fonction de la progression
+        _spriteRenderer.color = color;  //apllique la nouvelle transparence Ã  l'objet
 
-        if(fadeProgression >= 1f)   // détruit l'objet une fois sa disparition terminé
+        if(fadeProgression >= 1f)   // dÃ©truit l'objet une fois sa disparition terminÃ©
         {
             Destroy(gameObject);
         }

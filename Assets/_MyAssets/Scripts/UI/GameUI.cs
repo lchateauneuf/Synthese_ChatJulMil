@@ -1,24 +1,24 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections;
 using System;
 
 public class GameUI : MonoBehaviour
 {
-    [Header("Paramètres")]
+    [Header("ParamÃ¨tres")]
     [Tooltip("Son de la nouvelle vague")]
     [SerializeField] AudioClip _newWaveSound;
     [Tooltip("Texte de game over")]
     [SerializeField] GameObject _gameOverText;
     [Tooltip("Panneau de mort")]
     [SerializeField] GameObject _DeathPanel;
-    [Tooltip("Texte de décompte avant l'apparition")]
+    [Tooltip("Texte de dÃ©compte avant l'apparition")]
     [SerializeField] TMP_Text _countDownText;
     [Tooltip("Texte du score")]
     [SerializeField] private TMP_Text _scoreText;
 
     private Coroutine _fadeOutCoroutine;
-    private const float fadeDuration = 5.0f; // Durée par défaut, à ajuster selon le besoin
+    private const float fadeDuration = 5.0f; // DurÃ©e par dÃ©faut, Ã  ajuster selon le besoin
     private AudioSource _audioSource;
     private int _countDownStartTime = 3;
     private int _countDownTime = 1;
@@ -31,16 +31,16 @@ public class GameUI : MonoBehaviour
 
     private void Update()
     {
-        UpdatePoints(); // On update les points à chaque frame
+        UpdatePoints(); // On update les points Ã  chaque frame
     }
 
     /// <summary>
-    /// Méthode pour afficher le texte de la vague et lancer la coroutine de fondu.
+    /// MÃ©thode pour afficher le texte de la vague et lancer la coroutine de fondu.
     /// </summary>
-    /// <param name="p_waveText">Le texte TMP à afficher et à faire disparaître progressivement.</param>
+    /// <param name="p_waveText">Le texte TMP Ã  afficher et Ã  faire disparaÃ®tre progressivement.</param>
     public void ShowWaveText(TMP_Text p_waveText)
     {
-        if (p_waveText == null) // Sécurité
+        if (p_waveText == null) // SÃ©curitÃ©
         {
             return;
         }
@@ -53,7 +53,7 @@ public class GameUI : MonoBehaviour
         color.a = 1f;
         p_waveText.color = color;
 
-        //On fait jouer la dégradation du texte
+        //On fait jouer la dÃ©gradation du texte
         if (_fadeOutCoroutine != null)
         {
             StopCoroutine(_fadeOutCoroutine);
@@ -65,7 +65,7 @@ public class GameUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode pour afficher le texte de fin de partie.
+    /// MÃ©thode pour afficher le texte de fin de partie.
     /// </summary>
     public void ShowGameOverText()
     {
@@ -76,7 +76,7 @@ public class GameUI : MonoBehaviour
     {
         float elapsedTime = 0f;
         Color color = p_waveText.color;
-        while (elapsedTime < fadeDuration) // Le texte disparait au fur et à mesure de la durée
+        while (elapsedTime < fadeDuration) // Le texte disparait au fur et Ã  mesure de la durÃ©e
         {
             elapsedTime += Time.deltaTime;
             color.a = Mathf.Lerp(1f, 0f, elapsedTime / fadeDuration);
@@ -92,9 +92,9 @@ public class GameUI : MonoBehaviour
 
     public IEnumerator DeathCountdown()
     {
-        _DeathPanel.gameObject.SetActive(true); //Panneau de mort affiché
+        _DeathPanel.gameObject.SetActive(true); //Panneau de mort affichÃ©
         
-        // Countdown avant la réapparition du joueur
+        // Countdown avant la rÃ©apparition du joueur
         for (int i = _countDownStartTime; i > 0; i--)
         {
             _countDownText.text = $"{i.ToString()} sec";
@@ -106,7 +106,7 @@ public class GameUI : MonoBehaviour
 
        yield return new WaitForSeconds(0.2f);
 
-        _DeathPanel.gameObject.SetActive(false); // On désactive le panneau
+        _DeathPanel.gameObject.SetActive(false); // On dÃ©sactive le panneau
     }
 
     private void UpdatePoints()

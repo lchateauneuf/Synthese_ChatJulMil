@@ -1,22 +1,22 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// Saisie de texte par des boutons de lettres, à la manette, sans clavier.
+/// Saisie de texte par des boutons de lettres, Ã  la manette, sans clavier.
 /// </summary>
 public class LetterEntryUI : MonoBehaviour
 {
     [Header("Saisie")]
     [Tooltip("Texte qui affiche la saisie en cours")]
     [SerializeField] private TMP_Text _displayText;
-    [Tooltip("Nombre maximal de caractères")]
+    [Tooltip("Nombre maximal de caractÃ¨res")]
     [SerializeField] private int _maxLength = 3;
-    [Tooltip("Affiche des astérisques plutôt que les lettres, pour un mot de passe")]
+    [Tooltip("Affiche des astÃ©risques plutÃ´t que les lettres, pour un mot de passe")]
     [SerializeField] private bool _isMasked;
 
     [Header("Validation")]
-    [Tooltip("Méthodes appelées avec la saisie quand le joueur valide")]
+    [Tooltip("MÃ©thodes appelÃ©es avec la saisie quand le joueur valide")]
     [SerializeField] private UnityEvent<string> _submitted;
 
     private string _input = "";
@@ -29,9 +29,9 @@ public class LetterEntryUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Ajoute un caractère à la fin de la saisie, s'il reste de la place.
+    /// Ajoute un caractÃ¨re Ã  la fin de la saisie, s'il reste de la place.
     /// </summary>
-    /// <param name="character">Caractère du bouton enfoncé.</param>
+    /// <param name="character">CaractÃ¨re du bouton enfoncÃ©.</param>
     public void AddCharacter(string character)
     {
         if (_input.Length >= _maxLength)
@@ -44,7 +44,7 @@ public class LetterEntryUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Efface le dernier caractère saisi.
+    /// Efface le dernier caractÃ¨re saisi.
     /// </summary>
     public void RemoveLastCharacter()
     {
@@ -58,11 +58,11 @@ public class LetterEntryUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Valide la saisie et la transmet aux méthodes abonnées.
+    /// Valide la saisie et la transmet aux mÃ©thodes abonnÃ©es.
     /// </summary>
     public void Submit()
     {
-        // Une saisie vide, ou faite seulement d'espaces, n'est pas acceptée
+        // Une saisie vide, ou faite seulement d'espaces, n'est pas acceptÃ©e
         string trimmed = _input.Trim();
         if (trimmed.Length == 0)
         {
@@ -76,7 +76,7 @@ public class LetterEntryUI : MonoBehaviour
     {
         if (_isMasked)
         {
-            // Une étoile par caractère : le mot de passe ne s'affiche pas
+            // Une Ã©toile par caractÃ¨re : le mot de passe ne s'affiche pas
             _displayText.text = new string('*', _input.Length);
         }
         else

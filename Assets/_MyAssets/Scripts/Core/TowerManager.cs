@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -8,17 +8,17 @@ using Unity.Cinemachine;
 public class TowerManager : MonoBehaviour
 {
     [Header("Vies")]
-    [Tooltip("Nombre de vies au dÈbut de la partie")]
+    [Tooltip("Nombre de vies au d√©but de la partie")]
     [SerializeField] private int _startingLives = 3;
 
     [Header("UI et Particules")]
     [Tooltip("Barre de vie de la tour")]
     [SerializeField] private Slider _healtBar;
-    [Tooltip("Tableau de particules de fumÈe pour indiquer les dÈg‚ts")]
+    [Tooltip("Tableau de particules de fum√©e pour indiquer les d√©g√¢ts")]
     [SerializeField] private GameObject[] _smokeParticle;
-    [Tooltip("Explosion de la tour quand elle est dÈtruite")]
+    [Tooltip("Explosion de la tour quand elle est d√©truite")]
     [SerializeField] private GameObject _TowerExplosion;
-    [Tooltip("Particule de soin quand la tour est rÈgÈnÈrÈe")]
+    [Tooltip("Particule de soin quand la tour est r√©g√©n√©r√©e")]
     [SerializeField] private GameObject _healBurst;
 
     private int _lives;
@@ -26,12 +26,12 @@ public class TowerManager : MonoBehaviour
     private CinemachineImpulseSource _impulseSource;
 
     /// <summary>
-    /// DÈclenchÈ quand le nombre de vies change, avec les vies restantes.
+    /// D√©clench√© quand le nombre de vies change, avec les vies restantes.
     /// </summary>
     public static event Action<int> LivesChanged;
 
     /// <summary>
-    /// DÈclancher quand la tour est dÈtruite
+    /// D√©clancher quand la tour est d√©truite
     /// </summary>
     public static event Action Died;
 
@@ -48,7 +48,7 @@ public class TowerManager : MonoBehaviour
     private void Awake()
     {
         _lives = _startingLives;
-        // Divise les vies en quatre paliers pour activer progressivement la fumÈe
+        // Divise les vies en quatre paliers pour activer progressivement la fum√©e
         _smokeIndex = _startingLives/4;
 
         _healtBar.maxValue = _startingLives;
@@ -58,24 +58,24 @@ public class TowerManager : MonoBehaviour
 
     private void Start()
     {
-        // Tous les OnEnable de la scËne ont eu lieu : le HUD est dÈj‡ abonnÈ
+        // Tous les OnEnable de la sc√®ne ont eu lieu : le HUD est d√©j√† abonn√©
         LivesChanged?.Invoke(_lives);
     }
 
     /// <summary>
-    /// Applique des dÈg‚ts ‡ la tour, met ‡ jour l'interface et la fumÈe, puis gËre sa destruction si ses vies tombent ‡ zÈro.
+    /// Applique des d√©g√¢ts √† la tour, met √† jour l'interface et la fum√©e, puis g√®re sa destruction si ses vies tombent √† z√©ro.
     /// </summary>
-    /// <param name="p_damage">QuantitÈ de dÈg‚ts infligÈs ‡ la tour.</param>
+    /// <param name="p_damage">Quantit√© de d√©g√¢ts inflig√©s √† la tour.</param>
     public void TakeDamage(int p_damage)
     {
-        // DÈj‡ dÈtruit : un deuxiËme coup dans le mÍme pas ne compte pas
+        // D√©j√† d√©truit : un deuxi√®me coup dans le m√™me pas ne compte pas
         if (_lives <= 0)
         {
             return;
         }
 
         _lives -= p_damage;
-        // Active les couches de fumÈe selon les seuils de vie restants
+        // Active les couches de fum√©e selon les seuils de vie restants
         if (_lives == 3 *_smokeIndex)
         {
             _smokeParticle[0].SetActive(true);
@@ -90,7 +90,7 @@ public class TowerManager : MonoBehaviour
         }
       
         _healtBar.value = _lives;
-        _impulseSource.GenerateImpulse(); // Fait vibrer la camÈra quand elle prend des dÈgats
+        _impulseSource.GenerateImpulse(); // Fait vibrer la cam√©ra quand elle prend des d√©gats
         LivesChanged?.Invoke(_lives);
 
         if (_lives > 0)
@@ -104,7 +104,7 @@ public class TowerManager : MonoBehaviour
         
     }
 
-    //Si la vie change dans les habilitÈ choisi la tour change son nombre de vie restant
+    //Si la vie change dans les habilit√© choisi la tour change son nombre de vie restant
     private void HandleAbilityChange(AbilityData p_ability)
     {
         if (p_ability.Type == AbilityType.TowerRegen)

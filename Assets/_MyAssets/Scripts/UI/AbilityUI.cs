@@ -1,22 +1,22 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class AbilityUI : MonoBehaviour
 {
-    [Tooltip("Texte du nom de l'habileté")]
+    [Tooltip("Texte du nom de l'habiletÃ©")]
     [SerializeField] private TMP_Text _nameText;
-    [Tooltip("Texte de la description de l'habileté")]
+    [Tooltip("Texte de la description de l'habiletÃ©")]
     [SerializeField] private TMP_Text _descriptionText;
-    [Tooltip("Icône de l'habileté")]
+    [Tooltip("IcÃ´ne de l'habiletÃ©")]
     [SerializeField] private Image _icon;
-    [Tooltip("Bouton de l'habileté")]
+    [Tooltip("Bouton de l'habiletÃ©")]
     [SerializeField] private Button _selectionButton;
 
     /// <summary>
-    /// Méthode qui met à jour le cadre des habiletés
+    /// MÃ©thode qui met Ã  jour le cadre des habiletÃ©s
     /// </summary>
-    /// <param name="abilityData">Données de l'habileté</param>
+    /// <param name="abilityData">DonnÃ©es de l'habiletÃ©</param>
     public void UpdateCardeUI(AbilityData abilityData)
     {
         _nameText.text = abilityData.Name;

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -11,15 +11,15 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private GameObject _mainPanel;
     [Tooltip("Panneaux des instructions")]
     [SerializeField] private GameObject _instructionPanel;
-    [Tooltip("Panneaux des crédit")]
+    [Tooltip("Panneaux des crÃ©dit")]
     [SerializeField] private GameObject _creditPanel;
 
     [Header("Navigation")]
-    [Tooltip("Bouton selectionner à l'affichage du panneaux principal")]
+    [Tooltip("Bouton selectionner Ã  l'affichage du panneaux principal")]
     [SerializeField] private GameObject _mainFirstSelected;
-    [Tooltip("Bouton selectionner à l'affichage du panneaux des instructions")]
+    [Tooltip("Bouton selectionner Ã  l'affichage du panneaux des instructions")]
     [SerializeField] private GameObject _instructionsFirstSelected;
-    [Tooltip("Bouton selectionner à l'affichage du panneaux des crédits")]
+    [Tooltip("Bouton selectionner Ã  l'affichage du panneaux des crÃ©dits")]
     [SerializeField] private GameObject _creditFirstSelected;
 
     [Header("Sons")]
@@ -29,42 +29,42 @@ public class MainMenuUI : MonoBehaviour
 
     private void Awake() 
     {
-        _audioSource = GetComponent<AudioSource>(); // Récupère l'AudioSource attaché à ce GameObject
+        _audioSource = GetComponent<AudioSource>(); // RÃ©cupÃ¨re l'AudioSource attachÃ© Ã  ce GameObject
     }
 
-    private void Start() // Initialise l'affichage du menu et valide que les références requises sont assignées
+    private void Start() // Initialise l'affichage du menu et valide que les rÃ©fÃ©rences requises sont assignÃ©es
     {
         _mainPanel.SetActive(true);
         ShowMainPanel();
 
-        // Vérifie la présence des panneaux UI
+        // VÃ©rifie la prÃ©sence des panneaux UI
         if (_mainPanel == null || _instructionPanel == null || _creditPanel == null)
         {
-            Debug.LogError("Vérifier si les panneaux sont insérer dans le MenuCanvas");
+            Debug.LogError("VÃ©rifier si les panneaux sont insÃ©rer dans le MenuCanvas");
         }
 
-        // Vérifie la présence des boutons sélectionnés par défaut
+        // VÃ©rifie la prÃ©sence des boutons sÃ©lectionnÃ©s par dÃ©faut
         if (_mainFirstSelected == null || _instructionsFirstSelected == null || _creditFirstSelected == null)
         {
-            Debug.LogError("Vérifier si les boutons first selected sont insérer dans le MenuCanvas");
+            Debug.LogError("VÃ©rifier si les boutons first selected sont insÃ©rer dans le MenuCanvas");
         }
     }
 
     /// <summary>
-    /// Lance la partie en jouant le son de clic puis en chargeant la scène suivante.
+    /// Lance la partie en jouant le son de clic puis en chargeant la scÃ¨ne suivante.
     /// </summary>
     public void PlayGame()
     {
-        // Démarre la coroutine pour jouer le son de clic et charger la scène suivante
+        // DÃ©marre la coroutine pour jouer le son de clic et charger la scÃ¨ne suivante
         StartCoroutine(ClicAndLoadScene(SceneManager.GetActiveScene().buildIndex + 1));
     }
 
     /// <summary>
-    /// Affiche le panneau des instructions, masque le menu principal et sélectionne le bouton par défaut.
+    /// Affiche le panneau des instructions, masque le menu principal et sÃ©lectionne le bouton par dÃ©faut.
     /// </summary>
     public void ShowInstruction()
     {
-        // Joue le son, bascule les panneaux et déplace le focus UI
+        // Joue le son, bascule les panneaux et dÃ©place le focus UI
         _audioSource.PlayOneShot(_clic);
         _mainPanel.SetActive(false);
         _instructionPanel.SetActive(true);
@@ -72,11 +72,11 @@ public class MainMenuUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Affiche le panneau des crédits, masque le menu principal et sélectionne le bouton par défaut.
+    /// Affiche le panneau des crÃ©dits, masque le menu principal et sÃ©lectionne le bouton par dÃ©faut.
     /// </summary>
     public void ShowCredit()
     {
-        // Joue le son, bascule les panneaux et déplace le focus UI
+        // Joue le son, bascule les panneaux et dÃ©place le focus UI
         _audioSource.PlayOneShot(_clic);
         _creditPanel.SetActive(true);
         _mainPanel.SetActive(false);
@@ -84,7 +84,7 @@ public class MainMenuUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Déclenche la séquence de fermeture du jeu après un court délai sonore.
+    /// DÃ©clenche la sÃ©quence de fermeture du jeu aprÃ¨s un court dÃ©lai sonore.
     /// </summary>
     public void Quit()
     {
@@ -92,7 +92,7 @@ public class MainMenuUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode qui affiche le panneaux principal et désactive les tous les autres panneaux
+    /// MÃ©thode qui affiche le panneaux principal et dÃ©sactive les tous les autres panneaux
     /// </summary>
     public void ShowMainPanel()
     {
@@ -102,16 +102,16 @@ public class MainMenuUI : MonoBehaviour
             _audioSource.PlayOneShot(_clic);
 
         }
-        // Réactive le menu principal et cache les sous-panneaux
+        // RÃ©active le menu principal et cache les sous-panneaux
         _mainPanel.SetActive(true);
         _instructionPanel.SetActive(false);
         _creditPanel.SetActive(false);
 
-        // Sélectionne le bouton par défaut pour la navigation au clavier ou à la manette
+        // SÃ©lectionne le bouton par dÃ©faut pour la navigation au clavier ou Ã  la manette
         EventSystem.current.SetSelectedGameObject(_mainFirstSelected);
     }
 
-    // Attend la fin du son de clic avant de charger la scène cible
+    // Attend la fin du son de clic avant de charger la scÃ¨ne cible
     private IEnumerator ClicAndLoadScene(int sceneIndex)
     {
         _audioSource.PlayOneShot(_clic);
@@ -119,13 +119,13 @@ public class MainMenuUI : MonoBehaviour
         SceneManager.LoadScene(sceneIndex);
     }
 
-    // Attend la fin du son de clic puis quitte le jeu ou arrête le mode Play
+    // Attend la fin du son de clic puis quitte le jeu ou arrÃªte le mode Play
     private IEnumerator ClicAndQuitGame()
     {
         _audioSource.PlayOneShot(_clic);
         yield return new WaitForSeconds(0.3f);
 
-        // Quitte le jeu ou arrête le mode Play dans l'éditeur
+        // Quitte le jeu ou arrÃªte le mode Play dans l'Ã©diteur
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

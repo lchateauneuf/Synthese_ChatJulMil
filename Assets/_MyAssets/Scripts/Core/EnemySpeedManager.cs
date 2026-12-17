@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class EnemySpeedManager : MonoBehaviour
 {
@@ -8,17 +8,17 @@ public class EnemySpeedManager : MonoBehaviour
     private float _abilityMultiplier = 1.0f;
 
     /// <summary>
-    /// Propriété publique pour accéder au multiplicateur de difficulté
+    /// PropriÃ©tÃ© publique pour accÃ©der au multiplicateur de difficultÃ©
     /// </summary>
 
     public float DifficultyMultiplier => _difficultyMultiplier;
     /// <summary>
-    /// Propriété publique pour accéder au multiplicateur d'aptitude
+    /// PropriÃ©tÃ© publique pour accÃ©der au multiplicateur d'aptitude
     /// </summary>
     public float AbilityMultiplier => _abilityMultiplier;
 
     /// <summary>
-    /// Propriété publique pour accéder au temps d'attaque
+    /// PropriÃ©tÃ© publique pour accÃ©der au temps d'attaque
     /// </summary>
     public float AttackMultiplier => _attackMultiplier;
 
@@ -34,7 +34,7 @@ public class EnemySpeedManager : MonoBehaviour
         EnemyWaveManager.DifficultyChanged -= HandleDifficultyChange;
     }
 
-    //Descend la vitesse de l'ennemie si l'habilité choisi change la vitesse de l'ennemie
+    //Descend la vitesse de l'ennemie si l'habilitÃ© choisi change la vitesse de l'ennemie
     private void OnAbilityChange(AbilityData p_ability)
     {
         switch (p_ability.Type)

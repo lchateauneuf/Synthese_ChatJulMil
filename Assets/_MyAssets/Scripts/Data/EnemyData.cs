@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewEnemyData", menuName = "Gardien/Enemy Data")]
 public class EnemyData : ScriptableObject
@@ -8,7 +8,7 @@ public class EnemyData : ScriptableObject
 
 
     /// <summary>
-    /// Nom de l'ennemi associé à cette donnée.
+    /// Nom de l'ennemi associÃ© Ã  cette donnÃ©e.
     /// </summary>
     public string EnemyName => _enemyName;
 
@@ -16,7 +16,7 @@ public class EnemyData : ScriptableObject
     [SerializeField] private GameObject _enemyPrefab;
 
     /// <summary>
-    /// Prefab de l'ennemi associé à cette donnée.
+    /// Prefab de l'ennemi associÃ© Ã  cette donnÃ©e.
     /// </summary>
     public GameObject EnemyPrefab => _enemyPrefab;
 
@@ -24,7 +24,7 @@ public class EnemyData : ScriptableObject
     [SerializeField] private int _minimumWave;
     
     /// <summary>
-    /// Vague minimale à laquelle cet ennemi peut apparaître.
+    /// Vague minimale Ã  laquelle cet ennemi peut apparaÃ®tre.
     /// </summary>
     public int MinimumWave => _minimumWave;
 

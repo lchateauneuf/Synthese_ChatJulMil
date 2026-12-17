@@ -1,29 +1,29 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 
 public class ThrownObject : MonoBehaviour
 {
-    // Marge au-delà du bord de l'écran avant la destruction, en unités
+    // Marge au-delÃ  du bord de l'Ã©cran avant la destruction, en unitÃ©s
     private const float OffScreenMargin = 1f;
 
-    [Header("Paramètre du projectile")]
-    [Tooltip("Vitesse de l'objet, en unités par seconde")]
+    [Header("ParamÃ¨tre du projectile")]
+    [Tooltip("Vitesse de l'objet, en unitÃ©s par seconde")]
     [SerializeField] private float _speed = 12f;
-    [Tooltip("Projectile à tête chercheuse")]
+    [Tooltip("Projectile Ã  tÃªte chercheuse")]
     [SerializeField] private bool _isFollowing;
     [Tooltip("Direction : vers quoi l'objet se dirige")]
     [SerializeField] private Transform _reacheObject;
-    [Tooltip("Décalage de rotation pour que le projectile pointe vers sa direction de déplacement")]
+    [Tooltip("DÃ©calage de rotation pour que le projectile pointe vers sa direction de dÃ©placement")]
     [SerializeField] private float _rotationOffset = 90f;
-    [Tooltip("Si vrai, l'objet tourne pour suivre sa direction de déplacement")]
+    [Tooltip("Si vrai, l'objet tourne pour suivre sa direction de dÃ©placement")]
     [SerializeField] private bool _objectRotation = true;
-    [Tooltip("Détruit l'objet quand il touche le joueur")]
+    [Tooltip("DÃ©truit l'objet quand il touche le joueur")]
     [SerializeField] private bool _destroyOnHit = true;
     [SerializeField] private float _damage = 1f;
 
-    [Tooltip("Durée de vie maximale du projectile avant destruction automatique, en secondes")]
+    [Tooltip("DurÃ©e de vie maximale du projectile avant destruction automatique, en secondes")]
     [SerializeField] private float _lifeTime = 10f;
 
     private Rigidbody2D _rb;
@@ -34,7 +34,7 @@ public class ThrownObject : MonoBehaviour
 
 
     /// <summary>
-    /// Événement déclenché lorsque l'ennemi attaque le joueur. Le paramètre float représente les dégâts infligés par l'ennemi.
+    /// Ã‰vÃ©nement dÃ©clenchÃ© lorsque l'ennemi attaque le joueur. Le paramÃ¨tre float reprÃ©sente les dÃ©gÃ¢ts infligÃ©s par l'ennemi.
     /// </summary>
     public static event Action<float> EnnemyIsAttacking;
 
@@ -50,7 +50,7 @@ public class ThrownObject : MonoBehaviour
         Destroy(gameObject, _lifeTime);
     }
     /// <summary>
-    /// Méthode pour définir l'objet que le projectile doit atteindre. Cela peut être utilisé pour ajuster la cible du projectile en fonction du contexte du jeu.
+    /// MÃ©thode pour dÃ©finir l'objet que le projectile doit atteindre. Cela peut Ãªtre utilisÃ© pour ajuster la cible du projectile en fonction du contexte du jeu.
     /// </summary>
     /// <param name="target">L'objet que le projectile doit atteindre.</param>
     public void SetReacheObject(Transform target)
@@ -59,7 +59,7 @@ public class ThrownObject : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        // Sorti de l'écran par le haut ou par le bas : il ne touchera plus rien
+        // Sorti de l'Ã©cran par le haut ou par le bas : il ne touchera plus rien
         if (Mathf.Abs(_rb.position.y) > _limitY)
         {
             Destroy(gameObject);
@@ -87,7 +87,7 @@ public class ThrownObject : MonoBehaviour
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
         }
 
-        // N'applique la rotation que si _objectRotation est activé
+        // N'applique la rotation que si _objectRotation est activÃ©
         if (_objectRotation == true)
         {
             RotateProjectile();
@@ -95,9 +95,9 @@ public class ThrownObject : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode pour définir les dégâts de l'objet lancé. Cela peut être utilisé pour ajuster la puissance de l'attaque en fonction du contexte du jeu.
+    /// MÃ©thode pour dÃ©finir les dÃ©gÃ¢ts de l'objet lancÃ©. Cela peut Ãªtre utilisÃ© pour ajuster la puissance de l'attaque en fonction du contexte du jeu.
     /// </summary>
-    /// <param name="damage">Les dégâts à infliger par l'objet lancé.</param>
+    /// <param name="damage">Les dÃ©gÃ¢ts Ã  infliger par l'objet lancÃ©.</param>
     public void SetDamage(float damage)
     {
         _damage = damage;
@@ -113,16 +113,16 @@ public class ThrownObject : MonoBehaviour
 
     }
     /// <summary>
-    /// Ajoute une vitesse à celle du laser, juste après sa création.
+    /// Ajoute une vitesse Ã  celle du laser, juste aprÃ¨s sa crÃ©ation.
     /// </summary>
-    /// <param name="extraSpeed">Vitesse ajoutée, en unités par seconde.</param>
+    /// <param name="extraSpeed">Vitesse ajoutÃ©e, en unitÃ©s par seconde.</param>
     public void AddSpeed(float extraSpeed)
     {
         _speed += extraSpeed;
     }
 
     /// <summary>
-    /// Méthode pour détruire l'objet lancé. Cela peut être utilisé pour retirer le projectile du jeu lorsqu'il atteint sa cible ou sort de l'écran.
+    /// MÃ©thode pour dÃ©truire l'objet lancÃ©. Cela peut Ãªtre utilisÃ© pour retirer le projectile du jeu lorsqu'il atteint sa cible ou sort de l'Ã©cran.
     /// </summary>
     public void DestroyObject()
     {
@@ -139,7 +139,7 @@ public class ThrownObject : MonoBehaviour
         Player player = collision.gameObject.GetComponentInParent<Player>();
         if(player != null)
         {
-            // Empêche ce même projectile de toucher le joueur plusieurs fois
+            // EmpÃªche ce mÃªme projectile de toucher le joueur plusieurs fois
             _hasHitPlayer = true;
 
             EnnemyIsAttacking?.Invoke(_damage);

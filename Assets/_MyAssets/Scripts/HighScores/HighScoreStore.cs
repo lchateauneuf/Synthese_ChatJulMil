@@ -1,15 +1,15 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Conserve les meilleurs pointages sur l'ordinateur, d'une partie et d'un lancement à l'autre.
+/// Conserve les meilleurs pointages sur l'ordinateur, d'une partie et d'un lancement Ã  l'autre.
 /// </summary>
 public static class HighScoreStore
 {
-    // Nombre de pointages conservés dans le tableau
+    // Nombre de pointages conservÃ©s dans le tableau
     private const int MaxEntries = 10;
 
-    // Début des clés des PlayerPrefs : HighScoreName0, HighScoreScore0, HighScoreName1…
+    // DÃ©but des clÃ©s des PlayerPrefs : HighScoreName0, HighScoreScore0, HighScoreName1â€¦
     private const string NameKey = "HighScoreName";
     private const string ScoreKey = "HighScoreScore";
     private const string WaveKey = "HighScoreWave";
@@ -22,7 +22,7 @@ public static class HighScoreStore
         List<HighScoreEntry> entries = new List<HighScoreEntry>();
         for (int i = 0; i < MaxEntries; i++)
         {
-            // Les places se remplissent dans l'ordre : la première vide termine le tableau
+            // Les places se remplissent dans l'ordre : la premiÃ¨re vide termine le tableau
             if (!PlayerPrefs.HasKey(NameKey + i))
             {
                 break;
@@ -38,9 +38,9 @@ public static class HighScoreStore
     }
 
     /// <summary>
-    /// Indique si un pointage mérite une place dans le tableau.
+    /// Indique si un pointage mÃ©rite une place dans le tableau.
     /// </summary>
-    /// <param name="score">Pointage à vérifier.</param>
+    /// <param name="score">Pointage Ã  vÃ©rifier.</param>
     public static bool Qualifies(int score)
     {
         List<HighScoreEntry> entries = Load();
@@ -50,7 +50,7 @@ public static class HighScoreStore
     }
 
     /// <summary>
-    /// Ajoute un pointage au tableau, à sa place, et retire celui qui en sort.
+    /// Ajoute un pointage au tableau, Ã  sa place, et retire celui qui en sort.
     /// </summary>
     /// <param name="name">Nom du joueur.</param>
     /// <param name="score">Pointage obtenu.</param>
@@ -67,7 +67,7 @@ public static class HighScoreStore
 
         entries.Insert(index, new HighScoreEntry(name, score, wave));
 
-        // Le onzième pointage sort du tableau
+        // Le onziÃ¨me pointage sort du tableau
         if (entries.Count > MaxEntries)
         {
             entries.RemoveAt(MaxEntries);

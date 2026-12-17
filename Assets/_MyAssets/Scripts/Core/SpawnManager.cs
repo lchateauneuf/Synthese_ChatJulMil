@@ -1,21 +1,21 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
     //[Header("Ennemis")]
     [Header("Apparition")]
-    [Tooltip("Parent des ennemis créés, pour garder la Hierarchy lisible")]
+    [Tooltip("Parent des ennemis crÃ©Ã©s, pour garder la Hierarchy lisible")]
     [SerializeField] private Transform _enemyContainer;
 
 
-    [Tooltip("Délai avant le premier ennemi, en secondes")]
+    [Tooltip("DÃ©lai avant le premier ennemi, en secondes")]
     [SerializeField] private float _spawnPositionMargin = 5f;
 
     /// <summary>
-    /// Fait apparaître l'ennemi associé aux données fournies.
+    /// Fait apparaÃ®tre l'ennemi associÃ© aux donnÃ©es fournies.
     /// </summary>
-    /// <param name="p_enemyData">Données de l'ennemi contenant son prefab.</param>
+    /// <param name="p_enemyData">DonnÃ©es de l'ennemi contenant son prefab.</param>
     public void SpawnEnemy(EnemyData p_enemyData)
     {
 
@@ -24,9 +24,9 @@ public class SpawnManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Instancie un prefab d'ennemi à une position aléatoire dans la marge définie autour du spawner.
+    /// Instancie un prefab d'ennemi Ã  une position alÃ©atoire dans la marge dÃ©finie autour du spawner.
     /// </summary>
-    /// <param name="p_enemyPrefab">Prefab de l'ennemi à faire apparaître.</param>
+    /// <param name="p_enemyPrefab">Prefab de l'ennemi Ã  faire apparaÃ®tre.</param>
     public void SpawnEnemyPrefab(GameObject p_enemyPrefab)
     {
 

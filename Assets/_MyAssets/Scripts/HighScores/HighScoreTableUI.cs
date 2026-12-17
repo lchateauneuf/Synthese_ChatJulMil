@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -19,11 +19,11 @@ public class HighScoreTableUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Reconstruit le tableau à partir des pointages enregistrés.
+    /// Reconstruit le tableau Ã  partir des pointages enregistrÃ©s.
     /// </summary>
     public void Refresh()
     {
-        // On repart d'un tableau vide ; Destroy n'agit qu'à la fin de l'image
+        // On repart d'un tableau vide ; Destroy n'agit qu'Ã  la fin de l'image
         foreach (Transform child in _leftRowContainer)
         {
             child.gameObject.SetActive(false);
@@ -39,7 +39,7 @@ public class HighScoreTableUI : MonoBehaviour
 
         if (entries.Count == 0)
         {
-            Debug.LogError("Aucun pointage enregistré. Le tableau ne peut pas être affiché.");
+            Debug.LogError("Aucun pointage enregistrÃ©. Le tableau ne peut pas Ãªtre affichÃ©.");
             return;
         }
 

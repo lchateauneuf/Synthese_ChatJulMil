@@ -1,57 +1,57 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewAbilityData", menuName = "Gardien/Ability Data")]
 public class AbilityData : ScriptableObject
 {
     [Header("Informations")]
-    [Tooltip("Nom de l'amélioration")]
+    [Tooltip("Nom de l'amÃ©lioration")]
     [SerializeField] private string _name;
 
     /// <summary>
-    /// Nom de l'amélioration associé à cette donnée.
+    /// Nom de l'amÃ©lioration associÃ© Ã  cette donnÃ©e.
     /// </summary>
     public string Name => _name;
 
 
-    [Tooltip("Description affichée dans le menu de sélection")]
+    [Tooltip("Description affichÃ©e dans le menu de sÃ©lection")]
     [TextArea]
     [SerializeField] private string _description;
 
     /// <summary>
-    /// Description de l'amélioration associé à cette donnée.
+    /// Description de l'amÃ©lioration associÃ© Ã  cette donnÃ©e.
     /// </summary>
     public string Description => _description;
 
 
-    [Tooltip("Icône représentant l'amélioration")]
+    [Tooltip("IcÃ´ne reprÃ©sentant l'amÃ©lioration")]
     [SerializeField] private Sprite _icon;
 
     /// <summary>
-    /// Sprite représentant l'icône de l'amélioration associé à cette donnée.
+    /// Sprite reprÃ©sentant l'icÃ´ne de l'amÃ©lioration associÃ© Ã  cette donnÃ©e.
     /// </summary>
     public Sprite Icon => _icon;
 
      
     [Header("Effet")]
-    [Tooltip("Type d'amélioration")]
+    [Tooltip("Type d'amÃ©lioration")]
     [SerializeField] private AbilityType _abilityType;
     /// <summary>
-    /// Type d'amélioration associé à cette donnée.
+    /// Type d'amÃ©lioration associÃ© Ã  cette donnÃ©e.
     /// </summary>
     public AbilityType Type => _abilityType;
 
 
-    [Tooltip("Valeur de l'amélioration")]
+    [Tooltip("Valeur de l'amÃ©lioration")]
     [SerializeField] private float _value;
     /// <summary>
-    /// Valeur de l'amélioration associé à cette donnée.
+    /// Valeur de l'amÃ©lioration associÃ© Ã  cette donnÃ©e.
     /// </summary>
     public float Value => _value;
 }
 
 
 /// <summary>
-/// Types d'améliorations disponibles.
+/// Types d'amÃ©liorations disponibles.
 /// </summary>
 public enum AbilityType
 {
