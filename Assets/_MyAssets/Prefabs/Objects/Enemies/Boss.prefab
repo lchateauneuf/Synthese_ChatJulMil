@@ -98,7 +98,7 @@ MonoBehaviour:
   _specialAttackPrefab: {fileID: 2689881964703762679, guid: f0666cd52ffe2d64798a67d7002789a1, type: 3}
   _firePoint: {fileID: 4942841621089902347}
   _projectilData: {fileID: 11400000, guid: fd390d16737e942488a8e46b8395b13f, type: 2}
-  _deathSound: {fileID: 0}
+  _deathSound: {fileID: 8300000, guid: de10b06e65ea1fa408f6c3b90ac825ce, type: 3}
   _walkingParticle: {fileID: 7747070034125271285}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
   _bloodSplash:
@@ -109,6 +109,8 @@ MonoBehaviour:
   - {fileID: 6358614131174063304, guid: 790ff49f463d83045871e00c3d4b9f34, type: 3}
   _bloodContainer: {fileID: 0}
   _enemyDeathAnim: {fileID: 3753878002622304159, guid: e7e452df4fa70ee4fb5d09e5fb25bdc8, type: 3}
+  _damageColor: {r: 1, g: 0, b: 0, a: 1}
+  _damageTime: 0.1
   _obstacleCheckDistance: 1.1
   _obstacleRadius: 0.35
   _obstacleMask:

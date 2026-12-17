@@ -341,7 +341,7 @@ public class BossEnnemyPlayer : MonoBehaviour
 
         // Animation et son de mort
         _animator.SetBool(IsDead, true);
-        //_audioSource.PlayOneShot(_deathSound);
+        _audioSource.PlayOneShot(_deathSound);
 
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
