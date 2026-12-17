@@ -34,6 +34,7 @@ public class MainMenuUI : MonoBehaviour
 
     private void Start()
     {
+        _mainPanel.SetActive(true);
         ShowMainPanel();
 
         if (_mainPanel == null || _instructionPanel == null || _creditPanel == null)
@@ -58,6 +59,7 @@ public class MainMenuUI : MonoBehaviour
         _audioSource.PlayOneShot(_clic);
         _mainPanel.SetActive(false);
         _instructionPanel.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(_instructionsFirstSelected);
     }
 
     public void ShowCredit()
@@ -65,6 +67,7 @@ public class MainMenuUI : MonoBehaviour
         _audioSource.PlayOneShot(_clic);
         _creditPanel.SetActive(true);
         _mainPanel.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(_creditFirstSelected);
     }
 
     public void Quit()
