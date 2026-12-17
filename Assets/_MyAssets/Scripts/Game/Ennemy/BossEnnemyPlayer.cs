@@ -89,6 +89,10 @@ public class BossEnnemyPlayer : MonoBehaviour
     [SerializeField] private Transform _bloodContainer;
     [Tooltip("Animation de mort instanciée à la destruction")]
     [SerializeField] private GameObject _enemyDeathAnim;
+    [Tooltip("Couleur appliquée brièvement lorsque l'ennemi subit des dégâts")]
+    [SerializeField] private Color _damageColor = Color.red;
+    [Tooltip("Durée du clignotement de dégâts, en secondes")]
+    [SerializeField] private float _damageTime = 0.1f;
 
 
     [Header("Évitement d'obstacles")]
@@ -106,6 +110,9 @@ public class BossEnnemyPlayer : MonoBehaviour
     private Collider2D _collider;
     private AudioSource _audioSource;
     private Vector2 _moveDir;
+    private Color _baseColor;
+    private SpriteRenderer _spriteRenderer;
+
     private string _lastDirection = "MovingSouth";
 
     private bool _isAttacking = false;
@@ -125,6 +132,7 @@ public class BossEnnemyPlayer : MonoBehaviour
         _collider = GetComponentInChildren<Collider2D>();
         _ennemy = GetComponentInChildren<Ennemy>();
         _audioSource = GetComponentInChildren<AudioSource>();
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         // Récupère automatiquement le joueur dans la scène s'il est présent
         Player player = FindAnyObjectByType<Player>();
@@ -132,6 +140,8 @@ public class BossEnnemyPlayer : MonoBehaviour
         {
             _targetPlayer = player.gameObject;
         }
+
+        _baseColor = _spriteRenderer.color;
     }
 
     private void Update()
@@ -288,6 +298,7 @@ public class BossEnnemyPlayer : MonoBehaviour
         if (_isDead) return;
 
         _life -= damage;
+        StartCoroutine(DamageEffect());
 
         if (_life <= 0)
         {
@@ -368,5 +379,16 @@ public class BossEnnemyPlayer : MonoBehaviour
         _animator.SetBool(SpecialAttackSouth, value && _lastDirection == MovingSouth);
         _animator.SetBool(SpecialAttackEast, value && _lastDirection == MovingEast);
         _animator.SetBool(SpecialAttackWest, value && _lastDirection == MovingWest);
+    }
+
+    private IEnumerator DamageEffect()
+    {
+        yield return new WaitForSeconds(0.2f);
+
+        _spriteRenderer.color = _damageColor;
+
+        yield return new WaitForSeconds(_damageTime);
+
+        _spriteRenderer.color = _baseColor;
     }
 }

@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SummonerIdleSouth
+  m_Name: PoPUpAlert
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,27 +21,27 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -2877831906483030412, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - time: 0.14285715
-      value: {fileID: -6175036222008056015, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - time: 0.2857143
-      value: {fileID: -4196901646713638880, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - time: 0.42857143
-      value: {fileID: -483204097848008177, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - time: 0.5714286
-      value: {fileID: 8117001686592169892, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - time: 0.71428573
-      value: {fileID: -4174880291328783741, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - time: 0.85714287
-      value: {fileID: 3930425233176773011, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
+      value: {fileID: 3886004178305291568, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - time: 0.25
+      value: {fileID: -8992167519648268355, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - time: 0.5
+      value: {fileID: 6427181590882230800, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - time: 0.75
+      value: {fileID: -1439037346817776277, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
     - time: 1
-      value: {fileID: -8560412314494984795, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
+      value: {fileID: 7076344466084560528, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - time: 1.25
+      value: {fileID: -579121815113571953, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - time: 1.5
+      value: {fileID: 3750441611424795756, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - time: 1.75
+      value: {fileID: -1581009409509315768, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
     attribute: m_Sprite
     path: 
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 2
-  m_SampleRate: 7
+  m_SampleRate: 4
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -58,20 +58,20 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -2877831906483030412, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - {fileID: -6175036222008056015, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - {fileID: -4196901646713638880, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - {fileID: -483204097848008177, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - {fileID: 8117001686592169892, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - {fileID: -4174880291328783741, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - {fileID: 3930425233176773011, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
-    - {fileID: -8560412314494984795, guid: dd51c6b9027b92b409669fefd40e85ee, type: 3}
+    - {fileID: 3886004178305291568, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - {fileID: -8992167519648268355, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - {fileID: 6427181590882230800, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - {fileID: -1439037346817776277, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - {fileID: 7076344466084560528, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - {fileID: -579121815113571953, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - {fileID: 3750441611424795756, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
+    - {fileID: -1581009409509315768, guid: 078e7441ff6cd1a41ba3f80020889721, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.1428572
+    m_StopTime: 2
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

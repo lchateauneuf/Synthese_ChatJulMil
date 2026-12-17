@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4942841621089902347}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 4991017571214417124}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.127, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,7 +44,8 @@ GameObject:
   - component: {fileID: -8322292744061139319}
   - component: {fileID: -8045105652280700880}
   - component: {fileID: 6983737124316320849}
-  m_Layer: 0
+  - component: {fileID: 8903173111074509738}
+  m_Layer: 10
   m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,15 +87,17 @@ MonoBehaviour:
   _damage: 5
   _attackCooldown: 0.8
   _attackRange: 2
-  _life: 10
+  _life: 5
   _points: 250
   _enemyData: {fileID: 11400000, guid: 5db0c6ae70ab91e4aa1b9d5fcf4343d1, type: 2}
   _specialAttackDamage: 10
   _specialAttackRange: 6
   _specialAttackCooldown: 5
   _specialAttackDuration: 2
+  _currentSpeed: 1
   _specialAttackPrefab: {fileID: 2689881964703762679, guid: f0666cd52ffe2d64798a67d7002789a1, type: 3}
   _firePoint: {fileID: 4942841621089902347}
+  _projectilData: {fileID: 11400000, guid: fd390d16737e942488a8e46b8395b13f, type: 2}
   _deathSound: {fileID: 0}
   _walkingParticle: {fileID: 7747070034125271285}
   _enemyDeathParticle: {fileID: 2290866654183357035, guid: bd5c8332a4b9ce14db3787059b537352, type: 3}
@@ -149,7 +152,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &6983737124316320849
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -196,6 +199,103 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.18438616, y: 0.46042472}
   m_EdgeRadius: 0
+--- !u!82 &8903173111074509738
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7621980443521520291}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8213632754583551470
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,7 +307,7 @@ GameObject:
   - component: {fileID: 7391994581519090534}
   - component: {fileID: 6305486719381633702}
   - component: {fileID: 3773655316605581017}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: BossVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -276,7 +376,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7038033662750035300, guid: 0b443ece2f807664b8d61bb72ad7eb22, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -376,7 +476,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7669218992156870030, guid: 93665ea2bd074ad47b5d36a97e747f6f, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

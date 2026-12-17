@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BossEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   _enemyName: ChassingEnemy
-  _enemyPrefab: {fileID: 6700778205249976887, guid: 2649d643c9b63eb4e94100860b28abaa, type: 3}
-  _minimumWave: 10
-  _spawnChance: 30
+  _enemyPrefab: {fileID: 7621980443521520291, guid: 12984e26ad0a6c9419a7bbb98d42a43a, type: 3}
+  _minimumWave: 1
+  _spawnChance: 1
   _isBoss: 1
