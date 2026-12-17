@@ -41,11 +41,13 @@ public class EnemyWaveManager : MonoBehaviour
     [SerializeField] private float _difficultyPourcentageAugmentation;
 
     [SerializeField] private List<EnemyData> _enemyDataList;
+    [SerializeField] private GameObject[] _bossPanelList;
     
 
     private int _waveNumber = 1;
     private int _ennemyAlive = 0;
     private bool _isSpawning = true;
+    private int _bossNumber = 0;
 
 
     public static event Action<int, int> WaveCompleted;
@@ -126,6 +128,10 @@ public class EnemyWaveManager : MonoBehaviour
 
             if (bossData != null)
             {
+
+                StartCoroutine(ShowBossPanel(_bossNumber));
+                _bossNumber++;
+
                 int randomSpawnPoint = UnityEngine.Random.Range(0, _spawnPoints.Length);
 
                 _spawnPoints[randomSpawnPoint].SpawnEnemy(bossData);
@@ -231,4 +237,10 @@ public class EnemyWaveManager : MonoBehaviour
         _enemyTextUI.text = $"{_ennemyAlive} restant";
     }
 
+    private IEnumerator ShowBossPanel(int p_index)
+    {
+        _bossPanelList[p_index].SetActive(true);
+        yield return new WaitForSeconds(2f);
+        _bossPanelList[p_index].SetActive(false);
+    }
 }
