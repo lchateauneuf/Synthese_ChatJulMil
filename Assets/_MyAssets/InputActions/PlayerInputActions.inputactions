@@ -23,15 +23,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "Mute",
-                    "type": "Button",
-                    "id": "96893494-b0ec-48a9-bfae-d5c07003d675",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -177,21 +168,27 @@
                     "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
-                },
+                }
+            ]
+        },
+        {
+            "name": "Global",
+            "id": "c75ee714-f352-4afd-b782-9981cefc74dd",
+            "actions": [
                 {
-                    "name": "",
-                    "id": "63d075ec-53d1-44e6-bb30-8ec0e4155625",
-                    "path": "",
-                    "interactions": "",
+                    "name": "Mute",
+                    "type": "Button",
+                    "id": "541e1820-d761-4201-bb7e-96eb952629cf",
+                    "expectedControlType": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Mute",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
                 {
                     "name": "",
-                    "id": "3c1786e1-cc76-4290-a4cd-dc1dc8266a59",
+                    "id": "08245636-f16a-4c5b-a520-8b30b7199724",
                     "path": "<Keyboard>/m",
                     "interactions": "",
                     "processors": "",
@@ -202,7 +199,7 @@
                 },
                 {
                     "name": "",
-                    "id": "fdec6231-24d0-4f6c-a437-4caa934df4dd",
+                    "id": "c0ca616d-1e72-40ad-9e22-9ddc865c7493",
                     "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",

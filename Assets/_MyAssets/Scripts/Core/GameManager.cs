@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
     private bool _isWaitingForRespawn;
     private int _score;
     private bool _isGameOver;
-    private int _totalWave;
+    private int _totalWave = 1;
     private AudioSource _audioSource;
     [SerializeField] private GameUI _gameUI;
     

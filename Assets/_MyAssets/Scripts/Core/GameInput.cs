@@ -40,14 +40,12 @@ public class GameInput : MonoBehaviour
     {
         _playerInputActions.Player.Attack.performed += HandleFirePerformed;
         _playerInputActions.Player.Attack.canceled += HandleFireCanceled;
-        _playerInputActions.Player.Mute.performed += HandleMutePerformed;
     }
 
     private void OnDisable()
     {
         _playerInputActions.Player.Attack.performed -= HandleFirePerformed;
         _playerInputActions.Player.Attack.canceled -= HandleFireCanceled;
-        _playerInputActions.Player.Mute.performed -= HandleMutePerformed;
     }   
 
 
@@ -77,10 +75,5 @@ public class GameInput : MonoBehaviour
     private void HandleFireCanceled(InputAction.CallbackContext context)
     {
         AttackReleased?.Invoke();
-    }
-
-    private void HandleMutePerformed(InputAction.CallbackContext context)
-    {
-        MutePressed?.Invoke();
     }
 }
