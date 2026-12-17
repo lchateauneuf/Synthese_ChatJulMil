@@ -1497,8 +1497,9 @@ MonoBehaviour:
     le Gardien, tes habilet\xE9s ou la r\xE9sistance de la tour. Adapte tes choix
     \xE0 la menace du moment pour tenir bon face aux vagues les plus dures.\n\n\n<b>Contr\xF4les
     \u2014 Clavier</b>\n\nD\xE9placement : WASD ou Fl\xE8ches directionnelles\nAttaquer
-    : Espace (Spacebar)\n\n<b>Contr\xF4les \u2014 Manette</b>\n\nD\xE9placement :
-    Stick gauche\nAttaquer : Bouton du bas / Sud (A sur Xbox / Croix sur PlayStation)"
+    : Espace (Spacebar)\nSourdine : M\n\n<b>Contr\xF4les \u2014 Manette</b>\n\nD\xE9placement
+    : Stick gauche\nAttaquer : Bouton du bas / Sud (A sur Xbox / Croix sur PlayStation)\nSourdine
+    : Start"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a71edefc01906e0488c945fa31c1328d, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 335ea44af561f534aa83b5555526921b, type: 2}
