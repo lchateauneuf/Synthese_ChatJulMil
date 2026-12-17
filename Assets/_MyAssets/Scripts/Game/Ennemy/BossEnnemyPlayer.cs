@@ -22,8 +22,6 @@ public class BossEnnemyPlayer : MonoBehaviour
     private const string IsDead = "IsDead";
 
 
-
-
     /// <summary>
     /// Déclenché quand un laser du joueur détruit un ennemi, avec ses points.
     /// </summary>
@@ -211,7 +209,7 @@ public class BossEnnemyPlayer : MonoBehaviour
             spikeRotation = Quaternion.Euler(0f, 0f, angle);
         }
 
-        ThrownObject thrownObject = Instantiate(_projectilData.Projectile, _firePoint.position, spikeRotation);
+        ThrownObject thrownObject = Instantiate(_projectilData.Projectile, _firePoint.position, Quaternion.identity);
         thrownObject.SetReacheObject(_targetPlayer.transform);
         thrownObject.SetDamage(_specialAttackDamage);
         thrownObject.AddSpeed(_currentSpeed);

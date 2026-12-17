@@ -16,15 +16,6 @@ public class SpecialAttackHitbox : MonoBehaviour
         _damage = _fallBackDamage;
     }
 
-    /// <summary>
-    /// Méthode pour définir les dégâts de l'attaque spéciale. Cela permet de personnaliser les dégâts infligés par l'attaque en fonction des besoins du jeu.
-    /// </summary>
-    /// <param name="damage">Les dégâts à infliger par l'attaque spéciale.</param>
-    public void SetDamage(float damage)
-    {
-        _damage = damage;
-    }
-
     public void DestroySelf()
     {
         Destroy(gameObject);

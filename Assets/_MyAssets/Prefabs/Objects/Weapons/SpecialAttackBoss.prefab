@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6158704943718517861}
   - component: {fileID: 3013413520634204305}
   - component: {fileID: 1099839766896063513}
+  - component: {fileID: 1777506744419182364}
   m_Layer: 0
   m_Name: SpecialAttackBoss
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -221,7 +222,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8b78ceb3c2fba24a9f11b2ec5d22742, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrownObject
-  _speed: 5
+  _speed: 3.5
   _isFollowing: 0
   _reacheObject: {fileID: 8709396578949132825, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
   _rotationOffset: 90
+  _objectRotation: 0
+--- !u!114 &1777506744419182364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2689881964703762679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30b3f69ef95d27d4cb6c2e891a29fba8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackHitbox
+  _fallBackDamage: 10
+  _hitOncePerSpawn: 1

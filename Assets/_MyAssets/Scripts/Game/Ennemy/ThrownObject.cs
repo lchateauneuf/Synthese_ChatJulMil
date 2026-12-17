@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Rigidbody2D))]
 
@@ -17,6 +16,9 @@ public class ThrownObject : MonoBehaviour
     [SerializeField] private Transform _reacheObject;
     [Tooltip("Décalage de rotation pour que le projectile pointe vers sa direction de déplacement")]
     [SerializeField] private float _rotationOffset = 90f;
+    [Tooltip("Si vrai, l'objet tourne pour suivre sa direction de déplacement")]
+    [SerializeField] private bool _objectRotation = true;
+
 
 
 
@@ -49,21 +51,30 @@ public class ThrownObject : MonoBehaviour
             Destroy(gameObject);
         }
 
-        if (_isFollowing == true && _reacheObject != null)
+        if (_reacheObject == null)
+        {
+            return;
+        }
+
+        // [CHANGÉ] Calcule la trajectoire une seule fois (suivi continu ou tir unique)
+        if (_isFollowing == true)
         {
             _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
             _rb.linearVelocity = _direction * _speed;
-            RotateProjectile();
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
         }
-
-        if (_isFollowing == false && _hasThrown == false && _reacheObject != null)
+        else if (_hasThrown == false)
         {
             _hasThrown = true;
             _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
             _rb.linearVelocity = _direction * _speed;
-            RotateProjectile();
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
+        }
+
+        // [CHANGÉ] N'applique la rotation que si _objectRotation est activé
+        if (_objectRotation == true)
+        {
+            RotateProjectile();
         }
     }
 

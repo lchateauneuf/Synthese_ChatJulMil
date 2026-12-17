@@ -56,7 +56,7 @@ public class EndMenuUI : MonoBehaviour
         int score = GameResults.FinalScore;
         int wave = GameResults.FinalWave;
 
-        _scoreText.text = $"Vague : {wave}\nScore : {score}";
+        _scoreText.text = $"Vague {wave}\nScore {score}";
 
         if (score > 0 && HighScoreStore.Qualifies(score))
         {
