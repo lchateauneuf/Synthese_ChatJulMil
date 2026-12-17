@@ -379,6 +379,38 @@ public class Player : MonoBehaviour
                 _nextAttackTime = Time.time + _attackDelay;
             }
         }
+        
+        if (collision.TryGetComponent<SummoningEnemy>(out SummoningEnemy summoningEnnemy))
+        {
+
+            Vector2 enemyPosition = summoningEnnemy.transform.position;
+            Vector2 playerPostion = transform.position;
+
+            _ennemyIsInFront = false;
+
+            if (_lastMoveDirection == Vector2.up)
+            {
+                _ennemyIsInFront = enemyPosition.y > playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.down)
+            {
+                _ennemyIsInFront = enemyPosition.y < playerPostion.y;
+            }
+            else if (_lastMoveDirection == Vector2.left)
+            {
+                _ennemyIsInFront = enemyPosition.x < playerPostion.x;
+            }
+            else if (_lastMoveDirection == Vector2.right)
+            {
+                _ennemyIsInFront = enemyPosition.x > playerPostion.x;
+            }
+
+            if (_ennemyIsInFront == true)
+            {
+                summoningEnnemy.TakeDamage(_damage);
+                _nextAttackTime = Time.time + _attackDelay;
+            }
+        }
 
         if (collision.TryGetComponent<ShootingEnnemy>(out ShootingEnnemy shootingEnnemy))
         {

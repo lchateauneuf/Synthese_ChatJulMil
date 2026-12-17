@@ -1,0 +1,298 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+public class SummoningEnemy : MonoBehaviour
+{
+   
+    private const string MovingWest = "MovingWest";
+    private const string MovingEast = "MovingEast";
+    private const string MovingSouth = "MovingSouth";
+    private const string MovingNorth = "MovingNorth";
+    private const string IsAttacking = "IsAttacking";
+
+    private const string IsDead = "IsDead";
+    private string _lastDirection = "MovingSouth";
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [Header("Déplacement")]
+    [Tooltip("Vitesse de descente, en unités par seconde")]
+    [SerializeField] private float _speed = 3f;
+
+    //-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [Header("Dégats")]
+    [SerializeField] private int _life = 2;
+    [SerializeField] private int _points = 100;
+    [SerializeField] private Color _damageColor = Color.red;
+    [SerializeField] private float _damageTime = 0.1f;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [Header("Effet")]
+    [SerializeField] private ParticleSystem _walkingParticle;
+    [SerializeField] private GameObject _enemyDeathParticle;
+    [SerializeField] private GameObject[] _bloodSplash;
+    [SerializeField] private UnityEngine.Transform _bloodContainer;
+    [SerializeField] private GameObject _enemyDeathAnim;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [SerializeField] private float _obstacleCheckDistance = 1.1f;
+    [SerializeField] private float _obstacleRadius = 0.35f;
+    [SerializeField] private LayerMask _obstacleMask;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [Header("apparition")]
+    [Tooltip("ennemy se faisant instantié")]
+    [SerializeField] private GameObject _summonedEnemyPrefab;
+    [Tooltip("nombre d'ennemi instantié")]
+    [SerializeField] private int _numberEnemySummoned = 2;
+    [Tooltip("nombre d'ennemi instantié suplémentaire")]
+    [SerializeField] private int _numberEnemyIncreaseSummoned = 1;
+    [Tooltip("Temps entre chaque apparition")]
+    [SerializeField] private float _summonTime = 3f;
+    [Tooltip("zone ou les ennemi peuve apparaitre")]
+    [SerializeField] private float _summonZone = 1.5f;
+    [SerializeField] private Transform _enemyContainer;
+    [Tooltip("temps arrête pour invoquer")]
+    [SerializeField] private float _summonDuration = 1f;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [Header("Données")]
+    [SerializeField] private EnemyData _enemyData;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [Header("Cible")]
+    [SerializeField] private GameObject _target;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    [Header("Sons")]
+    [SerializeField] private AudioClip _deathSound;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    private Ennemy _ennemy;
+    private EnemySpeedManager _enemySpeedManager;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    private Rigidbody2D _rb;
+    private Animator _animator;
+    private Collider2D _collider;
+    private AudioSource _audioSource;
+    private Color _baseColor;
+    private SpriteRenderer _spriteRenderer;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    private bool _asReachedTarget = false;
+    private bool _isTouchingPlayer = false;
+    private bool _isMoving;
+    private bool _isDead = false;
+    private bool _isSummoning = false;
+
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    private float _currentSpeed;
+    private float _difficultyMultiplier;
+    private float _abilityMultiplier;
+    private float _nextSummonTime;
+    private int _currentNumberEnnemy;
+    //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Déclenché quand le joueur détruit un ennemi, avec ses points.
+    /// </summary>
+    public static event Action<int> Killed;
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        _animator = GetComponentInChildren<Animator>();
+        _collider = GetComponent<Collider2D>();
+        _audioSource = GetComponent<AudioSource>();
+        _bloodContainer = GameObject.Find("BloodContainer").transform;
+        _enemySpeedManager = FindAnyObjectByType<EnemySpeedManager>();
+        _ennemy = GetComponentInChildren<Ennemy>();
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        RecalculatedSpeed();
+        _nextSummonTime = Time.time + _summonTime;
+        _currentNumberEnnemy = _numberEnemySummoned;
+        _baseColor = _spriteRenderer.color;
+    }
+
+    private void Update()
+    {
+        if(_isDead == true || _isSummoning == true)
+        {
+            return;
+        }
+
+        if (Time.time >= _nextSummonTime)
+        {
+            StartCoroutine(SummonEnnemy());
+            _nextSummonTime = Time.time + _summonTime;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (_isDead == true || _isSummoning == true)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        if (_asReachedTarget == true)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+            return;
+        }
+
+        if (_isTouchingPlayer == true)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+            return;
+        }
+
+        if (_target == null)
+        {
+            _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+            return;
+        }
+
+        
+        Vector2 toTower = ((Vector2)_target.transform.position - _rb.position).normalized;
+        Vector2 moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
+
+        _rb.linearVelocity = moveDir * _currentSpeed;
+        _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent<TowerManager>(out TowerManager tower))
+        {
+            _asReachedTarget = true;
+            _rb.linearVelocity = Vector2.zero;
+        }
+        else if (collision.TryGetComponent<Player>(out _))
+        {
+            _isTouchingPlayer = true;
+            _rb.linearVelocity = Vector2.zero;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject == _target)
+        {
+            _asReachedTarget = false;
+        }
+        else if (collision.TryGetComponent<Player>(out _))
+        {
+            _isTouchingPlayer = false;
+        }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        _life -= damage;
+
+        StartCoroutine(DamageEffect());
+
+        if (_life <= 0)
+        {
+            StartCoroutine(HandleDeath());
+        }
+    }
+
+
+    private IEnumerator HandleDeath()
+    {
+        yield return new WaitForSeconds(0.4f);
+
+        int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
+        float randomRotation = UnityEngine.Random.Range(0f, 360f);
+        Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
+        Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
+        Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
+        Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
+
+        // Animation et son de mort
+        _animator.SetBool(IsDead, true);
+        _audioSource.PlayOneShot(_deathSound);
+
+        _rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        _collider.enabled = false;
+        yield return new WaitForSeconds(1.2f);
+        Destroy(gameObject);
+        Killed?.Invoke(_points);
+    }
+
+    private void RecalculatedSpeed()
+    {
+        _difficultyMultiplier = _enemySpeedManager.DifficultyMultiplier;
+        _abilityMultiplier = _enemySpeedManager.AbilityMultiplier;
+        
+
+        // Recalculer la vitesse actuelle en fonction de la vitesse de base, du multiplicateur de difficulté et du multiplicateur d'aptitude
+        _currentSpeed = _speed * _difficultyMultiplier * _abilityMultiplier;
+
+    }
+
+    private IEnumerator SummonEnnemy()
+    {
+       _isSummoning = true;
+        
+       _rb.linearVelocity = Vector2.zero;
+        _animator.SetBool(IsAttacking, true);
+        yield return new WaitForSeconds(1f);
+
+        for (int i = 0; i < _currentNumberEnnemy; i++)
+        {
+            float Xposition = UnityEngine.Random.Range(-_summonZone, _summonZone);
+            float Yposition = UnityEngine.Random.Range(-_summonZone, _summonZone);
+
+            Vector2 position = new Vector2(gameObject.transform.position.x + Xposition, gameObject.transform.position.y + Yposition);
+
+            Instantiate(_summonedEnemyPrefab, position, Quaternion.identity, _enemyContainer);
+        }
+
+        _currentNumberEnnemy += _numberEnemyIncreaseSummoned;
+
+        yield return new WaitForSeconds(_summonDuration);
+
+        _animator.SetBool(IsAttacking, false);
+        _isSummoning = false;
+        
+    }
+
+    private IEnumerator DamageEffect()
+    {
+        yield return new WaitForSeconds(0.2f);
+
+        _spriteRenderer.color = _damageColor;
+
+        yield return new WaitForSeconds(_damageTime);
+
+        _spriteRenderer.color = _baseColor;
+    }
+}
+
+
+
+
+
+
+
