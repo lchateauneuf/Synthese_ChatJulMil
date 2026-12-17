@@ -134,6 +134,7 @@ public class SummoningEnemy : MonoBehaviour
 
     private void Awake()
     {
+        //référence au différent component nécessaire
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
         _collider = GetComponent<Collider2D>();
@@ -143,7 +144,10 @@ public class SummoningEnemy : MonoBehaviour
         _ennemy = GetComponentInChildren<Ennemy>();
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
+        // définie la vitesse de l'ennemi
         RecalculatedSpeed();
+
+        //définition de variable
         _nextSummonTime = Time.time + _summonTime;
         _currentNumberEnnemy = _numberEnemySummoned;
         _baseColor = _spriteRenderer.color;
@@ -166,6 +170,8 @@ public class SummoningEnemy : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // remet la vitesse a 0 et update l'animation en fonction des booléen
+
         if (_isDead == true || _isSummoning == true)
         {
             _rb.linearVelocity = Vector2.zero;
@@ -196,6 +202,7 @@ public class SummoningEnemy : MonoBehaviour
         Vector2 toTower = ((Vector2)_target.transform.position - _rb.position).normalized;
         Vector2 moveDir = _ennemy.GetAvoidanceDirection(toTower, _rb, _obstacleRadius, _obstacleCheckDistance, _obstacleMask);
 
+        //déplace l'ennemi
         _rb.linearVelocity = moveDir * _currentSpeed;
         _ennemy.UpdateMovementAnimator(moveDir, isMoving: _rb.linearVelocity.sqrMagnitude > 0.001f, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
 
@@ -203,6 +210,8 @@ public class SummoningEnemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+
+        // regarde si l'ennemi entre en colision avec le joueur ou la tour et l'arrête
         if (collision.TryGetComponent<TowerManager>(out TowerManager tower))
         {
             _asReachedTarget = true;
@@ -215,6 +224,7 @@ public class SummoningEnemy : MonoBehaviour
         }
     }
 
+    // regarde si l'ennemi qui le colider de la tour ou du player et redéfini les boléen a false
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject == _target)
@@ -233,15 +243,15 @@ public class SummoningEnemy : MonoBehaviour
     /// <param name="damage">Quantité de dégâts reçus.</param>
     public void TakeDamage(int damage)
     {
-        _life -= damage;
+        _life -= damage; // réduit la vie de l'ennemi
 
-        StartCoroutine(DamageEffect());
+        StartCoroutine(DamageEffect()); // applique un effet de dégat
 
-        if (_isDead == true)
+        if (_isDead == true)        // s'il est mort on retourne
         {
             return;
         }
-        if (_life <= 0)
+        if (_life <= 0) // si l'ennemi n'a plus de vie lance la coroutine de mort
         {
             _isDead = true;
             StartCoroutine(HandleDeath());
@@ -249,14 +259,16 @@ public class SummoningEnemy : MonoBehaviour
     }
 
 
-    private IEnumerator HandleDeath()
+    private IEnumerator HandleDeath()   
     {
         yield return new WaitForSeconds(0.4f);
 
-        int number = UnityEngine.Random.Range(0, _bloodSplash.Length);
-        float randomRotation = UnityEngine.Random.Range(0f, 360f);
-        Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);
-        Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);
+        int number = UnityEngine.Random.Range(0, _bloodSplash.Length);  //donne un echifre aléatoire entre 1 et la longueure de la liste
+        float randomRotation = UnityEngine.Random.Range(0f, 360f);      // donne une rotation aléatoire
+        Quaternion rotation = Quaternion.Euler(0f, 0f, randomRotation);     // le transforme en angle
+        
+        //instantiation des effets de mort
+        Instantiate(_enemyDeathParticle, transform.position, Quaternion.identity);  
         Instantiate(_bloodSplash[number], transform.position, rotation, _bloodContainer);
         Instantiate(_enemyDeathAnim, transform.position, Quaternion.identity, _bloodContainer);
 
@@ -264,13 +276,17 @@ public class SummoningEnemy : MonoBehaviour
         _animator.SetBool(IsDead, true);
         _audioSource.PlayOneShot(_deathSound);
 
+        // désactive le mouvement et le collider
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
+
+        // détruit l'objet et le défini comme mort
         yield return new WaitForSeconds(1.5f);
         Destroy(gameObject);
         Killed?.Invoke(_points);
     }
 
+    // permet de changer la vitesse en fonction des changement de difficulté
     private void RecalculatedSpeed()
     {
         _difficultyMultiplier = _enemySpeedManager.DifficultyMultiplier;
@@ -282,11 +298,13 @@ public class SummoningEnemy : MonoBehaviour
 
     }
 
+    // coroutine faisant aparitre les ennemi autour du boss
     private IEnumerator SummonEnnemy()
     {
-       _isSummoning = true;
+        _isSummoning = true;
         
-       _rb.linearVelocity = Vector2.zero;
+        // arret du mouvement et jou l'animation d'attaque
+        _rb.linearVelocity = Vector2.zero;
         _animator.SetBool(IsAttacking, true);
         yield return new WaitForSeconds(1f);
 
@@ -295,9 +313,11 @@ public class SummoningEnemy : MonoBehaviour
 
         for (int i = 0; i < _currentNumberEnnemy; i++)
         {
+            // calcule une position aléatoire ou instanté les ennemi
             float Xposition = UnityEngine.Random.Range(-_summonZone, _summonZone);
             float Yposition = UnityEngine.Random.Range(-_summonZone, _summonZone);
 
+            // définie la position exact
             Vector2 position = new Vector2(gameObject.transform.position.x + Xposition, gameObject.transform.position.y + Yposition);
 
             
@@ -305,6 +325,7 @@ public class SummoningEnemy : MonoBehaviour
             // Instancier l'ennemi invoqué à la position calculée
             Instantiate(_summonedEnemyPrefab, position, Quaternion.identity, _enemyContainer);
 
+            // dit qu'un ennemy a été ajouter à la scène
             EnemySummoned?.Invoke(1);
         }
 
@@ -313,11 +334,13 @@ public class SummoningEnemy : MonoBehaviour
 
         yield return new WaitForSeconds(_summonDuration);
 
+        // arret de l'animation d'attaque
         _animator.SetBool(IsAttacking, false);
         _isSummoning = false;
         
     }
 
+    // joue un effet d'attaque sur le boss
     private IEnumerator DamageEffect()
     {
         yield return new WaitForSeconds(0.2f);
