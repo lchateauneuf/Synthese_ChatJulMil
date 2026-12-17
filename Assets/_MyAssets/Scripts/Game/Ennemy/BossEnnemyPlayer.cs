@@ -40,7 +40,7 @@ public class BossEnnemyPlayer : MonoBehaviour
     [Header("Cibles")]
     [SerializeField] private GameObject _targetTower;
 
-    [Header("Statisiques")]
+    [Header("Statistiques")]
     [SerializeField] private int _damage = 5;
     [SerializeField] private float _attackCooldown = 0.8f;
     [SerializeField] private float _attackRange = 1.5f;
@@ -86,6 +86,7 @@ public class BossEnnemyPlayer : MonoBehaviour
 
     private bool _isAttacking = false;
     private bool _isDead = false;
+    private bool _isNearPlayer = false;
     private bool _isMoving;
 
     private float _nextSpecialAttackTime;
@@ -159,8 +160,15 @@ public class BossEnnemyPlayer : MonoBehaviour
         {
             if (_currentAttackCoroutine == null)
             {
+                _isNearPlayer = true;
+                if (!_isNearPlayer)
+                {
+                    _rb.linearVelocity = Vector2.zero;
+                    _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _animator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
+                }
                 _currentAttackCoroutine = StartCoroutine(PerformSpecialAttack(currentTarget.transform));
             }
+            _isNearPlayer = false;
             return;
         }
 
@@ -266,8 +274,17 @@ public class BossEnnemyPlayer : MonoBehaviour
 
     private IEnumerator HandleDeath()
     {
-        StopAllCoroutines();
-        _isAttacking = false;
+        if (_rb != null)
+        {
+            _rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            _rb.linearVelocity = Vector2.zero;
+        }
+
+        if (_currentAttackCoroutine != null)
+        {
+            StopCoroutine(_currentAttackCoroutine);
+            _currentAttackCoroutine = null;
+        }
 
         yield return new WaitForSeconds(0.4f);
 
@@ -280,11 +297,12 @@ public class BossEnnemyPlayer : MonoBehaviour
 
         // Animation et son de mort
         _animator.SetBool(IsDead, true);
-        _audioSource.PlayOneShot(_deathSound);
+        //_audioSource.PlayOneShot(_deathSound);
 
         _rb.constraints = RigidbodyConstraints2D.FreezeAll;
         _collider.enabled = false;
         yield return new WaitForSeconds(1.2f);
+        Debug.Log("L'objet est détruit");
         Destroy(gameObject);
         Killed?.Invoke(_points);
     }

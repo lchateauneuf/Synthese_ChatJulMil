@@ -65,6 +65,7 @@ public class Player : MonoBehaviour
     private bool _isDead;
     private bool _isInvincible = false;
     private bool _isInvincibleNextWave = false;
+    private bool _hitByThrownObject;
     private GameObject _activeShieldInstance;
 
     /// <summary>
@@ -197,15 +198,16 @@ public class Player : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        
 
-        if (other.TryGetComponent<ThrownObject>(out ThrownObject thrownObject))
+        ThrownObject thrownObject = other.GetComponentInParent<ThrownObject>();
+        if (thrownObject != null && _hitByThrownObject == false)
         {
-            if (_data.DestroyOnHit)
+            _hitByThrownObject = true;
+            HandleDamage(thrownObject.Damage);
+            if (thrownObject.DestroyOnHit)
             {
                 Destroy(thrownObject.gameObject);
             }
-            HandleDamage(thrownObject.Damage);
         }
     }
 

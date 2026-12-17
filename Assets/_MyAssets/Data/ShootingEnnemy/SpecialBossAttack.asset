@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5de68f3833588d4b8624cb28aa7e96b, type: 3}
   m_Name: SpecialBossAttack
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileData
-  _projectile: {fileID: 0}
+  _projectile: {fileID: 1099839766896063513, guid: f0666cd52ffe2d64798a67d7002789a1, type: 3}
   _destroyOnHit: 0

@@ -18,9 +18,11 @@ public class ThrownObject : MonoBehaviour
     [SerializeField] private float _rotationOffset = 90f;
     [Tooltip("Si vrai, l'objet tourne pour suivre sa direction de déplacement")]
     [SerializeField] private bool _objectRotation = true;
+    [Tooltip("Détruit l'objet quand il touche le joueur")]
+    [SerializeField] private bool _destroyOnHit = true;
+    public bool DestroyOnHit => _destroyOnHit;
 
     [SerializeField] private float _lifeTime = 10f;
-
 
     private Rigidbody2D _rb;
     private float _limitY;
@@ -60,7 +62,9 @@ public class ThrownObject : MonoBehaviour
             return;
         }
 
-        // [CHANGÉ] Calcule la trajectoire une seule fois (suivi continu ou tir unique)
+
+
+        // Calcule la trajectoire une seule fois (suivi continu ou tir unique)
         if (_isFollowing == true)
         {
             _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
@@ -75,7 +79,7 @@ public class ThrownObject : MonoBehaviour
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
         }
 
-        // [CHANGÉ] N'applique la rotation que si _objectRotation est activé
+        // N'applique la rotation que si _objectRotation est activé
         if (_objectRotation == true)
         {
             RotateProjectile();
