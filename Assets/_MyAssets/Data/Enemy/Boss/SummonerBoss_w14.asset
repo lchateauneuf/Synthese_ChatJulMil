@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1a52cb10377bf547b1a4bba06a575d6, type: 3}
-  m_Name: SummonerBoss
+  m_Name: SummonerBoss_w14
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   _enemyName: Summoner
   _enemyPrefab: {fileID: 5346668485840754888, guid: 067eee27f9b79ca45b166bc15171245b, type: 3}
-  _minimumWave: 7
+  _minimumWave: 14
   _spawnChance: 1
   _isBoss: 1

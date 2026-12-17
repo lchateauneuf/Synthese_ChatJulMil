@@ -92,6 +92,7 @@ public class EnemyWaveManager : MonoBehaviour
 
     private void Start()
     {
+        _ennemyAlive = 0;
         StartCoroutine(SpawnEnemyCoroutine());
     }
 

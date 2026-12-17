@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
     private int _score;
     private bool _isGameOver;
     private int _totalWave = 1;
+    private int _playerDeath;
     private AudioSource _audioSource;
     [SerializeField] private GameUI _gameUI;
     
@@ -76,6 +77,7 @@ public class GameManager : MonoBehaviour
     // Fait apparaitre le player
     private void Start()
     {
+        _score = 0;
         SpawnPlayer();
         
     }
@@ -142,6 +144,8 @@ public class GameManager : MonoBehaviour
         // Une classe statique survit au changement de scène
         //GameResults.Record(_score);
         StartCoroutine(LoadEndSceneRoutine());
+
+        _playerDeath = 0;
     }
 
 
@@ -157,7 +161,6 @@ public class GameManager : MonoBehaviour
         _totalWave = waveNumber;
         _score += points;
        
-        //ScoreChanged?.Invoke(_score);
 
         GameResults.Record(_score, _totalWave);
         // Jouer le son de vague réussie
@@ -177,6 +180,14 @@ public class GameManager : MonoBehaviour
     // méthode pour faire apparaitre le player avec tous ses habiletés et prend la position du joueur pour la renvoyer au ennemies
     private void SpawnPlayer()
     {
+        if(_playerDeath == 0)
+        {
+            _score = 0;
+            GameResults.Record(_score, _totalWave);
+        }
+
+        _playerDeath++;
+
         // Instancier le joueur à la position de spawn
         GameObject playerObject = Instantiate(_playerPrefab, _spawnPosition, Quaternion.identity);
         _currentPlayer = playerObject.GetComponent<Player>();

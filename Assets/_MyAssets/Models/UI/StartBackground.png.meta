@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5c05cfde19bf1da40a7f099fddf5b7f8
+guid: c554548cb146f6e4e883a5f2137986aa
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8967684904644385167
-    second: Gemini_Generated_Image_z6xtn9z6xtn9z6xt_0
+      213: -1430505659653577398
+    second: Gemini_Generated_Image_iovwr3iovwr3iovw_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,11 +96,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gemini_Generated_Image_z6xtn9z6xtn9z6xt_0
+      name: Gemini_Generated_Image_iovwr3iovwr3iovw_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 176e90197126c8380800000000000000
-      internalID: -8967684904644385167
+      spriteID: a45a9238ea2d52ce0800000000000000
+      internalID: -1430505659653577398
       vertices: []
       indices: 
       edges: []
@@ -135,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Gemini_Generated_Image_z6xtn9z6xtn9z6xt_0: -8967684904644385167
+      Gemini_Generated_Image_iovwr3iovwr3iovw_0: -1430505659653577398
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

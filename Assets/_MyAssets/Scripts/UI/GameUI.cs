@@ -2,6 +2,7 @@
 using TMPro;
 using System.Collections;
 using System;
+using UnityEngine.UI;
 
 public class GameUI : MonoBehaviour
 {
@@ -20,17 +21,26 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TMP_Text _timeText;
     [Tooltip("Texte de game over")]
     [SerializeField] GameObject _gameOverText;
+    [Tooltip("Panneau affichant le but du jeu")]
+    [SerializeField] private GameObject _goalPanel;
 
     private Coroutine _fadeOutCoroutine;
     private const float fadeDuration = 5.0f; // Durée par défaut, à ajuster selon le besoin
     private AudioSource _audioSource;
     private int _countDownStartTime = 3;
     private int _countDownTime = 1;
+    private Image _goalImage;
 
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>(); // On va chercher l'audioSource
+        _goalImage = _goalPanel.GetComponentInChildren<Image>();
+    }
+
+    private void Start()
+    {
+       StartCoroutine(ShowGoalPanel());
     }
 
     private void Update()
@@ -125,5 +135,26 @@ public class GameUI : MonoBehaviour
         int score = GameResults.FinalScore; // Update le score total
 
         _scoreText.text = $"{score} points"; // Affiche le score
+    }
+
+    private IEnumerator ShowGoalPanel()
+    {
+        _goalPanel.SetActive(true);
+
+        yield return new WaitForSeconds(2f);
+
+        float elapsedTime = 0f;
+        Color color = _goalImage.color;
+        while (elapsedTime < fadeDuration) // Le texte disparait au fur et à mesure de la durée
+        {
+            elapsedTime += Time.deltaTime;
+            color.a = Mathf.Lerp(1f, 0f, elapsedTime / fadeDuration);
+            _goalImage.color = color;
+            yield return null;
+        }
+
+        //L'image disparait
+        _goalPanel.SetActive(false);
+
     }
 }

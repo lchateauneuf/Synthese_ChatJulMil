@@ -76,15 +76,15 @@ public class TowerManager : MonoBehaviour
 
         _lives -= p_damage;
         // Active les couches de fumée selon les seuils de vie restants
-        if (_lives == 3 *_smokeIndex)
+        if (_lives <= (3 * _smokeIndex))
         {
             _smokeParticle[0].SetActive(true);
         }
-        else if (_lives == 2 * _smokeIndex)
+        if (_lives <= (2 * _smokeIndex))
         {
             _smokeParticle[1].SetActive(true);
         }
-        if (_lives == _smokeIndex)
+        if (_lives <= _smokeIndex)
         {
             _smokeParticle[2].SetActive(true);
         }
