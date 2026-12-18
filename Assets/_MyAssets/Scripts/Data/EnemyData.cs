@@ -3,15 +3,6 @@
 [CreateAssetMenu(fileName = "NewEnemyData", menuName = "Gardien/Enemy Data")]
 public class EnemyData : ScriptableObject
 {
-    [Header("Informations")]
-    [SerializeField] private string _enemyName;
-
-
-    /// <summary>
-    /// Nom de l'ennemi associé à cette donnée.
-    /// </summary>
-    public string EnemyName => _enemyName;
-
     [Header("Prefab")]
     [SerializeField] private GameObject _enemyPrefab;
 

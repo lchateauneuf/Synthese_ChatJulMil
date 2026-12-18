@@ -21,11 +21,11 @@ public class ThrownObject : MonoBehaviour
     [SerializeField] private bool _objectRotation = true;
     [Tooltip("Détruit l'objet quand il touche le joueur")]
     [SerializeField] private bool _destroyOnHit = true;
-    [SerializeField] private float _damage = 1f;
 
     [Tooltip("Durée de vie maximale du projectile avant destruction automatique, en secondes")]
     [SerializeField] private float _lifeTime = 10f;
 
+    private float _damage = 1f;
     private Rigidbody2D _rb;
     private float _limitY;
     private Vector2 _direction;
