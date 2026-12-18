@@ -169,8 +169,14 @@ public class EnemyWaveManager : MonoBehaviour
 
             // La vague est terminée, on peut déclencher l'événement WaveCompleted
             WaveCompleted?.Invoke(_pointPerWave, _waveNumber);
+
+            // La vague est terminée, on peut appeler la méthode OnWaveEnded() du joueur
+            if (player != null)
+            {
+                player.OnWaveEnded();
+            }
             
-            
+
             _abilityManager.ShowAbilityPanel();
             yield return new WaitForSeconds(10);
             _abilityManager.HideAbilityPanel();
@@ -187,11 +193,7 @@ public class EnemyWaveManager : MonoBehaviour
                 _rainParticle.SetActive(true);
             }
 
-            // La vague est terminée, on peut appeler la méthode OnWaveEnded() du joueur
-            if (player != null)
-            {
-                player.OnWaveEnded();
-            }
+            
 
             _EnnemyPerSpawnPoint += _numberIncreasePerWave;
             yield return new WaitForSeconds(_betweenWaveDelay);

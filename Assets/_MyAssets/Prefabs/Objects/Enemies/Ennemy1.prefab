@@ -239,7 +239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ennemy
   _speed: 3
-  _damage: 3
+  _damage: 2
   _attackTime: 3
   _life: 1
   _points: 10

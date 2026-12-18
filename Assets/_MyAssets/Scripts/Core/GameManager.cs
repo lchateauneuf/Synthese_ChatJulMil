@@ -201,7 +201,11 @@ public class GameManager : MonoBehaviour
 
         foreach (AbilityData ability in _abilityManager.AcquiredAbilities) // Appliquer les capacités acquises au joueur
         {
+            
             _currentPlayer.ApplyAbility(ability);
+
+
+
         }
 
         foreach (ShootingEnnemy enemy in FindObjectsByType<ShootingEnnemy>(FindObjectsSortMode.None)) // Appliquer la cible du joueur à tous les ennemis existants

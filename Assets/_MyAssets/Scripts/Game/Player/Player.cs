@@ -231,6 +231,7 @@ public class Player : MonoBehaviour
 
         if (_isInvincible)
         {
+            _isInvincible = false;
             return;
         }
 
@@ -514,20 +515,11 @@ public class Player : MonoBehaviour
             //l'invincibilité du joueur
             case AbilityType.PlayerInvincible:
                 {
-                    SetInvincibleNextWave(true);
+                    _isInvincibleNextWave = true;
                     break;
                 }
         }
 
-    }
-
-    /// <summary>
-    /// Méthode publique pour définir l'état d'invincibilité du joueur pour la prochaine vague. Cette méthode est utilisée pour rendre le joueur invincible ou vulnérable lors de la prochaine vague d'ennemis.
-    /// </summary>
-    /// <param name="p_isInvincible">Indique si le joueur doit etre invincible lors de la prochaine vague.</param>
-    public void SetInvincibleNextWave(bool p_isInvincible)
-    {
-        _isInvincibleNextWave = p_isInvincible;
     }
 
     /// <summary>
