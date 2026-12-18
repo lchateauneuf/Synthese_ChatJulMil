@@ -80,18 +80,20 @@ public class EnnemyPlayer : MonoBehaviour
     private Rigidbody2D _rb;
     private Animator _animator;
     private Collider2D _collider;
+    private AudioSource _audioSource;
+    private EnemySpeedManager _enemySpeedManager;
+
+
     private string _lastDirection = "MovingSouth";
     private bool _isAttacking = false;
     private bool _isTouchingPlayer = false;
     private bool _isMoving;
-    private AudioSource _audioSource;
+    private bool _isDead;
     private float _currentSpeed;
     private float _difficultyMultiplier;
     private float _abilityMultiplier;
     private float _attackMultiplier;
     private float _currentAttackTime;
-    private EnemySpeedManager _enemySpeedManager;
-    private bool _isDead;
 
     private void Awake()
     {

@@ -1,7 +1,7 @@
-using UnityEngine;
 using System;
-using UnityEngine.UI;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -23,14 +23,19 @@ public class Player : MonoBehaviour
     [Header("Mouvement du joueur")]
     [Tooltip("Vitesse de déplacement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
-    
+
 
     [Header("Attaques")]
     [Tooltip("Vitesse d'attaque du joueur")]
     [SerializeField] private float _attackDelay = 1f;
     [Tooltip("Nombre de dégats que le joueur fait")]
     [SerializeField] private int _damage = 1;
+
+
+    [Header("Vie du joueur")]
+    [Tooltip("Mettre le slider de la barre de vie du joueur")]
     [SerializeField] private Slider _healtBar;
+    [Tooltip("Nombre de points de vie du joueur")]
     [SerializeField] private float _healthPoints = 10f;
 
 
@@ -39,34 +44,32 @@ public class Player : MonoBehaviour
     [SerializeField] private ParticleSystem _walkingParticle;
     [Tooltip("Animation du bouclier d'invincibilité")]
     [SerializeField] private GameObject _invincibilityShield;
+    [Tooltip("La couleur que le joueur aura quand il va se faire toucher")]
     [SerializeField] private Color _damageColor = Color.red;
+    [Tooltip("Le nombre de temps que le joueur aura la couleur quand il sera toucher")]
     [SerializeField] private float _damageTime = 0.1f;
 
-    [Header("Data")]
-    [SerializeField] private ProjectileData _data;
 
     private Rigidbody2D _rb;
     private GameInput _gameInput;
     private Animator _animator;
     private Color _baseColor;
-
-
-
+    private GameObject _activeShieldInstance;
     private SpriteRenderer _spriteRenderer;
+
     private Vector2 _moveInput;
+    private Vector2 _lastMoveDirection = Vector2.down;
 
     private float _nextAttackTime;
+    private string _lastDirection = "MovingSouth";
+
     private bool _isAttackHeld;
-    private Vector2 _lastMoveDirection = Vector2.down;
     private bool _ennemyIsInFront;
     private bool _isMoving;
-    private string _lastDirection = "MovingSouth";
     private bool _isDead;
     private bool _isInvincible = false;
     private bool _isInvincibleNextWave = false;
-    private bool _hitByThrownObject;
     private bool _cantMove;
-    private GameObject _activeShieldInstance;
 
     /// <summary>
     /// Déclenché lorsque le joueur meurt, avec une r�f�rence au joueur.
@@ -88,14 +91,14 @@ public class Player : MonoBehaviour
     {
         EnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
         BossEnnemyPlayer.EnnemyIsAttacking -= HandleDamage;
-        ThrownObject.EnnemyIsAttacking-= HandleDamage;
+        ThrownObject.EnnemyIsAttacking -= HandleDamage;
         _gameInput.AttackPressed -= HandleAttackPressed;
         _gameInput.AttackReleased -= HandleAttackReleased;
         AbilityManager.AbilityChange -= HandleAbilityChange;
     }
 
     // Désabonnement aux événements
-    
+
 
 
     private void Awake()
@@ -113,7 +116,7 @@ public class Player : MonoBehaviour
 
     }
 
- 
+
 
 
     private void Update()
@@ -124,7 +127,7 @@ public class Player : MonoBehaviour
         }
 
         _moveInput = _gameInput.GetVectorNormalized();
-        
+
 
         bool west = false;
         bool east = false;
@@ -137,8 +140,8 @@ public class Player : MonoBehaviour
             west = true;
             _lastMoveDirection = Vector2.left;
             _lastDirection = MovingWest;
-            
-        }  
+
+        }
         else if (_moveInput.x > 0.1f)
         {
             east = true;
@@ -186,11 +189,11 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
-       if(_isDead == true)
-       {
-            
+        if (_isDead == true)
+        {
+
             return;
-       }
+        }
 
         if (_cantMove == true)
         {
@@ -205,14 +208,14 @@ public class Player : MonoBehaviour
         _rb.MovePosition(target);
 
     }
-   
+
     /// <summary>
     /// Méthode pour g�rer les dégats subis par le joueur. Si le joueur re�oit des dégats, ses points de vie sont r�duits en cons�quence.
     /// </summary>
     /// <param name="damage">Le montant de d�g�ts � infliger au joueur.</param>
     public void HandleDamage(float damage)
     {
-        if(_isDead == true)
+        if (_isDead == true)
         {
             return;
         }
@@ -221,14 +224,14 @@ public class Player : MonoBehaviour
         {
             return;
         }
-        
+
         if (damage > 0)
         {
             _healthPoints -= damage;
             _healtBar.value = _healthPoints;
             StartCoroutine(DamageEffect());
         }
-        
+
         if (_healthPoints <= 0)
         {
             PlayerDied();
@@ -323,24 +326,24 @@ public class Player : MonoBehaviour
             _ennemyIsInFront = false;
 
             //verifie si l'ennemie se trouve devant le joueur lorsqu'il attaque
-           if(_lastMoveDirection == Vector2.up)
+            if (_lastMoveDirection == Vector2.up)
             {
                 _ennemyIsInFront = enemyPosition.y > playerPostion.y;
             }
-          else if (_lastMoveDirection == Vector2.down)
+            else if (_lastMoveDirection == Vector2.down)
             {
                 _ennemyIsInFront = enemyPosition.y < playerPostion.y;
             }
-          else if (_lastMoveDirection == Vector2.left)
+            else if (_lastMoveDirection == Vector2.left)
             {
                 _ennemyIsInFront = enemyPosition.x < playerPostion.x;
             }
-          else if (_lastMoveDirection == Vector2.right)
+            else if (_lastMoveDirection == Vector2.right)
             {
                 _ennemyIsInFront = enemyPosition.x > playerPostion.x;
             }
-           
-           if(_ennemyIsInFront == true)
+
+            if (_ennemyIsInFront == true)
             {
                 ennemyPlayer.TakeDamage(_damage);
                 _nextAttackTime = Time.time + _attackDelay;
@@ -479,34 +482,34 @@ public class Player : MonoBehaviour
     //méthode qui gere le changement des abilitées
     private void HandleAbilityChange(AbilityData p_ability)
     {
-        switch(p_ability.Type)
+        switch (p_ability.Type)
         {
             //la vitesse du joueur
             case AbilityType.PlayerSpeed:
                 {
-                    _moveSpeed *= 1 + p_ability.Value; 
+                    _moveSpeed *= 1 + p_ability.Value;
                     break;
                 }
-                // les dégats du joueur
+            // les dégats du joueur
             case AbilityType.PlayerDamage:
                 {
                     _damage += (int)p_ability.Value;
                     break;
                 }
-                //la vie du joueur
+            //la vie du joueur
             case AbilityType.PlayerHealth:
                 {
                     _healthPoints += p_ability.Value;
                     break;
                 }
-                //l'invincibilité du joueur
+            //l'invincibilité du joueur
             case AbilityType.PlayerInvincible:
                 {
                     SetInvincibleNextWave(true);
                     break;
                 }
         }
-            
+
     }
 
     /// <summary>
