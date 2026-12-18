@@ -221,7 +221,6 @@ public class EnnemyTower : MonoBehaviour
         
         _life -= damage;
 
-        Debug.Log($"vous avez fait {damage} dégats");
 
         if (_life <= 0)
         {

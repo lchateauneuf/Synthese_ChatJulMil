@@ -201,7 +201,6 @@ public class EnnemyPlayer : MonoBehaviour
         {
             yield return new WaitForSeconds(_currentAttackTime);
 
-            Debug.Log($"Ennemi attaque le joueur ! Dégâts : {_damage}");
             EnnemyIsAttacking?.Invoke(_damage);
 
         }
@@ -221,8 +220,6 @@ public class EnnemyPlayer : MonoBehaviour
         }
         
         _life -= damage;
-
-        Debug.Log($"Ennemi touché ! Dégâts : {damage} | Vie restante : {_life}");
 
         if (_life <= 0)
         {

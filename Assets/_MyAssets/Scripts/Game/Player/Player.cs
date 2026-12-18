@@ -305,7 +305,6 @@ public class Player : MonoBehaviour
 
     private void HandleAttackReleased()
     {
-        Debug.Log("Released");
         _isAttackHeld = false;
         _animator.SetBool(AttackingWest, false);
         _animator.SetBool(AttackingEast, false);
