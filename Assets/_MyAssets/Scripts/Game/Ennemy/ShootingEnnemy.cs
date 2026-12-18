@@ -135,8 +135,10 @@ public class ShootingEnnemy : MonoBehaviour
         }
     }
 
+    // gestion des dernière direction 
     private void Update()
     {
+        // Priorité aux déplacements transversaux
         if (_moveDir.x < -0.1f)
         {
             _lastDirection = MovingWest;
@@ -145,6 +147,7 @@ public class ShootingEnnemy : MonoBehaviour
         {
             _lastDirection = MovingEast;
         }
+
         else if (_moveDir.y < -0.1f)
         {
             _lastDirection = MovingSouth;
@@ -157,7 +160,7 @@ public class ShootingEnnemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-
+        // Arrête de bouger s'il n'y a aucun target
         if (_reacheTarget == null)
         {
             _rb.linearVelocity = Vector2.zero;
@@ -175,7 +178,7 @@ public class ShootingEnnemy : MonoBehaviour
         //Attaque de l'ennemi si le joueur est à proximité
         float distanceToPlayer = Vector2.Distance(_rb.position, _reacheTarget.position);
 
-        if (distanceToPlayer <= _attackRange)
+        if (distanceToPlayer <= _attackRange) // Le joueur est à proximité
         {
             _rb.linearVelocity = Vector2.zero;
             _ennemy.UpdateMovementAnimator(Vector2.zero, isMoving: false, _movementAnimator, _walkingParticle, _lastDirection, MovingWest, MovingEast, MovingSouth, MovingNorth, _isMoving);
@@ -202,7 +205,7 @@ public class ShootingEnnemy : MonoBehaviour
 
             if (_attackCoroutine != null)
             {
-                StopCoroutine(_attackCoroutine);
+                StopCoroutine(_attackCoroutine); // On arrête la coroutine si l'ennemi est en dehors du rayon
                 _attackCoroutine = null;
             }
 
@@ -214,7 +217,7 @@ public class ShootingEnnemy : MonoBehaviour
     {
         if (collision.TryGetComponent<Player>(out _))
         {
-            _isNearPlayer = false;
+            _isNearPlayer = false; // Si l'ennemi sort du collider on change la valeur du bool
         }
     }
 
@@ -255,6 +258,7 @@ public class ShootingEnnemy : MonoBehaviour
         _attackCoroutine = null;
     }
 
+    // Coroutine qui ajoute le délai de vie du projectile et qui le après 
     private IEnumerator LifetimeProjectile(ThrownObject thrownObject)
     {
         yield return new WaitForSeconds(3.5f);
@@ -288,6 +292,7 @@ public class ShootingEnnemy : MonoBehaviour
         _reacheTarget = target;
     }
 
+    // Mort de l'ennemi
     private IEnumerator HandleDeath()
     {
         if (_attackCoroutine != null)
@@ -316,12 +321,13 @@ public class ShootingEnnemy : MonoBehaviour
         Killed?.Invoke(_points);
     }
 
+    // Ajuste l'ordre d'affichage de l'arc selon l'orientation verticale
     private void AttackAnimation()
     {
         if (_attackAnimator == null) 
             return;
 
-        // Ajuste l'ordre d'affichage de l'arc selon l'orientation verticale
+        // Dernière direction West = attacking West
         if (_lastDirection == MovingWest)
         {
             _attackAnimator.SetTrigger(AttackingWest);
@@ -330,6 +336,7 @@ public class ShootingEnnemy : MonoBehaviour
                 _bowSpriteRenderer.sortingOrder = 5;
         }
 
+        // Dernière direction West = attacking West
         else if (_lastDirection == MovingEast)
         {
             _attackAnimator.SetTrigger(AttackingEast);
@@ -338,15 +345,18 @@ public class ShootingEnnemy : MonoBehaviour
                 _bowSpriteRenderer.sortingOrder = 5;
         }
 
+        // Dernière direction nord ou sud
         else if (_lastDirection == MovingSouth || _lastDirection == MovingNorth)
         {
+            // Si c'est un squelette
             if (_bowSpriteRenderer != null) 
             { 
                 if (_lastDirection == MovingNorth)
-                    _bowSpriteRenderer.sortingOrder = 3;
+                    _bowSpriteRenderer.sortingOrder = 3; // S'il attaque vers le nord on baisse le sorting layer pour que l'arc soir en dessous du squelette
                 if (_lastDirection == MovingSouth)
                     _bowSpriteRenderer.sortingOrder = 5;
  
+                // Selon la dernière valeur de x on décide vers quelle direction l'animation de l'arc se fait
                 if (_moveDir.x < 0)
                 {
                     _attackAnimator.SetTrigger(AttackingEast);
@@ -358,6 +368,7 @@ public class ShootingEnnemy : MonoBehaviour
                 }
             }
 
+            // Tout autre ennmi qu'un squelette
             if (_lastDirection == MovingSouth)
             {
                 _attackAnimator.SetTrigger(AttackingSouth);
@@ -370,6 +381,7 @@ public class ShootingEnnemy : MonoBehaviour
 
     }
 
+    // Calcul de la vitesse de l'ennemi
     private void RecalculatedSpeed()
     {
         _difficultyMultiplier = _enemySpeedManager.DifficultyMultiplier;

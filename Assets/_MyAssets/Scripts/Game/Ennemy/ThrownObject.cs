@@ -41,21 +41,22 @@ public class ThrownObject : MonoBehaviour
 
     private void Awake()
     {
-        _rb = GetComponent<Rigidbody2D>();
-        _limitY = Camera.main != null ? Camera.main.orthographicSize + OffScreenMargin : 10f;
+        _rb = GetComponent<Rigidbody2D>(); // Récupère le rigid body du projectile
+        _limitY = Camera.main != null ? Camera.main.orthographicSize + OffScreenMargin : 10f; // Inscrit la limite de la caméra
     }
 
     private void Start()
     {
-        Destroy(gameObject, _lifeTime);
+        Destroy(gameObject, _lifeTime); // Détruit l'objet s'il reste en vit trop longtemps
     }
+
     /// <summary>
     /// Méthode pour définir l'objet que le projectile doit atteindre. Cela peut être utilisé pour ajuster la cible du projectile en fonction du contexte du jeu.
     /// </summary>
     /// <param name="target">L'objet que le projectile doit atteindre.</param>
     public void SetReacheObject(Transform target)
     {
-        _reacheObject = target;
+        _reacheObject = target; // Set le target pour le porjectile
     }
     private void FixedUpdate()
     {
@@ -71,17 +72,18 @@ public class ThrownObject : MonoBehaviour
         }
 
 
-
-        // Calcule la trajectoire une seule fois (suivi continu ou tir unique)
-        if (_isFollowing == true)
+        // Projectile à tête chercheuse : la direction est recalculée à chaque frame pour suivre le joueur continuellement
+        if (_isFollowing == true) 
         {
             _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
             _rb.linearVelocity = _direction * _speed;
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
         }
+
+        // Projectile normal : la direction est calculée une seule fois pour se diriger vers la position initiale du joueur lors de son instanciation
         else if (_hasThrown == false)
         {
-            _hasThrown = true;
+            _hasThrown = true; // On empechèche le retour dans la condition pour que la direction soit calculée une seule fois
             _direction = ((Vector2)_reacheObject.position - _rb.position).normalized;
             _rb.linearVelocity = _direction * _speed;
             _limitY = Camera.main.orthographicSize + OffScreenMargin;
@@ -105,10 +107,10 @@ public class ThrownObject : MonoBehaviour
 
     private void RotateProjectile()
     {
-        if (_direction.sqrMagnitude > 0.0001f) 
+        if (_direction.sqrMagnitude > 0.0001f) // S'assure que la direction n'est pas nulle
         {
-            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg + _rotationOffset;
-            _rb.rotation = angle;
+            float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg + _rotationOffset; // Calcul l'angle nécéssaire en radiant et le convertis en degré pour le rigidBody
+            _rb.rotation = angle; // Applique la rotation au rigidBody
         }
 
     }
@@ -131,11 +133,12 @@ public class ThrownObject : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (_hasHitPlayer)
+        if (_hasHitPlayer) // S'il a déja touché le joueur on sort
         {
             return;
         }
 
+        // Contact du porjectile avec le joueur
         Player player = collision.gameObject.GetComponentInParent<Player>();
         if(player != null)
         {
@@ -143,6 +146,8 @@ public class ThrownObject : MonoBehaviour
             _hasHitPlayer = true;
 
             EnnemyIsAttacking?.Invoke(_damage);
+
+            // Détruire l eprojectile s'il à l apermission de le faire
             if (_destroyOnHit)
             {
                 DestroyObject();
