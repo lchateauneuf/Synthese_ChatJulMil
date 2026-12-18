@@ -205,21 +205,7 @@ public class Player : MonoBehaviour
         _rb.MovePosition(target);
 
     }
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-
-        //ThrownObject thrownObject = other.GetComponentInParent<ThrownObject>();
-        //if (thrownObject != null && _hitByThrownObject == false)
-        //{
-        //    _hitByThrownObject = true;
-        //    HandleDamage(thrownObject.Damage);
-        //    if (thrownObject.DestroyOnHit)
-        //    {
-        //        Destroy(thrownObject.gameObject);
-        //    }
-        //}
-    }
-
+   
     /// <summary>
     /// Méthode pour g�rer les d�g�ts subis par le joueur. Si le joueur re�oit des d�g�ts, ses points de vie sont r�duits en cons�quence.
     /// </summary>
