@@ -75,8 +75,14 @@ public class AbilityManager : MonoBehaviour
     public void ShowAbilityPanel()
     {
         AbilitySelection();
-        _playerScript.StopPlayerMovement();
         _abilityPanel.SetActive(true); // Affiche le panneau d'amélioration
+
+        if (_playerScript != null)
+        {
+            _playerScript.StopPlayerMovement();
+        }
+
+        
         EventSystem.current.SetSelectedGameObject(_firstSelectedObject);
         
 
@@ -111,7 +117,12 @@ public class AbilityManager : MonoBehaviour
     public void HideAbilityPanel()
     {
         _abilityPanel.SetActive(false);
-        _playerScript.StartPlayerMovement();
+        
+
+        if( _playerScript != null )
+        {
+           _playerScript.StartPlayerMovement();
+        }
     }
 
     /// <summary>
@@ -122,6 +133,11 @@ public class AbilityManager : MonoBehaviour
     {
         _player = p_player;
         _playerScript = p_player.GetComponent<Player>();
+
+        if(_abilityPanel.activeSelf && _playerScript != null)
+        {
+            _playerScript.StopPlayerMovement();
+        }
     }
 
 }

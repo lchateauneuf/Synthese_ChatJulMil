@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
     private bool _cantMove;
 
     /// <summary>
-    /// Déclenché lorsque le joueur meurt, avec une r�f�rence au joueur.
+    /// Déclenché lorsque le joueur meurt, avec une référence au joueur.
     /// </summary>
     public event Action<Player> PlayerDiedAction;
 
@@ -522,7 +522,7 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode publique pour d�finir l'�tat d'invincibilité du joueur pour la prochaine vague. Cette m�thode est utilis�e pour rendre le joueur invincible ou vuln�rable lors de la prochaine vague d'ennemis.
+    /// Méthode publique pour définir l'état d'invincibilité du joueur pour la prochaine vague. Cette méthode est utilisée pour rendre le joueur invincible ou vulnérable lors de la prochaine vague d'ennemis.
     /// </summary>
     /// <param name="p_isInvincible">Indique si le joueur doit etre invincible lors de la prochaine vague.</param>
     public void SetInvincibleNextWave(bool p_isInvincible)
@@ -540,7 +540,7 @@ public class Player : MonoBehaviour
             _isInvincible = true; // Rendre le joueur invincible pour cette vague
             _isInvincibleNextWave = false; // Réinitialiser l'etat d'invincibilité pour la prochaine vague
 
-            // Instancier le bouclier d'invincibilit� si n�cessaire
+            // Instancier le bouclier d'invincibilité si nécessaire
             if (_activeShieldInstance == null && _invincibilityShield != null)
             {
                 _activeShieldInstance = Instantiate(_invincibilityShield, transform.position, Quaternion.identity, transform);
