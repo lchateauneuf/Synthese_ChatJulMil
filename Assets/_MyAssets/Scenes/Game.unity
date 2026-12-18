@@ -22732,6 +22732,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1839634571}
     - target: {fileID: 8822696631023311276, guid: 5bfc3708fc5e9f448ada6973bb8008a8, type: 3}
+      propertyPath: _playerScript
+      value: 
+      objectReference: {fileID: 9124557007257481976, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
+    - target: {fileID: 8822696631023311276, guid: 5bfc3708fc5e9f448ada6973bb8008a8, type: 3}
       propertyPath: _upgradeSound
       value: 
       objectReference: {fileID: 8300000, guid: a8ff09ec824edca4397234603d41c56f, type: 3}

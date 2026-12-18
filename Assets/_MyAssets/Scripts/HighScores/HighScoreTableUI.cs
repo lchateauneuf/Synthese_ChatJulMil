@@ -39,7 +39,7 @@ public class HighScoreTableUI : MonoBehaviour
 
         if (entries.Count == 0)
         {
-            Debug.LogError("Aucun pointage enregistré. Le tableau ne peut pas être affiché.");
+            Debug.Log("Aucun pointage enregistré. Le tableau ne peut pas être affiché.");
             return;
         }
 

@@ -22,13 +22,13 @@ public class AbilityManager : MonoBehaviour
     [Header("composante du joueur")]
     [Tooltip("Transform du player")]
     [SerializeField] private Transform _player;
-    [Tooltip("Script du joueur")]
-    [SerializeField] private Player _playerScript;
+    
 
     [Header("Sons")]
     [SerializeField] private AudioClip _upgradeSound;
 
     private AudioSource _audioSource;
+    private Player _playerScript;
 
     // Liste des abilité
     private List<AbilityData> _abilityChoices = new List<AbilityData>();
@@ -121,6 +121,7 @@ public class AbilityManager : MonoBehaviour
     public void SetPlayer(Transform p_player)
     {
         _player = p_player;
+        _playerScript = p_player.GetComponent<Player>();
     }
 
 }
