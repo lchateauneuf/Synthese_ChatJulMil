@@ -49,6 +49,10 @@ public class Player : MonoBehaviour
     [Tooltip("Le nombre de temps que le joueur aura la couleur quand il sera toucher")]
     [SerializeField] private float _damageTime = 0.1f;
 
+    [Header("Termine la partie")]
+    [Tooltip("mps avant la fin de la partie si le joueur ne bouge pas")]
+    [SerializeField] private float _idleTimer;
+    
 
     private Rigidbody2D _rb;
     private GameInput _gameInput;
@@ -56,10 +60,12 @@ public class Player : MonoBehaviour
     private Color _baseColor;
     private GameObject _activeShieldInstance;
     private SpriteRenderer _spriteRenderer;
+    private TowerManager _towerManager;
 
     private Vector2 _moveInput;
     private Vector2 _lastMoveDirection = Vector2.down;
 
+    private float _time;
     private float _nextAttackTime;
     private string _lastDirection = "MovingSouth";
 
@@ -105,6 +111,7 @@ public class Player : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _gameInput = FindAnyObjectByType<GameInput>();
+        _towerManager = FindAnyObjectByType<TowerManager>();
         _animator = GetComponentInChildren<Animator>();
 
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -185,6 +192,8 @@ public class Player : MonoBehaviour
         {
             UpdateAttackDirection();
         }
+
+        CheckPlayerActivity();
     }
 
     private void FixedUpdate()
@@ -592,5 +601,28 @@ public class Player : MonoBehaviour
     public void StartPlayerMovement()
     {
         _cantMove = false;
+    }
+
+    private void CheckPlayerActivity()
+    {
+        if (_isDead || _cantMove)
+        {
+            return;
+        }
+
+        if (_moveInput == Vector2.zero)
+        {
+            _time += Time.deltaTime;
+
+            if (_time >= _idleTimer)
+            {
+                
+                _towerManager.DestroyTower();
+            }
+        }
+        else
+        {
+            _time = 0f;
+        }
     }
 }

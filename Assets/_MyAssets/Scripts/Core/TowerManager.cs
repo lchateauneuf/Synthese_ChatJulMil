@@ -125,4 +125,10 @@ public class TowerManager : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         Destroy(healBurstInstance);
     }
+
+    public void DestroyTower()
+    {
+        TakeDamage(_lives);
+    }
+
 }

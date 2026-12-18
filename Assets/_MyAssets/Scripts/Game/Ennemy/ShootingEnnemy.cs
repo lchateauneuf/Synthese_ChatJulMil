@@ -92,6 +92,7 @@ public class ShootingEnnemy : MonoBehaviour
     private string _lastDirection = "MovingSouth";
     private bool _isNearPlayer = false;
     private bool _isMoving;
+    private bool _isDead;
     private float _nextFireTime;
     private Coroutine _attackCoroutine;
     private Vector2 _moveDir;
@@ -274,11 +275,16 @@ public class ShootingEnnemy : MonoBehaviour
     /// <param name="damage"></param>
     public void TakeDamage(int damage)
     {
-        _life -= damage;
+        if (_isDead == true)
+        {
+            return;
+        }
 
+        _life -= damage;
 
         if (_life <= 0)
         {
+            _isDead = true;
             StartCoroutine(HandleDeath());
         }
     }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Damage
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   _name: "D\xE9gats"
-  _description: "Augmente les d\xE9gats du joueur (utile pour le boss final)"
+  _description: "Augmente les d\xE9gats du joueur "
   _icon: {fileID: -8801599824103589085, guid: ee07407db45c64a428c176f1cacb1d96, type: 3}
   _abilityType: 1
   _value: 1
