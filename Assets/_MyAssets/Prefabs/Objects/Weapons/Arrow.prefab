@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1128483256229716827, guid: 532f29c1c6bbb674d8e8c89c8db6a889, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -138,6 +138,8 @@ MonoBehaviour:
   _reacheObject: {fileID: 8709396578949132825, guid: 8a4aabeec208dab4aa3115fe000a7ea5, type: 3}
   _rotationOffset: 90
   _objectRotation: 1
+  _destroyOnHit: 1
+  _damage: 1
   _lifeTime: 10
 --- !u!70 &-3023159761912831183
 CapsuleCollider2D:
