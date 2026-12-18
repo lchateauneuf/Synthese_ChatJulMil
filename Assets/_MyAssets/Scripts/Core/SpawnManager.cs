@@ -22,11 +22,9 @@ public class SpawnManager : MonoBehaviour
         SpawnEnemyPrefab(enemyPrefab);
     }
 
-    /// <summary>
+    
     /// Instancie un prefab d'ennemi à une position aléatoire dans la marge définie autour du spawner.
-    /// </summary>
-    /// <param name="p_enemyPrefab">Prefab de l'ennemi à faire apparaître.</param>
-    public void SpawnEnemyPrefab(GameObject p_enemyPrefab)
+    private void SpawnEnemyPrefab(GameObject p_enemyPrefab)
     {
 
         float Xposition = Random.Range(-_spawnPositionMargin, _spawnPositionMargin);

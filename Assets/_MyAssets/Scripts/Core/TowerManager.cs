@@ -25,11 +25,6 @@ public class TowerManager : MonoBehaviour
     private CinemachineImpulseSource _impulseSource;
 
     /// <summary>
-    /// Déclenché quand le nombre de vies change, avec les vies restantes.
-    /// </summary>
-    public static event Action<int> LivesChanged;
-
-    /// <summary>
     /// Déclancher quand la tour est détruite
     /// </summary>
     public static event Action Died;
@@ -46,20 +41,16 @@ public class TowerManager : MonoBehaviour
 
     private void Awake()
     {
-        _lives = _startingLives;
+        _lives = _startingLives; 
+
         // Divise les vies en quatre paliers pour activer progressivement la fumée
         _smokeIndex = _startingLives/4;
 
-        _healtBar.maxValue = _startingLives;
-        _healtBar.value = _lives;
+        _healtBar.maxValue = _startingLives; // définie la valeur maximal de barre de vie de la tour
+        _healtBar.value = _lives; // définie la valeur de la barre de vie au nombre de vie initiale
         _impulseSource = GetComponentInChildren<CinemachineImpulseSource>();
     }
 
-    private void Start()
-    {
-        // Tous les OnEnable de la scène ont eu lieu : le HUD est déjà abonné
-        LivesChanged?.Invoke(_lives);
-    }
 
     /// <summary>
     /// Applique des dégâts à la tour, met à jour l'interface et la fumée, puis gère sa destruction si ses vies tombent à zéro.
@@ -90,7 +81,7 @@ public class TowerManager : MonoBehaviour
       
         _healtBar.value = _lives;
         _impulseSource.GenerateImpulse(); // Fait vibrer la caméra quand elle prend des dégats
-        LivesChanged?.Invoke(_lives);
+      
 
         if (_lives > 0)
         {
@@ -113,7 +104,6 @@ public class TowerManager : MonoBehaviour
                 _lives = _startingLives;
             }
             _healtBar.value = _lives;
-            LivesChanged?.Invoke(_lives);
             StartCoroutine(HealBurstAnim());
         }
     }
