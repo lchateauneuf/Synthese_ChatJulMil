@@ -625,7 +625,7 @@ MonoBehaviour:
   _invincibilityShield: {fileID: 6132676369839171476, guid: 0b9bf90538b7630438f82b9018598c3d, type: 3}
   _damageColor: {r: 1, g: 0, b: 0, a: 1}
   _damageTime: 0.1
-  _idleTimer: 120
+  _idleTimer: 60
 --- !u!58 &4405383701021574698
 CircleCollider2D:
   m_ObjectHideFlags: 0

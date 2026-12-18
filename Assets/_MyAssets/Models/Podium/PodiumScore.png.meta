@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: ff20399e8fa2b5b408e63b777f81c444
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5362711912688545762
+    second: BestScoreBackgroundText_0
+  - first:
+      213: -7339197015947089033
+    second: BestScoreBackgroundText_1
+  - first:
+      213: -4788316096171185618
+    second: BestScoreBackgroundText_2
+  - first:
+      213: 7691353137588488450
+    second: BestScoreBackgroundText_3
+  - first:
+      213: -1582607978412669751
+    second: BestScoreBackgroundText_4
+  - first:
+      213: -1469509642888045663
+    second: BestScoreBackgroundText_5
+  - first:
+      213: -2288822444247458449
+    second: BestScoreBackgroundText_6
+  - first:
+      213: 5316648510954713370
+    second: BestScoreBackgroundText_7
+  - first:
+      213: 992876766698569515
+    second: BestScoreBackgroundText_8
+  - first:
+      213: -2244401630242694799
+    second: BestScoreBackgroundText_9
+  - first:
+      213: 4676579096079369411
+    second: BestScoreBackgroundText_10
+  - first:
+      213: -2748905995754869348
+    second: BestScoreBackgroundText_11
+  - first:
+      213: -3972466869065440956
+    second: BestScoreBackgroundText_12
+  - first:
+      213: 1136185410865552885
+    second: BestScoreBackgroundText_13
+  - first:
+      213: -2873381081678991488
+    second: BestScoreBackgroundText_14
+  - first:
+      213: 8242822758201692648
+    second: BestScoreBackgroundText_15
+  - first:
+      213: -5503236228604335775
+    second: BestScoreBackgroundText_16
+  - first:
+      213: -5726003971159828451
+    second: BestScoreBackgroundText_17
+  - first:
+      213: -9181545312069142747
+    second: BestScoreBackgroundText_18
+  - first:
+      213: -425476124948363855
+    second: BestScoreBackgroundText_19
+  - first:
+      213: 6756839065911177768
+    second: BestScoreBackgroundText_20
+  - first:
+      213: -8254820543774038055
+    second: BestScoreBackgroundText_21
+  - first:
+      213: -182543830095755547
+    second: BestScoreBackgroundText_22
+  - first:
+      213: -4752251346693414928
+    second: BestScoreBackgroundText_23
+  - first:
+      213: -2908137528968982443
+    second: BestScoreBackgroundText_24
+  - first:
+      213: 1818091320351092381
+    second: BestScoreBackgroundText_25
+  - first:
+      213: 3976601257339137220
+    second: BestScoreBackgroundText_26
+  - first:
+      213: -3584918254155741084
+    second: BestScoreBackgroundText_27
+  - first:
+      213: -8528062125842528324
+    second: BestScoreBackgroundText_28
+  - first:
+      213: 1022465694137672185
+    second: BestScoreBackgroundText_29
+  - first:
+      213: -810326028021554205
+    second: BestScoreBackgroundText_30
+  - first:
+      213: 7424250193760989012
+    second: BestScoreBackgroundText_31
+  - first:
+      213: -1425407972409889070
+    second: BestScoreBackgroundText_32
+  - first:
+      213: 7216477751343590458
+    second: BestScoreBackgroundText_33
+  - first:
+      213: -1596181965317659733
+    second: BestScoreBackgroundText_34
+  - first:
+      213: 2498535758859495446
+    second: BestScoreBackgroundText_35
+  - first:
+      213: 5770000137063835191
+    second: BestScoreBackgroundText_36
+  - first:
+      213: -3411525660316161845
+    second: BestScoreBackgroundText_37
+  - first:
+      213: -8983939628285286708
+    second: BestScoreBackgroundText_38
+  - first:
+      213: 9165537616387885759
+    second: BestScoreBackgroundText_39
+  - first:
+      213: -6827151098456617509
+    second: BestScoreBackgroundText_40
+  - first:
+      213: -1827743965071887809
+    second: BestScoreBackgroundText_41
+  - first:
+      213: 7365939267981436080
+    second: BestScoreBackgroundText_42
+  - first:
+      213: 4537090570918314204
+    second: BestScoreBackgroundText_43
+  - first:
+      213: 262880904670423860
+    second: BestScoreBackgroundText_44
+  - first:
+      213: 4310279798828689559
+    second: BestScoreBackgroundText_45
+  - first:
+      213: 4085976225940533284
+    second: BestScoreBackgroundText_46
+  - first:
+      213: 8560747799394318072
+    second: BestScoreBackgroundText_47
+  - first:
+      213: 3209668266099746496
+    second: BestScoreBackgroundText_48
+  - first:
+      213: 5535248246935793837
+    second: BestScoreBackgroundText_49
+  - first:
+      213: -5047942889843766162
+    second: BestScoreBackgroundText_50
+  - first:
+      213: 4117136283143397681
+    second: BestScoreBackgroundText_51
+  - first:
+      213: 5571580937581014613
+    second: BestScoreBackgroundText_52
+  - first:
+      213: -8641177433552192171
+    second: BestScoreBackgroundText_53
+  - first:
+      213: 8062858062942276582
+    second: BestScoreBackgroundText_54
+  - first:
+      213: -8067531970608385929
+    second: BestScoreBackgroundText_55
+  - first:
+      213: -8854366739783100421
+    second: BestScoreBackgroundText_56
+  - first:
+      213: -3878312560338480139
+    second: BestScoreBackgroundText_57
+  - first:
+      213: 7910585132479595112
+    second: BestScoreBackgroundText_58
+  - first:
+      213: -5291517624626763822
+    second: BestScoreBackgroundText_59
+  - first:
+      213: -282621507628625608
+    second: BestScoreBackgroundText_60
+  - first:
+      213: 1869211603014889091
+    second: BestScoreBackgroundText_61
+  - first:
+      213: 4804577863738361947
+    second: BestScoreBackgroundText_62
+  - first:
+      213: 8548775067811871646
+    second: BestScoreBackgroundText_63
+  - first:
+      213: 7011902739033609558
+    second: BestScoreBackgroundText_64
+  - first:
+      213: 1365410616193222879
+    second: BestScoreBackgroundText_65
+  - first:
+      213: 4616910575304175999
+    second: BestScoreBackgroundText_66
+  - first:
+      213: -5959063489267229224
+    second: BestScoreBackgroundText_67
+  - first:
+      213: -101611615024465767
+    second: BestScoreBackgroundText_68
+  - first:
+      213: 6119543463112667265
+    second: BestScoreBackgroundText_69
+  - first:
+      213: 8055791401977534129
+    second: BestScoreBackgroundText_70
+  - first:
+      213: 5022588890235460997
+    second: BestScoreBackgroundText_71
+  - first:
+      213: 924099396330500291
+    second: BestScoreBackgroundText_72
+  - first:
+      213: -3002870649119912929
+    second: BestScoreBackgroundText_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 703
+        width: 403
+        height: 305
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef6e8c521e2c6a40800000000000000
+      internalID: 5362711912688545762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_1
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 737
+        width: 151
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77beddfd23fe52a90800000000000000
+      internalID: -7339197015947089033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 965
+        width: 89
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a6e6f41eb7c8db0800000000000000
+      internalID: -4788316096171185618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_3
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 991
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2094c089dec2dba60800000000000000
+      internalID: 7691353137588488450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_4
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 853
+        width: 297
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4830cbd62790ae0800000000000000
+      internalID: -1582607978412669751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 869
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab95adf3c04b9be0800000000000000
+      internalID: -1469509642888045663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_6
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 855
+        width: 83
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d50b81d187c30e0800000000000000
+      internalID: -2288822444247458449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_7
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 721
+        width: 243
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11b013e6a788c940800000000000000
+      internalID: 5316648510954713370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_8
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 727
+        width: 131
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f7ec8a82867cd00800000000000000
+      internalID: 992876766698569515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_9
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 847
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1799310db984ad0e0800000000000000
+      internalID: -2244401630242694799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_10
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 846
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c404d909eb86e040800000000000000
+      internalID: 4676579096079369411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_11
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 839
+        width: 37
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9de61aaf8ce9d9d0800000000000000
+      internalID: -2748905995754869348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 831
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441a85bfd66fed8c0800000000000000
+      internalID: -3972466869065440956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_13
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 825
+        width: 39
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd5f958c9a84cf00800000000000000
+      internalID: 1136185410865552885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_14
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 799
+        width: 41
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f223a4123bf18d0800000000000000
+      internalID: -2873381081678991488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_15
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 831
+        width: 11
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e11e1150a3646270800000000000000
+      internalID: 8242822758201692648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_16
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 815
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1696af6bec390a3b0800000000000000
+      internalID: -5503236228604335775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_17
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 839
+        width: 41
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18da84d9b52980b0800000000000000
+      internalID: -5726003971159828451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_18
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 819
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52737f04f29949080800000000000000
+      internalID: -9181545312069142747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_19
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 831
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b50b08f7b7681af0800000000000000
+      internalID: -425476124948363855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_20
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 799
+        width: 51
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8223e18c45d15cd50800000000000000
+      internalID: 6756839065911177768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_21
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 822
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d760cb837cf07d80800000000000000
+      internalID: -8254820543774038055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_22
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 819
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6043b8a59777df0800000000000000
+      internalID: -182543830095755547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_23
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 846
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff97f4249c9c0eb0800000000000000
+      internalID: -4752251346693414928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_24
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 839
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55052db435834a7d0800000000000000
+      internalID: -2908137528968982443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_25
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 805
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9e6fb65c682b3910800000000000000
+      internalID: 1818091320351092381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_26
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 806
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc221d46c9bf2730800000000000000
+      internalID: 3976601257339137220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_27
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 817
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468cb3077dfcf3ec0800000000000000
+      internalID: -3584918254155741084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_28
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 789
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb781be1eac36a980800000000000000
+      internalID: -8528062125842528324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_29
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 785
+        width: 61
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f1691ea127803e00800000000000000
+      internalID: 1022465694137672185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_30
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 800
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3a58355c421c4f0800000000000000
+      internalID: -810326028021554205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_31
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 783
+        width: 17
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fafb2473c380760800000000000000
+      internalID: 7424250193760989012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_32
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 763
+        width: 57
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2deaf70500fe73ce0800000000000000
+      internalID: -1425407972409889070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_33
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 786
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c2852c744162460800000000000000
+      internalID: 7216477751343590458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_34
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 799
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba32b50a5f839d9e0800000000000000
+      internalID: -1596181965317659733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_35
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 807
+        width: 39
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6186e6de8059ca220800000000000000
+      internalID: 2498535758859495446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_36
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 815
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73625abcd88231050800000000000000
+      internalID: 5770000137063835191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_37
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 789
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8a9baac73d7a0d0800000000000000
+      internalID: -3411525660316161845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_38
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 785
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6208cc182a25380800000000000000
+      internalID: -8983939628285286708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_39
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 783
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbac748a6e7823f70800000000000000
+      internalID: 9165537616387885759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_40
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 799
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd439c6f361141a0800000000000000
+      internalID: -6827151098456617509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_41
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 799
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32b68d2c8c82a6e0800000000000000
+      internalID: -1827743965071887809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_42
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 789
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b46221ecb2193660800000000000000
+      internalID: 7365939267981436080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_43
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 785
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd04c51f5dbf6fe30800000000000000
+      internalID: 4537090570918314204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_44
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 751
+        width: 19
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b2d1d3ac0f5a300800000000000000
+      internalID: 262880904670423860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_45
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 783
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798e9b3e3a031db30800000000000000
+      internalID: 4310279798828689559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_46
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 769
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42070e3aabd44b830800000000000000
+      internalID: 4085976225940533284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_47
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 725
+        width: 45
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6fa9a44c2edc670800000000000000
+      internalID: 8560747799394318072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1521
+        height: 723
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c628bf48480b8c20800000000000000
+      internalID: 3209668266099746496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_49
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 723
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0363e14f621dc40800000000000000
+      internalID: 5535248246935793837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_50
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 269
+        width: 39
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6c4764dfaa12f9b0800000000000000
+      internalID: -5047942889843766162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_51
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 303
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13162a0d2a1032930800000000000000
+      internalID: 4117136283143397681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_52
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 265
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55eaaddd75b325d40800000000000000
+      internalID: 5571580937581014613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_53
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 267
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55dfff738ee541880800000000000000
+      internalID: -8641177433552192171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_54
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 247
+        width: 37
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb811c70b605ef60800000000000000
+      internalID: 8062858062942276582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_55
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 265
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 770b7c59a6e5a0090800000000000000
+      internalID: -8067531970608385929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_56
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 255
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7d134dc58fe1580800000000000000
+      internalID: -8854366739783100421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_57
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 239
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3d61946477d2ac0800000000000000
+      internalID: -3878312560338480139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_58
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 239
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862cee2144b08cd60800000000000000
+      internalID: 7910585132479595112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_59
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 245
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7276d81c0c096b0800000000000000
+      internalID: -5291517624626763822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_60
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 219
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83119e77c3de31cf0800000000000000
+      internalID: -282621507628625608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_61
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 197
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38eadb7ac06c0f910800000000000000
+      internalID: 1869211603014889091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_62
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 189
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5884df7c1a4da240800000000000000
+      internalID: 4804577863738361947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_63
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 156
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b74ad71a953a670800000000000000
+      internalID: 8548775067811871646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_64
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 163
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655dfa7f3684f4160800000000000000
+      internalID: 7011902739033609558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_65
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 135
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd88ebe98b9e2f210800000000000000
+      internalID: 1365410616193222879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_66
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 137
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71ffb0f4bf821040800000000000000
+      internalID: 4616910575304175999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_67
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 125
+        width: 13
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd1a3834572d4da0800000000000000
+      internalID: -5959063489267229224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_68
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 71
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998b96546c0079ef0800000000000000
+      internalID: -101611615024465767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_69
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 64
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180f4626b5cfce450800000000000000
+      internalID: 6119543463112667265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_70
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 65
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b65483499bebcf60800000000000000
+      internalID: 8055791401977534129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_71
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 55
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58dde4f1cf1d3b540800000000000000
+      internalID: 5022588890235460997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_72
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 35
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c0be6f318f03dc00800000000000000
+      internalID: 924099396330500291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BestScoreBackgroundText_73
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 39
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1cc2c4fd09a356d0800000000000000
+      internalID: -3002870649119912929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BestScoreBackgroundText_0: 5362711912688545762
+      BestScoreBackgroundText_1: -7339197015947089033
+      BestScoreBackgroundText_10: 4676579096079369411
+      BestScoreBackgroundText_11: -2748905995754869348
+      BestScoreBackgroundText_12: -3972466869065440956
+      BestScoreBackgroundText_13: 1136185410865552885
+      BestScoreBackgroundText_14: -2873381081678991488
+      BestScoreBackgroundText_15: 8242822758201692648
+      BestScoreBackgroundText_16: -5503236228604335775
+      BestScoreBackgroundText_17: -5726003971159828451
+      BestScoreBackgroundText_18: -9181545312069142747
+      BestScoreBackgroundText_19: -425476124948363855
+      BestScoreBackgroundText_2: -4788316096171185618
+      BestScoreBackgroundText_20: 6756839065911177768
+      BestScoreBackgroundText_21: -8254820543774038055
+      BestScoreBackgroundText_22: -182543830095755547
+      BestScoreBackgroundText_23: -4752251346693414928
+      BestScoreBackgroundText_24: -2908137528968982443
+      BestScoreBackgroundText_25: 1818091320351092381
+      BestScoreBackgroundText_26: 3976601257339137220
+      BestScoreBackgroundText_27: -3584918254155741084
+      BestScoreBackgroundText_28: -8528062125842528324
+      BestScoreBackgroundText_29: 1022465694137672185
+      BestScoreBackgroundText_3: 7691353137588488450
+      BestScoreBackgroundText_30: -810326028021554205
+      BestScoreBackgroundText_31: 7424250193760989012
+      BestScoreBackgroundText_32: -1425407972409889070
+      BestScoreBackgroundText_33: 7216477751343590458
+      BestScoreBackgroundText_34: -1596181965317659733
+      BestScoreBackgroundText_35: 2498535758859495446
+      BestScoreBackgroundText_36: 5770000137063835191
+      BestScoreBackgroundText_37: -3411525660316161845
+      BestScoreBackgroundText_38: -8983939628285286708
+      BestScoreBackgroundText_39: 9165537616387885759
+      BestScoreBackgroundText_4: -1582607978412669751
+      BestScoreBackgroundText_40: -6827151098456617509
+      BestScoreBackgroundText_41: -1827743965071887809
+      BestScoreBackgroundText_42: 7365939267981436080
+      BestScoreBackgroundText_43: 4537090570918314204
+      BestScoreBackgroundText_44: 262880904670423860
+      BestScoreBackgroundText_45: 4310279798828689559
+      BestScoreBackgroundText_46: 4085976225940533284
+      BestScoreBackgroundText_47: 8560747799394318072
+      BestScoreBackgroundText_48: 3209668266099746496
+      BestScoreBackgroundText_49: 5535248246935793837
+      BestScoreBackgroundText_5: -1469509642888045663
+      BestScoreBackgroundText_50: -5047942889843766162
+      BestScoreBackgroundText_51: 4117136283143397681
+      BestScoreBackgroundText_52: 5571580937581014613
+      BestScoreBackgroundText_53: -8641177433552192171
+      BestScoreBackgroundText_54: 8062858062942276582
+      BestScoreBackgroundText_55: -8067531970608385929
+      BestScoreBackgroundText_56: -8854366739783100421
+      BestScoreBackgroundText_57: -3878312560338480139
+      BestScoreBackgroundText_58: 7910585132479595112
+      BestScoreBackgroundText_59: -5291517624626763822
+      BestScoreBackgroundText_6: -2288822444247458449
+      BestScoreBackgroundText_60: -282621507628625608
+      BestScoreBackgroundText_61: 1869211603014889091
+      BestScoreBackgroundText_62: 4804577863738361947
+      BestScoreBackgroundText_63: 8548775067811871646
+      BestScoreBackgroundText_64: 7011902739033609558
+      BestScoreBackgroundText_65: 1365410616193222879
+      BestScoreBackgroundText_66: 4616910575304175999
+      BestScoreBackgroundText_67: -5959063489267229224
+      BestScoreBackgroundText_68: -101611615024465767
+      BestScoreBackgroundText_69: 6119543463112667265
+      BestScoreBackgroundText_7: 5316648510954713370
+      BestScoreBackgroundText_70: 8055791401977534129
+      BestScoreBackgroundText_71: 5022588890235460997
+      BestScoreBackgroundText_72: 924099396330500291
+      BestScoreBackgroundText_73: -3002870649119912929
+      BestScoreBackgroundText_8: 992876766698569515
+      BestScoreBackgroundText_9: -2244401630242694799
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
