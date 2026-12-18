@@ -73,7 +73,7 @@ public class Player : MonoBehaviour
     /// </summary>
     public event Action<Player> PlayerDiedAction;
 
-    // Abonnement aux �v�nements
+    // Abonnement aux événements
     private void OnEnable()
     {
         EnnemyPlayer.EnnemyIsAttacking += HandleDamage;
@@ -172,7 +172,7 @@ public class Player : MonoBehaviour
             _walkingParticle.Stop();
         }
 
-
+        //Mets a jour l'animator
         _animator.SetBool(MovingWest, west);
         _animator.SetBool(MovingEast, east);
         _animator.SetBool(MovingSouth, south);
@@ -187,10 +187,10 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
        if(_isDead == true)
-        {
+       {
             
             return;
-        }
+       }
 
         if (_cantMove == true)
         {
@@ -207,7 +207,7 @@ public class Player : MonoBehaviour
     }
    
     /// <summary>
-    /// Méthode pour g�rer les d�g�ts subis par le joueur. Si le joueur re�oit des d�g�ts, ses points de vie sont r�duits en cons�quence.
+    /// Méthode pour g�rer les dégats subis par le joueur. Si le joueur re�oit des dégats, ses points de vie sont r�duits en cons�quence.
     /// </summary>
     /// <param name="damage">Le montant de d�g�ts � infliger au joueur.</param>
     public void HandleDamage(float damage)
@@ -237,6 +237,7 @@ public class Player : MonoBehaviour
 
     private void HandleAttackPressed()
     {
+        //Regarde si l'attaque est appuyé pour laisser le doigt appuyer sur la touche d'attaque
         _isAttackHeld = true;
 
         UpdateAttackDirection();
@@ -276,6 +277,7 @@ public class Player : MonoBehaviour
         }
     }
 
+    //méthode qui invoke un événement quand le player meurt
     private void PlayerDied()
     {
         if (_isDead)
@@ -294,6 +296,7 @@ public class Player : MonoBehaviour
         PlayerDiedAction?.Invoke(this);
     }
 
+    //quand l'attaque est relacher
     private void HandleAttackReleased()
     {
         _isAttackHeld = false;
@@ -319,6 +322,7 @@ public class Player : MonoBehaviour
 
             _ennemyIsInFront = false;
 
+            //verifie si l'ennemie se trouve devant le joueur lorsqu'il attaque
            if(_lastMoveDirection == Vector2.up)
             {
                 _ennemyIsInFront = enemyPosition.y > playerPostion.y;
@@ -343,6 +347,7 @@ public class Player : MonoBehaviour
             }
         }
 
+        //verifie si l'ennemie se trouve devant le joueur lorsqu'il attaque
         if (collision.TryGetComponent<EnnemyTower>(out EnnemyTower ennemy))
         {
 
@@ -374,7 +379,8 @@ public class Player : MonoBehaviour
                 _nextAttackTime = Time.time + _attackDelay;
             }
         }
-        
+
+        //verifie si l'ennemie se trouve devant le joueur lorsqu'il attaque
         if (collision.TryGetComponent<SummoningEnemy>(out SummoningEnemy summoningEnnemy))
         {
 
@@ -407,6 +413,7 @@ public class Player : MonoBehaviour
             }
         }
 
+        //verifie si l'ennemie se trouve devant le joueur lorsqu'il attaque
         if (collision.TryGetComponent<ShootingEnnemy>(out ShootingEnnemy shootingEnnemy))
         {
 
@@ -439,6 +446,7 @@ public class Player : MonoBehaviour
             }
         }
 
+        //verifie si l'ennemie se trouve devant le joueur lorsqu'il attaque
         if (collision.TryGetComponent<BossEnnemyPlayer>(out BossEnnemyPlayer bossEnnemyPlayer))
         {
             Vector2 enemyPosition = bossEnnemyPlayer.transform.position;
@@ -468,25 +476,30 @@ public class Player : MonoBehaviour
         }
     }
 
+    //méthode qui gere le changement des abilitées
     private void HandleAbilityChange(AbilityData p_ability)
     {
         switch(p_ability.Type)
         {
+            //la vitesse du joueur
             case AbilityType.PlayerSpeed:
                 {
                     _moveSpeed *= 1 + p_ability.Value; 
                     break;
                 }
+                // les dégats du joueur
             case AbilityType.PlayerDamage:
                 {
                     _damage += (int)p_ability.Value;
                     break;
                 }
+                //la vie du joueur
             case AbilityType.PlayerHealth:
                 {
                     _healthPoints += p_ability.Value;
                     break;
                 }
+                //l'invincibilité du joueur
             case AbilityType.PlayerInvincible:
                 {
                     SetInvincibleNextWave(true);
@@ -497,9 +510,9 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// M�thode publique pour d�finir l'�tat d'invincibilit� du joueur pour la prochaine vague. Cette m�thode est utilis�e pour rendre le joueur invincible ou vuln�rable lors de la prochaine vague d'ennemis.
+    /// Méthode publique pour d�finir l'�tat d'invincibilité du joueur pour la prochaine vague. Cette m�thode est utilis�e pour rendre le joueur invincible ou vuln�rable lors de la prochaine vague d'ennemis.
     /// </summary>
-    /// <param name="p_isInvincible">Indique si le joueur doit �tre invincible lors de la prochaine vague.</param>
+    /// <param name="p_isInvincible">Indique si le joueur doit etre invincible lors de la prochaine vague.</param>
     public void SetInvincibleNextWave(bool p_isInvincible)
     {
         _isInvincibleNextWave = p_isInvincible;
@@ -513,7 +526,7 @@ public class Player : MonoBehaviour
         if (_isInvincibleNextWave)
         {
             _isInvincible = true; // Rendre le joueur invincible pour cette vague
-            _isInvincibleNextWave = false; // R�initialiser l'�tat d'invincibilit� pour la prochaine vague
+            _isInvincibleNextWave = false; // Réinitialiser l'etat d'invincibilité pour la prochaine vague
 
             // Instancier le bouclier d'invincibilit� si n�cessaire
             if (_activeShieldInstance == null && _invincibilityShield != null)
@@ -527,13 +540,13 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode publique appelée lorsqu'une vague d'ennemis se termine. Elle r�initialise l'état d'invincibilité du joueur apris la fin de la vague.
+    /// Méthode publique appelée lorsqu'une vague d'ennemis se termine. Elle réinitialise l'état d'invincibilité du joueur apris la fin de la vague.
     /// </summary>
     public void OnWaveEnded()
     {
         _isInvincible = false; // Réinitialiser l'état d'invincibilité après la fin de la vague
 
-        // D�truire le bouclier d'invincibilit� si n�cessaire
+        // Détruire le bouclier d'invincibilit� si n�cessaire
         if (_activeShieldInstance != null)
         {
             Destroy(_activeShieldInstance);
@@ -543,7 +556,7 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Méthode publique pour appliquer une capacit� au joueur. Cette m�thode est appelée lorsqu'une capacité est activ�e et elle déclenche la gestion des changements de capacité.
+    /// Méthode publique pour appliquer une capacité au joueur. Cette m�thode est appelée lorsqu'une capacité est activée et elle déclenche la gestion des changements de capacité.
     /// </summary>
     /// <param name="p_ability">La capacité à appliquer au joueur.</param>
     public void ApplyAbility(AbilityData p_ability)
@@ -569,6 +582,10 @@ public class Player : MonoBehaviour
         _rb.linearVelocity = Vector2.zero;
     }
 
+
+    /// <summary>
+    ///  méthode qui commence les mouvement du joueur
+    /// </summary>
     public void StartPlayerMovement()
     {
         _cantMove = false;
