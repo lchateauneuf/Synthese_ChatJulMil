@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using TMPro;
 using System.Collections;
-using System;
+
 using UnityEngine.UI;
 
 public class GameUI : MonoBehaviour
@@ -13,7 +13,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] GameObject _DeathPanel;
 
     [Header("Textes")]
-    [Tooltip("Texte de d�compte avant l'apparition")]
+    [Tooltip("Texte de décompte avant l'apparition")]
     [SerializeField] TMP_Text _countDownText;
     [Tooltip("Texte du score")]
     [SerializeField] private TMP_Text _scoreText;
@@ -45,9 +45,9 @@ public class GameUI : MonoBehaviour
 
     private void Update()
     {
-        UpdatePoints(); // On update les points � chaque frame
+        UpdatePoints(); // On update les points à chaque frame
 
-        // Le temps change � chaque image : on le relit � chaque image
+        // Le temps change à chaque image : on le relit à chaque image
         float elapsed = Time.timeSinceLevelLoad;
         int minutes = (int)(elapsed / 60f);
         int seconds = (int)(elapsed % 60f);

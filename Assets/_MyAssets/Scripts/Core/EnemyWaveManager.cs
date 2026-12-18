@@ -2,7 +2,6 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
-using Unity.VisualScripting;
 using System.Collections.Generic;
 
 public class EnemyWaveManager : MonoBehaviour
@@ -49,12 +48,11 @@ public class EnemyWaveManager : MonoBehaviour
     [SerializeField] private List<EnemyData> _enemyDataList;
     [Tooltip("Panneaux UI d'annonce affichés lors de l'arrivée d'un boss")]
     [SerializeField] private GameObject _bossPanelList;
-    
 
     private int _waveNumber = 1;
     private int _ennemyAlive = 0;
     private bool _isSpawning = true;
-    private int _bossNumber = 0;
+    
 
     /// <summary>
     /// Déclenché lorsqu'une vague est complétée, avec les points accordés et le numéro de la vague.
@@ -150,7 +148,7 @@ public class EnemyWaveManager : MonoBehaviour
             {
 
                 StartCoroutine(ShowBossPanel());
-                _bossNumber++;
+                
 
                 int randomSpawnPoint = UnityEngine.Random.Range(0, _spawnPoints.Length);
 
@@ -171,9 +169,12 @@ public class EnemyWaveManager : MonoBehaviour
 
             // La vague est terminée, on peut déclencher l'événement WaveCompleted
             WaveCompleted?.Invoke(_pointPerWave, _waveNumber);
+            
+            
             _abilityManager.ShowAbilityPanel();
             yield return new WaitForSeconds(10);
             _abilityManager.HideAbilityPanel();
+            
             
             DifficultyChanged?.Invoke(_difficultyPourcentageAugmentation);
 
@@ -209,8 +210,13 @@ public class EnemyWaveManager : MonoBehaviour
 
     private void HandleTowerDied()
     {
+        // On récupère le joueur pour lui signaler le début et la fin de la vague (pour l'habilité d'invincibilité)
+        Player player = FindAnyObjectByType<Player>();
+
+        player.StopPlayerMovement();
         // La boucle de la coroutine s'arrête à son prochain tour
         _isSpawning = false;
+
     }
 
     private EnemyData GetRandomEnemyData()

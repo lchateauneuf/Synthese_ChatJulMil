@@ -19,8 +19,11 @@ public class AbilityManager : MonoBehaviour
     [Tooltip("Prefab de l'habilité")]
     [SerializeField] private GameObject _abilityEffectPrefab;
 
+    [Header("composante du joueur")]
     [Tooltip("Transform du player")]
     [SerializeField] private Transform _player;
+    [Tooltip("Script du joueur")]
+    [SerializeField] private Player _playerScript;
 
     [Header("Sons")]
     [SerializeField] private AudioClip _upgradeSound;
@@ -72,8 +75,10 @@ public class AbilityManager : MonoBehaviour
     public void ShowAbilityPanel()
     {
         AbilitySelection();
+        _playerScript.StopPlayerMovement();
         _abilityPanel.SetActive(true); // Affiche le panneau d'amélioration
         EventSystem.current.SetSelectedGameObject(_firstSelectedObject);
+        
 
     }
 
@@ -94,7 +99,8 @@ public class AbilityManager : MonoBehaviour
         // Effet sonore d'amélioration
         _audioSource.PlayOneShot(_upgradeSound);
 
-        _abilityPanel.SetActive(false); // Masque le panneau d'amélioration après la sélection
+        HideAbilityPanel(); // Masque le panneau d'amélioration après la sélection
+        
 
         Instantiate(_abilityEffectPrefab, _player.position, Quaternion.identity, _player); // Instancie l'effet visuel d'amélioration à la position du joueur
     }
@@ -105,6 +111,7 @@ public class AbilityManager : MonoBehaviour
     public void HideAbilityPanel()
     {
         _abilityPanel.SetActive(false);
+        _playerScript.StartPlayerMovement();
     }
 
     /// <summary>

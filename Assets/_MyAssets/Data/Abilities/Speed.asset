@@ -16,4 +16,4 @@ MonoBehaviour:
   _description: Augmente la vitesse du joueur
   _icon: {fileID: 3900354835767240466, guid: ee07407db45c64a428c176f1cacb1d96, type: 3}
   _abilityType: 0
-  _value: 0.25
+  _value: 0.2

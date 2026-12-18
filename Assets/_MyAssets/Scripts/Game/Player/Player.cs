@@ -1,7 +1,5 @@
 using UnityEngine;
 using System;
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
 using UnityEngine.UI;
 using System.Collections;
 
@@ -23,7 +21,7 @@ public class Player : MonoBehaviour
     //[SerializeField] private bool _isInvincibleNextWave = false;
 
     [Header("Mouvement du joueur")]
-    [Tooltip("Vitesse de d�placement du joueur")]
+    [Tooltip("Vitesse de déplacement du joueur")]
     [SerializeField] private float _moveSpeed = 5f;
     
 
@@ -37,7 +35,7 @@ public class Player : MonoBehaviour
 
 
     [Header("Effets visuels")]
-    [Tooltip("Syst�me de particules pour l'effet de marche du joueur")]
+    [Tooltip("Systèrme de particules pour l'effet de marche du joueur")]
     [SerializeField] private ParticleSystem _walkingParticle;
     [Tooltip("Animation du bouclier d'invincibilité")]
     [SerializeField] private GameObject _invincibilityShield;
@@ -67,10 +65,11 @@ public class Player : MonoBehaviour
     private bool _isInvincible = false;
     private bool _isInvincibleNextWave = false;
     private bool _hitByThrownObject;
+    private bool _cantMove;
     private GameObject _activeShieldInstance;
 
     /// <summary>
-    /// D�clench� lorsque le joueur meurt, avec une r�f�rence au joueur.
+    /// Déclenché lorsque le joueur meurt, avec une r�f�rence au joueur.
     /// </summary>
     public event Action<Player> PlayerDiedAction;
 
@@ -95,7 +94,7 @@ public class Player : MonoBehaviour
         AbilityManager.AbilityChange -= HandleAbilityChange;
     }
 
-    // D�sabonnement aux �v�nements
+    // Désabonnement aux événements
     
 
 
@@ -192,7 +191,13 @@ public class Player : MonoBehaviour
             
             return;
         }
-                
+
+        if (_cantMove == true)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         Vector2 step = _moveInput * (_moveSpeed * Time.fixedDeltaTime);
         Vector2 target = _rb.position + step;
 
@@ -216,7 +221,7 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// M�thode pour g�rer les d�g�ts subis par le joueur. Si le joueur re�oit des d�g�ts, ses points de vie sont r�duits en cons�quence.
+    /// Méthode pour g�rer les d�g�ts subis par le joueur. Si le joueur re�oit des d�g�ts, ses points de vie sont r�duits en cons�quence.
     /// </summary>
     /// <param name="damage">Le montant de d�g�ts � infliger au joueur.</param>
     public void HandleDamage(float damage)
@@ -515,7 +520,7 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// M�thode publique appel�e lorsqu'une nouvelle vague d'ennemis commence. Elle v�rifie si le joueur doit �tre invincible pour cette vague et applique l'�tat d'invincibilit� en cons�quence.
+    /// Méthode publique appele lorsqu'une nouvelle vague d'ennemis commence. Elle vérifie si le joueur doit être invincible pour cette vague et applique l'état d'invincibilité en conséquence.
     /// </summary>
     public void OnWaveStarted()
     {
@@ -536,11 +541,11 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// M�thode publique appel�e lorsqu'une vague d'ennemis se termine. Elle r�initialise l'�tat d'invincibilit� du joueur apr�s la fin de la vague.
+    /// Méthode publique appelée lorsqu'une vague d'ennemis se termine. Elle r�initialise l'état d'invincibilité du joueur apris la fin de la vague.
     /// </summary>
     public void OnWaveEnded()
     {
-        _isInvincible = false; // R�initialiser l'�tat d'invincibilit� apr�s la fin de la vague
+        _isInvincible = false; // Réinitialiser l'état d'invincibilité après la fin de la vague
 
         // D�truire le bouclier d'invincibilit� si n�cessaire
         if (_activeShieldInstance != null)
@@ -552,9 +557,9 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// M�thode publique pour appliquer une capacit� au joueur. Cette m�thode est appel�e lorsqu'une capacit� est activ�e et elle d�clenche la gestion des changements de capacit�.
+    /// Méthode publique pour appliquer une capacit� au joueur. Cette m�thode est appelée lorsqu'une capacité est activ�e et elle déclenche la gestion des changements de capacité.
     /// </summary>
-    /// <param name="p_ability">La capacit� � appliquer au joueur.</param>
+    /// <param name="p_ability">La capacité à appliquer au joueur.</param>
     public void ApplyAbility(AbilityData p_ability)
     {
         HandleAbilityChange(p_ability);
@@ -567,5 +572,19 @@ public class Player : MonoBehaviour
         yield return new WaitForSeconds(_damageTime);
 
         _spriteRenderer.color = _baseColor;
+    }
+
+    /// <summary>
+    /// méthode qui arrete les mouvement du joueurs
+    /// </summary>
+    public void StopPlayerMovement()
+    {
+        _cantMove = true;
+        _rb.linearVelocity = Vector2.zero;
+    }
+
+    public void StartPlayerMovement()
+    {
+        _cantMove = false;
     }
 }

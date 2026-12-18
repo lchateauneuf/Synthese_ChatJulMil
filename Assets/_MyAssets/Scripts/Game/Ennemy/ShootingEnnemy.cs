@@ -1,10 +1,7 @@
-﻿using NUnit.Framework.Internal;
-using System;
+﻿using System;
 using System.Collections;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.InputSystem.EnhancedTouch;
+
 
 [RequireComponent(typeof(Rigidbody2D))]
 

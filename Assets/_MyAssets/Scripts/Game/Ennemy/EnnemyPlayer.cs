@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections;
-using System.Runtime.CompilerServices;
-using UnityEditor.Toolbars;
 using UnityEngine;
 
 public class EnnemyPlayer : MonoBehaviour

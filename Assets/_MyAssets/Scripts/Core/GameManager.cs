@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
-using UnityEngine.SocialPlatforms.Impl;
-using TMPro;
+
 
 public class GameManager : MonoBehaviour
 {
