@@ -231,7 +231,6 @@ public class Player : MonoBehaviour
 
         if (_isInvincible)
         {
-            _isInvincible = false;
             return;
         }
 

@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 
 
 public class GameManager : MonoBehaviour
@@ -201,10 +202,12 @@ public class GameManager : MonoBehaviour
 
         foreach (AbilityData ability in _abilityManager.AcquiredAbilities) // Appliquer les capacités acquises au joueur
         {
-            
+            if (ability.Type != AbilityType.PlayerInvincible) 
+            {
             _currentPlayer.ApplyAbility(ability);
 
 
+            }
 
         }
 
